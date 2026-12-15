@@ -99,8 +99,8 @@ const POINTS = [
     yields: {
       interview: {
         key: 'stocking', label: '实际载畜量', value: 12, unit: '只/hm²', tier: 'best',
-        text: '牧户台账：全村 6400 只羊，草场 5.3 万亩，折合 12 只/hm²；当地合理载畜量 5 只/hm²。',
-        why: '超载 1.4 倍，这是本区最硬的人为证据。',
+        text: '牧户台账：全村 4.24 万只羊，草场 5.3 万亩（3533 hm²），折合 12 只/hm²；当地核定合理载畜量 5 只/hm²。',
+        why: '为核定值的 2.4 倍（超载 1.4 倍），这是本区最硬的人为证据。',
       },
       quadrat: {
         key: 'coverage', label: '样方植被盖度', value: 11, unit: '%', tier: 'ok',

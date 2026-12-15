@@ -452,7 +452,7 @@ export default {
     fog: 0xd9e2cf,
     fogNear: 110,
     fogFar: 380,
-    camera: { radius: 126, phi: 0.52, theta: 0.14, target: [-4, 0, 0] },
+    camera: { radius: 140, phi: 0.52, theta: -0.20, target: [20, 0, 12] },
     tiltShift: 0.6,
     light: {
       sun: 0xfff2d8, sunIntensity: 3.1, dir: [-70, 95, 55],
@@ -497,6 +497,14 @@ export default {
       { sprite: 'reed', at: at(52, riverY(52) - 8.5), size: 2.6, sway: 0.04 },
     ],
   },
+
+  entries: [
+    {
+      id: 'village-entry', level: 4, at: [46, 24], lift: 6.6,
+      label: '进村', sub: '湘江边的村子', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village4', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
 
   stages,
 

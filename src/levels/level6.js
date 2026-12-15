@@ -505,7 +505,7 @@ export default {
     fog: 0xd2e0e2,
     fogNear: 110,
     fogFar: 380,
-    camera: { radius: 136, phi: 0.52, theta: 0.12, target: [0, -2, 0] },
+    camera: { radius: 140, phi: 0.52, theta: 0.05, target: [10, -2, 8] },
     tiltShift: 0.58,
     light: {
       sun: 0xfff6e0, sunIntensity: 3.2, dir: [-70, 95, 55],
@@ -551,6 +551,14 @@ export default {
       { sprite: 'red_tide', at: [-52, -26, -0.3], size: 5.0, shadow: false, variant: 'D' },
     ],
   },
+
+  entries: [
+    {
+      id: 'village-entry', level: 6, at: [30, 30], lift: 6.2,
+      label: '进村', sub: '北部湾滨海村', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village6', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
 
   stages,
 

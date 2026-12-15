@@ -506,7 +506,7 @@ export default {
     fog: 0xd6e2d6,
     fogNear: 105,
     fogFar: 370,
-    camera: { radius: 132, phi: 0.55, theta: 0.12, target: [0, -2, 0] },
+    camera: { radius: 132, phi: 0.55, theta: 0.02, target: [10, -2, 14] },
     tiltShift: 0.55,
     light: {
       sun: 0xfff4dc, sunIntensity: 3.0, dir: [-70, 95, 55],
@@ -553,6 +553,14 @@ export default {
       { sprite: 'algae_bloom', at: [-20, -2, -0.38], size: 3.4, shadow: false, variant: 'D' },
     ],
   },
+
+  entries: [
+    {
+      id: 'village-entry', level: 5, at: [33, 38], lift: 6.6,
+      label: '进村', sub: '巢湖渔村', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village5', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
 
   stages,
 

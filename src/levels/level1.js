@@ -436,7 +436,7 @@ export default {
     fog: 0xe4dcc0,
     fogNear: 62,
     fogFar: 190,
-    camera: { radius: 92, phi: 0.50, theta: 0.10, target: [-4, 0, -4] },
+    camera: { radius: 92, phi: 0.50, theta: 0.75, target: [10, 0, -4] },
     tiltShift: 0.7,
     light: {
       sun: 0xfff0cf, sunIntensity: 2.9, dir: [-90, 100, 70],
@@ -516,10 +516,25 @@ export default {
     ],
   },
 
+  // 场景入口锚点：村庄与治沙站各一个，点模型本体不再切换场景
+  entries: [
+    {
+      id: 'village-entry', level: 1, at: [26, -18], lift: 5.2,
+      label: '进村', sub: '沙漠村庄', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village1', visibleWhen: { stages: '*' }, bob: 3,
+    },
+    {
+      id: 'station-entry', level: 1, at: [9, -27], lift: 6.0,
+      label: '进治沙站', sub: '室内', icon: '/art/book/nature/hb_nat_tab_read.png',
+      hub: 'interior', target: 'station1', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
+
   // 村里的事：不占作业时段、不改变本关环境判定，只留下记忆与徽章
   branches: [
     {
       id: 'kouxian',
+      npcId: 'elder',
       name: '修口弦',
       giver: '老村长',
       desc: '老村长的口弦缺了簧片。修好后，他起调，你和虎子跟着合一段。',
@@ -531,6 +546,7 @@ export default {
     },
     {
       id: 'noodle',
+      npcId: 'noodle',
       name: '学做蒿子面',
       giver: '面食手艺人',
       desc: '从认料、和面到擀面、切面、下锅，做一碗给胡奶奶的蒿子面。',

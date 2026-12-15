@@ -1,3 +1,5 @@
+import { NPC_VOICE } from './npcVoice.js';
+
 /** 六关的村民人设与口述线索。
  *
  *  写作原则：
@@ -523,6 +525,7 @@ export const INTERVIEW_DATA = {
             ],
             yieldFrom: 'inflow', title: '上游施肥强度', kind: 'human',
             hint: { pointId: 'inflow', methodId: 'sample', text: '王婶说入湖河口总磷最高，去河口采水样。' },
+            repeat: '上游三个乡镇，一亩二十多公斤；雨一来就下湖。',
           },
         ],
       },
@@ -595,6 +598,7 @@ export const INTERVIEW_DATA = {
             ],
             yieldFrom: 'intake', title: '养殖与供水受影响', kind: 'human',
             hint: { pointId: 'intake', methodId: 'instrument', text: '老林说取水口格栅压差在升，在线藻密度仪器能提前报警。' },
+            repeat: '格栅挂藻絮，压差在升；过五千就准备关停。',
           },
         ],
       },
@@ -659,3 +663,21 @@ export const INTERVIEW_DATA = {
     ],
   },
 };
+
+/* 声线、首次/重复/收束台词与小游戏三态：数据在 npcVoice.js，
+ * 这里按 npc.id 合并，话题正文仍以本文件的 P0 修正后数值为准。 */
+for (const [levelKey, voices] of Object.entries(NPC_VOICE)) {
+  for (const npc of INTERVIEW_DATA[levelKey]?.npcs ?? []) {
+    const v = voices[npc.id];
+    if (!v) continue;
+    npc.voice = v.voice;
+    npc.introFirst = v.introFirst;
+    npc.introRepeat = v.introRepeat;
+    npc.closing = v.closing;
+    npc.smallTalk = v.introRepeat?.[0] ?? v.closing ?? '';
+    if (v.help) npc.help = v.help;
+    (npc.topics ?? []).forEach((t, i) => {
+      if (v.topicRepeats?.[i]) t.repeat = v.topicRepeats[i];
+    });
+  }
+}

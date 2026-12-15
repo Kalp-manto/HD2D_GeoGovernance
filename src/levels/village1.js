@@ -12,13 +12,12 @@ export function villageH(x, y) {
 
 const at = (x, y, lift = 0) => [x, y, villageH(x, y) + lift];
 
-/** 五名村民 + 虎子 + 村口引路牌；朝向由像素图本身保持正面/侧面。 */
+/** 四名村民 + 虎子 + 村口引路牌；陈工在治沙站室内，村内只留站点门锚点。 */
 export const VILLAGE_PEOPLE = [
   { npcId: 'elder', sprite: 'npc_l1_elder', at: at(-19.0, 7.6), size: 3.15, name: '老村长' },
   { npcId: 'noodle', sprite: 'npc_l1_noodle', at: at(21.5, 7.4), size: 3.05, name: '面食手艺人' },
   { npcId: 'herder', sprite: 'npc_l1_herder', at: at(-15.5, -11.8), size: 3.05, name: '老马' },
   { npcId: 'worker', sprite: 'npc_l1_worker', at: at(13.2, -11.7), size: 3.05, name: '老周' },
-  { npcId: 'station', sprite: 'npc_l1_station', at: at(31.8, 22.5), size: 3.05, name: '陈工' },
 ];
 
 export const VILLAGE_HUZI = {

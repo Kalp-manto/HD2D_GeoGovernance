@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+dist-ssr/
+*.local
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Generated previews and intermediate art sources
+tools/_preview/
+tools/ai_src/
+tools/__pycache__/
+*.log
+
+# Local IDE / agent state and screenshots
+.trae/
+.vscode/
+.idea/
+.screenshots/
+
+# Release archives and temporary files
+deliverables/
+*.zip
+*.tmp
+.tmp_*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

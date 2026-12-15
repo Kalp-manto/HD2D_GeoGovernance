@@ -1,0 +1,722 @@
+{
+  "version": 1,
+  "defaults": {
+    "seed": 1,
+    "scale": 1
+  },
+  "textures": [
+    {
+      "name": "sand",
+      "colors": ["#ead4a8", "#dfc798", "#d2ba8a", "#c4ab7c"],
+      "seed": 11,
+      "freq": 5,
+      "ripple": [0.2, 11, 0.18],
+      "specks": 36
+    },
+    {
+      "name": "soil",
+      "colors": ["#967658", "#806248", "#684e3a", "#523c2c"],
+      "seed": 21,
+      "freq": 6,
+      "specks": 80
+    },
+    {
+      "name": "salt",
+      "colors": ["#fcfaf4", "#eeecf4", "#dedcd2", "#ccccc2"],
+      "seed": 41,
+      "freq": 7,
+      "cracks": 10,
+      "specks": 70
+    }
+  ],
+  "sprites": [
+    {
+      "name": "shrub_green",
+      "kind": "shrub",
+      "seed": 101,
+      "size": 32,
+      "palette": "green",
+      "flowers": "#e2ba78"
+    },
+    {
+      "name": "grass_dry",
+      "kind": "grass",
+      "seed": 105,
+      "palette": ["#b09e6a", "#988454", "#7a6842"]
+    },
+    {
+      "name": "rock_small",
+      "kind": "rock",
+      "seed": 106,
+      "size": [26, 18],
+      "palette": "ash"
+    },
+    {
+      "name": "sheep",
+      "kind": "creature",
+      "seed": 1,
+      "size": [32, 26],
+      "species": {
+        "common_name": "绵羊",
+        "scientific_name": "Ovis aries",
+        "references": ["https://en.wikipedia.org/wiki/Sheep"],
+        "verified_by": "TODO",
+        "verified_date": "TODO"
+      },
+      "idle": {
+        "frames": 6,
+        "fps": 6,
+        "breath": 0.045,
+        "head_bob": 0.5,
+        "tail_sway": 8
+      },
+      "parts": [
+        {
+          "id": "tail",
+          "shape": "limb",
+          "points": [[9.5, 13.5], [6.5, 14.5], [5.5, 12.5]],
+          "width": 2.4,
+          "width_end": 1.4,
+          "ramp": ["#c8bfa8", "#ded6c2", "#f2ecdc", "#fbf8ee"],
+          "pivot": [9.5, 13.5],
+          "parent": "body",
+          "sway": 8,
+          "phase": 0.8,
+          "layer": 1
+        },
+        {
+          "id": "leg_fl",
+          "shape": "limb",
+          "points": [[10.5, 17], [10.2, 23]],
+          "width": 2.2,
+          "width_end": 1.7,
+          "ramp": ["#5f5548", "#7d7261", "#9b8f7c"],
+          "pivot": [10.5, 17],
+          "layer": 2
+        },
+        {
+          "id": "leg_fr",
+          "shape": "limb",
+          "points": [[13.5, 18], [13.4, 23]],
+          "width": 2.2,
+          "width_end": 1.7,
+          "ramp": ["#5f5548", "#7d7261", "#9b8f7c"],
+          "pivot": [13.5, 18],
+          "layer": 2
+        },
+        {
+          "id": "leg_bl",
+          "shape": "limb",
+          "points": [[20.8, 18], [21.0, 23]],
+          "width": 2.2,
+          "width_end": 1.7,
+          "ramp": ["#5f5548", "#7d7261", "#9b8f7c"],
+          "pivot": [20.8, 18],
+          "layer": 2
+        },
+        {
+          "id": "leg_br",
+          "shape": "limb",
+          "points": [[23.6, 17], [23.9, 23]],
+          "width": 2.2,
+          "width_end": 1.7,
+          "ramp": ["#5f5548", "#7d7261", "#9b8f7c"],
+          "pivot": [23.6, 17],
+          "layer": 2
+        },
+        {
+          "id": "body",
+          "shape": "ellipse",
+          "center": [16, 14],
+          "radius": [8, 5.6],
+          "ramp": ["#c8bfa8", "#ded6c2", "#f2ecdc", "#fbf8ee"],
+          "pivot": [16, 18],
+          "breath": 0.045,
+          "layer": 3,
+          "markings": [
+            {
+              "type": "patches",
+              "freq": 4,
+              "threshold": 0.6,
+              "color": "#f6f1e2",
+              "opacity": 0.55
+            }
+          ]
+        },
+        {
+          "id": "belly",
+          "shape": "ellipse",
+          "center": [15.5, 16.6],
+          "radius": [5.6, 2.7],
+          "ramp": ["#ded3b9", "#eee5d0", "#faf6e8"],
+          "pivot": [15.5, 16.6],
+          "layer": 4,
+          "parent": "body"
+        },
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "center": [24.2, 11.4],
+          "radius": [3.6, 3.2],
+          "ramp": ["#3a342c", "#514940", "#6b6155", "#8a7f70"],
+          "pivot": [24.2, 11.4],
+          "parent": "body",
+          "bob": 0.5,
+          "phase": 0.2,
+          "layer": 5
+        },
+        {
+          "id": "ear_l",
+          "shape": "ellipse",
+          "center": [21.4, 8.2],
+          "radius": [2.0, 1.1],
+          "angle": 18,
+          "ramp": ["#3a342c", "#514940", "#6b6155"],
+          "pivot": [21.4, 8.2],
+          "parent": "head",
+          "sway": 4,
+          "phase": 0.5,
+          "layer": 6
+        },
+        {
+          "id": "ear_r",
+          "shape": "ellipse",
+          "center": [27.0, 8.2],
+          "radius": [2.0, 1.1],
+          "angle": -18,
+          "ramp": ["#3a342c", "#514940", "#6b6155"],
+          "pivot": [27.0, 8.2],
+          "parent": "head",
+          "sway": -4,
+          "phase": 0.5,
+          "layer": 6
+        },
+        {
+          "id": "muzzle",
+          "shape": "ellipse",
+          "center": [26.2, 13.2],
+          "radius": [1.8, 1.2],
+          "ramp": ["#ded3b9", "#eee5d0", "#faf6e8"],
+          "pivot": [26.2, 13.2],
+          "parent": "head",
+          "layer": 6
+        },
+        {
+          "id": "eye",
+          "shape": "ellipse",
+          "center": [25.8, 10.6],
+          "radius": [0.75, 0.85],
+          "color": "#141210",
+          "shade": false,
+          "pivot": [25.8, 10.6],
+          "parent": "head",
+          "layer": 7
+        },
+        {
+          "id": "eye_hi",
+          "shape": "ellipse",
+          "center": [25.55, 10.3],
+          "radius": [0.32, 0.32],
+          "color": "#ffffff",
+          "shade": false,
+          "pivot": [25.55, 10.3],
+          "parent": "head",
+          "layer": 8
+        }
+      ]
+    },
+    {
+      "name": "goat",
+      "kind": "creature",
+      "seed": 2,
+      "size": [30, 26],
+      "species": {
+        "common_name": "山羊",
+        "scientific_name": "Capra hircus",
+        "references": ["https://en.wikipedia.org/wiki/Goat"],
+        "verified_by": "TODO",
+        "verified_date": "TODO"
+      },
+      "idle": {
+        "frames": 6,
+        "fps": 6,
+        "breath": 0.05,
+        "head_bob": 0.6,
+        "tail_sway": 10
+      },
+      "parts": [
+        {
+          "id": "tail",
+          "shape": "limb",
+          "points": [[8, 12], [5, 10.5], [5.5, 8.5]],
+          "width": 1.8,
+          "width_end": 1.0,
+          "ramp": ["#7d6648", "#9c825e", "#b99a70"],
+          "pivot": [8, 12],
+          "parent": "body",
+          "sway": 10,
+          "phase": 0.7,
+          "layer": 1
+        },
+        {
+          "id": "leg_bl",
+          "shape": "limb",
+          "points": [[9.5, 16], [9.2, 23]],
+          "width": 2.0,
+          "width_end": 1.4,
+          "ramp": ["#6b553c", "#8a7052", "#a88a64"],
+          "pivot": [9.5, 16],
+          "layer": 2
+        },
+        {
+          "id": "leg_br",
+          "shape": "limb",
+          "points": [[12.8, 17], [12.7, 23]],
+          "width": 2.0,
+          "width_end": 1.4,
+          "ramp": ["#6b553c", "#8a7052", "#a88a64"],
+          "pivot": [12.8, 17],
+          "layer": 2
+        },
+        {
+          "id": "leg_fl",
+          "shape": "limb",
+          "points": [[18.2, 17], [18.3, 23]],
+          "width": 2.0,
+          "width_end": 1.4,
+          "ramp": ["#6b553c", "#8a7052", "#a88a64"],
+          "pivot": [18.2, 17],
+          "layer": 2
+        },
+        {
+          "id": "leg_fr",
+          "shape": "limb",
+          "points": [[20.8, 16], [21.0, 23]],
+          "width": 2.0,
+          "width_end": 1.4,
+          "ramp": ["#6b553c", "#8a7052", "#a88a64"],
+          "pivot": [20.8, 16],
+          "layer": 2
+        },
+        {
+          "id": "body",
+          "shape": "ellipse",
+          "center": [14.5, 13.8],
+          "radius": [7.6, 5.0],
+          "ramp": ["#7d6648", "#9c825e", "#b99a70", "#d0b48a"],
+          "pivot": [14.5, 17],
+          "breath": 0.05,
+          "layer": 3
+        },
+        {
+          "id": "neck",
+          "shape": "limb",
+          "points": [[18.5, 13], [22.5, 8.5]],
+          "width": 3.2,
+          "width_end": 2.6,
+          "ramp": ["#7d6648", "#9c825e", "#b99a70", "#d0b48a"],
+          "pivot": [19, 13],
+          "parent": "body",
+          "layer": 4
+        },
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "center": [24, 7.2],
+          "radius": [3.0, 2.6],
+          "ramp": ["#7d6648", "#9c825e", "#b99a70", "#d0b48a"],
+          "pivot": [24, 7.2],
+          "parent": "neck",
+          "bob": 0.6,
+          "phase": 0.3,
+          "layer": 5
+        },
+        {
+          "id": "horn_l",
+          "shape": "limb",
+          "points": [[22.8, 5.2], [21.6, 2.6], [22.6, 1.8]],
+          "width": 1.3,
+          "width_end": 0.7,
+          "ramp": ["#6a6150", "#8f846c", "#b0a488"],
+          "pivot": [22.8, 5.2],
+          "parent": "head",
+          "layer": 6
+        },
+        {
+          "id": "horn_r",
+          "shape": "limb",
+          "points": [[25.2, 5.2], [26.4, 2.6], [25.4, 1.8]],
+          "width": 1.3,
+          "width_end": 0.7,
+          "ramp": ["#6a6150", "#8f846c", "#b0a488"],
+          "pivot": [25.2, 5.2],
+          "parent": "head",
+          "layer": 6
+        },
+        {
+          "id": "ear_l",
+          "shape": "ellipse",
+          "center": [21.4, 7.0],
+          "radius": [1.6, 0.8],
+          "angle": 20,
+          "ramp": ["#6b553c", "#8a7052", "#a88a64"],
+          "pivot": [21.4, 7.0],
+          "parent": "head",
+          "sway": 5,
+          "phase": 0.6,
+          "layer": 6
+        },
+        {
+          "id": "beard",
+          "shape": "limb",
+          "points": [[25.2, 9.4], [25.6, 12.2]],
+          "width": 1.3,
+          "width_end": 0.5,
+          "ramp": ["#5e4a34", "#7d6648", "#9c825e"],
+          "pivot": [25.2, 9.4],
+          "parent": "head",
+          "sway": 4,
+          "phase": 0.9,
+          "layer": 6
+        },
+        {
+          "id": "eye",
+          "shape": "ellipse",
+          "center": [24.8, 6.8],
+          "radius": [0.6, 0.7],
+          "color": "#141210",
+          "shade": false,
+          "pivot": [24.8, 6.8],
+          "parent": "head",
+          "layer": 7
+        }
+      ]
+    },
+    {
+      "name": "camel",
+      "kind": "creature",
+      "seed": 3,
+      "size": [44, 32],
+      "species": {
+        "common_name": "双峰驼",
+        "scientific_name": "Camelus bactrianus",
+        "references": ["https://en.wikipedia.org/wiki/Bactrian_camel"],
+        "verified_by": "TODO",
+        "verified_date": "TODO"
+      },
+      "idle": {
+        "frames": 6,
+        "fps": 6,
+        "breath": 0.04,
+        "head_bob": 0.7,
+        "tail_sway": 7
+      },
+      "parts": [
+        {
+          "id": "tail",
+          "shape": "limb",
+          "points": [[11.5, 17], [8.5, 19], [8, 22]],
+          "width": 1.8,
+          "width_end": 0.9,
+          "ramp": ["#8a6838", "#a9824a", "#c39c62"],
+          "pivot": [11.5, 17],
+          "parent": "body",
+          "sway": 7,
+          "phase": 0.8,
+          "layer": 1
+        },
+        {
+          "id": "leg_bl",
+          "shape": "limb",
+          "points": [[13.5, 20], [13, 29]],
+          "width": 2.6,
+          "width_end": 1.8,
+          "ramp": ["#7a5a30", "#997242", "#b78e58"],
+          "pivot": [13.5, 20],
+          "layer": 2
+        },
+        {
+          "id": "leg_br",
+          "shape": "limb",
+          "points": [[17.2, 21], [17.0, 29]],
+          "width": 2.6,
+          "width_end": 1.8,
+          "ramp": ["#7a5a30", "#997242", "#b78e58"],
+          "pivot": [17.2, 21],
+          "layer": 2
+        },
+        {
+          "id": "leg_fl",
+          "shape": "limb",
+          "points": [[24.0, 21], [24.2, 29]],
+          "width": 2.6,
+          "width_end": 1.8,
+          "ramp": ["#7a5a30", "#997242", "#b78e58"],
+          "pivot": [24.0, 21],
+          "layer": 2
+        },
+        {
+          "id": "leg_fr",
+          "shape": "limb",
+          "points": [[27.5, 20], [27.8, 29]],
+          "width": 2.6,
+          "width_end": 1.8,
+          "ramp": ["#7a5a30", "#997242", "#b78e58"],
+          "pivot": [27.5, 20],
+          "layer": 2
+        },
+        {
+          "id": "body",
+          "shape": "ellipse",
+          "center": [20.5, 17],
+          "radius": [9.2, 5.4],
+          "ramp": ["#8a6838", "#a9824a", "#c39c62", "#d8b57c"],
+          "pivot": [20.5, 21],
+          "breath": 0.04,
+          "layer": 3
+        },
+        {
+          "id": "hump_l",
+          "shape": "ellipse",
+          "center": [15.5, 11.0],
+          "radius": [4.0, 3.7],
+          "ramp": ["#8a6838", "#a9824a", "#c39c62", "#d8b57c"],
+          "pivot": [15.5, 14],
+          "parent": "body",
+          "layer": 4
+        },
+        {
+          "id": "hump_r",
+          "shape": "ellipse",
+          "center": [24.6, 11.2],
+          "radius": [3.8, 3.5],
+          "ramp": ["#8a6838", "#a9824a", "#c39c62", "#d8b57c"],
+          "pivot": [24.6, 14],
+          "parent": "body",
+          "layer": 4
+        },
+        {
+          "id": "neck",
+          "shape": "limb",
+          "points": [[27.5, 15.5], [30.5, 9.5], [31.8, 7.5]],
+          "width": 4.2,
+          "width_end": 3.2,
+          "ramp": ["#8a6838", "#a9824a", "#c39c62", "#d8b57c"],
+          "pivot": [27.5, 15.5],
+          "parent": "body",
+          "layer": 5
+        },
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "center": [33.5, 6.6],
+          "radius": [3.3, 2.5],
+          "ramp": ["#8a6838", "#a9824a", "#c39c62", "#d8b57c"],
+          "pivot": [33.5, 6.6],
+          "parent": "neck",
+          "bob": 0.7,
+          "phase": 0.25,
+          "layer": 6
+        },
+        {
+          "id": "muzzle",
+          "shape": "ellipse",
+          "center": [36.2, 7.0],
+          "radius": [1.7, 1.3],
+          "ramp": ["#b99a70", "#d0b48a", "#e2cca8"],
+          "pivot": [36.2, 7.0],
+          "parent": "head",
+          "layer": 7
+        },
+        {
+          "id": "ear_l",
+          "shape": "ellipse",
+          "center": [32.0, 4.6],
+          "radius": [1.4, 0.8],
+          "angle": 22,
+          "ramp": ["#7a5a30", "#997242", "#b78e58"],
+          "pivot": [32.0, 4.6],
+          "parent": "head",
+          "sway": 5,
+          "phase": 0.5,
+          "layer": 7
+        },
+        {
+          "id": "eye",
+          "shape": "ellipse",
+          "center": [34.4, 6.0],
+          "radius": [0.65, 0.75],
+          "color": "#141210",
+          "shade": false,
+          "pivot": [34.4, 6.0],
+          "parent": "head",
+          "layer": 8
+        }
+      ]
+    }
+  ],
+  "trees": [
+    {
+      "name": "poplar",
+      "kind": "tree",
+      "seed": 108,
+      "size": [40, 56],
+      "habit": "broadleaf",
+      "palette": ["#a8bc74", "#86a058", "#648044", "#44602f", "#2c4428"],
+      "trunk": ["#a88463", "#8a6e50", "#6a5238"],
+      "species": {
+        "common_name": "杨树",
+        "scientific_name": "Populus",
+        "references": ["https://en.wikipedia.org/wiki/Populus"],
+        "verified_by": "TODO",
+        "verified_date": "TODO"
+      }
+    },
+    {
+      "name": "conifer",
+      "kind": "tree",
+      "seed": 118,
+      "size": [36, 56],
+      "habit": "conifer",
+      "palette": ["#8aa66a", "#6a8850", "#4e6a3a", "#344c2a"],
+      "trunk": ["#8a6e50", "#6a5238", "#4a3826"],
+      "species": {
+        "common_name": "针叶树",
+        "scientific_name": "Pinaceae",
+        "references": ["https://en.wikipedia.org/wiki/Pinaceae"],
+        "verified_by": "TODO",
+        "verified_date": "TODO"
+      }
+    }
+  ],
+  "ui": [
+    {
+      "name": "panel",
+      "kind": "nine_slice",
+      "size": 48,
+      "border": 12
+    },
+    {
+      "name": "btn",
+      "kind": "button"
+    },
+    {
+      "name": "search",
+      "kind": "icon"
+    }
+  ],
+  "scenes": [
+    {
+      "name": "thumb_desert",
+      "kind": "scene",
+      "scene": "desert",
+      "size": [160, 90]
+    },
+    {
+      "name": "thumb_lake",
+      "kind": "scene",
+      "scene": "lake",
+      "size": [160, 90]
+    }
+  ],
+  "photos": [],
+  "observations": [
+    {
+      "name": "sheep_observe",
+      "size": [128, 96],
+      "features": ["羊毛", "头部", "耳", "眼", "四肢"],
+      "background": {
+        "type": "sky_ground",
+        "sky": ["#b7d3e0", "#efe6c8"],
+        "horizon": 0.72,
+        "ground": "#c9c2a8",
+        "ground_colors": ["#d4cdb2", "#c9c2a8", "#b8b096"]
+      },
+      "pages": [
+        {
+          "sprite": "sheep",
+          "scale": 3,
+          "at": [64, 86],
+          "anchor": "bottom",
+          "hotspots": [
+            {
+              "id": "wool",
+              "type": "real",
+              "space": "sprite",
+              "x": 7,
+              "y": 8,
+              "w": 18,
+              "h": 12,
+              "label": "体表羊毛",
+              "note": "覆盖躯干的卷曲毛被，轮廓呈团块状"
+            },
+            {
+              "id": "legs",
+              "type": "real",
+              "space": "sprite",
+              "x": 8,
+              "y": 16,
+              "w": 18,
+              "h": 8,
+              "label": "四肢",
+              "note": "细长的四肢，站立时接近垂直"
+            },
+            {
+              "id": "tail",
+              "type": "real",
+              "space": "sprite",
+              "x": 4,
+              "y": 10,
+              "w": 7,
+              "h": 6,
+              "label": "尾",
+              "note": "短尾，向后下方垂下"
+            }
+          ]
+        },
+        {
+          "sprite": "sheep",
+          "crop": [18, 4, 16, 14],
+          "scale": 5,
+          "at": [64, 48],
+          "anchor": "center",
+          "hotspots": [
+            {
+              "id": "head",
+              "type": "real",
+              "space": "sprite",
+              "x": 2,
+              "y": 4,
+              "w": 8,
+              "h": 7,
+              "label": "头部",
+              "note": "深色面部，被短毛"
+            },
+            {
+              "id": "eye",
+              "type": "real",
+              "space": "sprite",
+              "x": 7,
+              "y": 6,
+              "w": 2,
+              "h": 2,
+              "label": "眼",
+              "note": "深色眼球，带一点高光"
+            },
+            {
+              "id": "ear",
+              "type": "real",
+              "space": "sprite",
+              "x": 1,
+              "y": 3,
+              "w": 5,
+              "h": 3,
+              "label": "耳",
+              "note": "向两侧平伸的耳廓"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

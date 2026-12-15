@@ -606,7 +606,7 @@ export default {
     fog: 0xdcdcc4,
     fogNear: 70,
     fogFar: 230,
-    camera: { radius: 132, phi: 0.62, theta: 0.06, target: [2, 0, -10] },
+    camera: { radius: 132, phi: 0.62, theta: 0.24, target: [34, 0, 16] },
     tiltShift: 0.62,
     light: {
       sun: 0xfff4dc, sunIntensity: 2.9, dir: [-80, 100, 60],
@@ -625,6 +625,8 @@ export default {
       { npcId: 'sunflower', sprite: 'npc_l2_sunflower', at: at(64, 6), size: 3.0 },
     ],
     props: [
+      // 入口锚点依附的村舍：主地图原无村庄建筑，补一栋现有 kit 房屋
+      { model: '/models/kit/house_desert.glb', fallbackSprite: 'house', at: at(44, 30, 0), scale: 0.9 },
       { sprite: 'pump', at: at(-30, 20), size: 3.0 },
       { sprite: 'reed', at: at(-30, -41), size: 2.6, sway: 0.04 },
       { sprite: 'reed', at: at(22, -41), size: 2.5, sway: 0.04 },
@@ -638,10 +640,19 @@ export default {
     ],
   },
 
+  entries: [
+    {
+      id: 'village-entry', level: 2, at: [44, 30], lift: 5.2,
+      label: '进村', sub: '灌区村庄', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village2', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
+
   // 村里的事：不占作业时段、不改变本关环境判定，只留下记忆与徽章
   branches: [
     {
       id: 'clay',
+      npcId: 'dough',
       name: '捏面塑',
       giver: '面塑婆婆',
       desc: '面塑不照着样子捏，手怎么走，面就怎么长。捏一件寄回胡奶奶家。',
@@ -653,6 +664,7 @@ export default {
     },
     {
       id: 'sunflower',
+      npcId: 'sunflower',
       name: '收葵花',
       giver: '葵花种植户',
       desc: '跟虎子比一场。拢盘、贴地、斜割，手稳的人先到田头。',

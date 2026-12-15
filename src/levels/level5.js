@@ -167,7 +167,7 @@ const POINTS = [
   {
     id: 'inflow', name: '入湖河口', tag: '河口', at: [-62, -30, -0.3], focus: [-62, -30, -1.6],
     desc: '河水带着细沙和泡沫进湖，河口外的水色明显更浑，渠边还堆着化肥袋。',
-    sub: '三十九条河往湖里送水，也往里送肥料。',
+    sub: '约 40 条河流往湖里送水，也往里送肥料。',
     yields: {
       sample: {
         key: 'external', label: '入湖总磷与氨氮', value: 0.21, unit: 'mg/L 总磷', tier: 'best',
@@ -176,7 +176,7 @@ const POINTS = [
       },
       instrument: {
         key: 'flow', label: '入湖流量', value: 18, unit: 'm³/s', tier: 'ok',
-        text: '流速仪：流量 18 m³/s，汛期可翻到 60 m³/s。',
+        text: '流速仪：当次测流 18 m³/s，汛期可翻到 60 m³/s（不作为年均值）。',
         why: '流量乘浓度，才是真正进湖的污染负荷。',
       },
       interview: {
@@ -193,17 +193,17 @@ const POINTS = [
     yields: {
       interview: {
         key: 'flow', label: '年出湖水量', value: 4.2, unit: '亿m³/年', tier: 'best',
-        text: '闸管所台账：去年出湖 4.2 亿 m³，闸门累计开启 96 天。',
+        text: '闸管所台账：去年出湖 4.2 亿 m³，闸门累计开启 96 天；全湖蓄水约 17 亿 m³。',
         why: '出湖水量上不去，湖里的水就换不动。',
       },
       instrument: {
-        key: 'flow', label: '出湖流量', value: 6, unit: 'm³/s', tier: 'ok',
-        text: '测流：当前出湖流量 6 m³/s，仅为入湖流量的三分之一。',
+        key: 'flow', label: '出湖流量', value: 50, unit: 'm³/s', tier: 'ok',
+        text: '测流：闸门开启期平均出湖流量约 50 m³/s（4.2 亿 m³ ÷ 96 天），不开闸时基本无出流。',
         why: '进得多、出得少，水自然越积越"闷"。',
       },
       remote: {
-        key: 'flow', label: '换水周期', value: 2.8, unit: '年/次', tier: 'ok',
-        text: '水位与影像反演：按现有出湖能力，全湖水换一遍约需 2.8 年。',
+        key: 'flow', label: '换水周期', value: 4.0, unit: '年/次', tier: 'ok',
+        text: '水位与影像反演：全湖蓄水约 17 亿 m³，按现有出湖能力，全湖水换一遍约需 4.0 年（17 亿 m³ ÷ 4.2 亿 m³/年）。',
         why: '换水周期越长，藻类"发酵"的时间越充裕。',
       },
     },
@@ -320,7 +320,7 @@ const ROUTES = [
   },
   {
     id: 'III', name: '引江济淮 + 闸门调度', cost: 80, speed: '1–2 年',
-    body: '枯水期引长江水入湖，优化出湖闸调度，把换水次数提上来。',
+    body: '枯水期引长江水入湖，优化出湖闸调度，把年出湖水量提上来。',
     side: '调水是治标；外源没截住，引来的水也会边治边肥。',
     variant: 'C',
   },
@@ -372,8 +372,8 @@ function resolve(state) {
     variant = 'D';
   }
   if (route.id === 'III') {
-    if (!has(state, 'flow') || quota < 1.2) {
-      events.push({ y: 2, kind: 'bad', title: '第 2 年 · 水还是没转起来', text: '闸门开得太少，换水次数不到 1.2 次/年，湖心依旧是死水。' });
+    if (!has(state, 'flow') || quota < 5) {
+      events.push({ y: 2, kind: 'bad', title: '第 2 年 · 水还是没转起来', text: '闸门开得太少，年出湖水量不足 5 亿 m³（换水周期仍在 3.4 年以上），湖心依旧是死水。' });
       variant = 'D';
     }
     events.push({ y: 2, kind: 'warn', title: '第 2 年 · 引来的水也带肥', text: '长江水本身带着营养盐，外源没截住时，调水只能稀释、不能减量。' });
@@ -389,8 +389,8 @@ function resolve(state) {
     events.push({ y: 1, kind: 'bad', title: '第 1 年 · 没有工程进场', text: '调查时段用尽。第 3 年水华面积翻倍，取水口被迫改从长江取水。' });
   }
 
-  if (route.id === 'III' && quota >= 2.5 && has(state, 'flow')) {
-    events.push({ y: 1, kind: 'good', title: '第 1 年 · 换水次数上来了', text: '年均换水 2.5 次以上，藻类还没来得及积累就被带出湖。' });
+  if (route.id === 'III' && quota >= 8 && has(state, 'flow')) {
+    events.push({ y: 1, kind: 'good', title: '第 1 年 · 出湖水量上来了', text: '年出湖 8 亿 m³ 以上，换水周期缩短到约 2 年，藻类还没来得及积累就被带出湖。' });
     b.risk += 5;
   }
   events.push({ y: 2, kind: 'warn', title: '第 2 年 · 汛期面源脉冲', text: '首场大雨把整个汛期的化肥退水一次送进湖，河口总磷瞬时超标。' });
@@ -398,7 +398,7 @@ function resolve(state) {
 
   const axes = [
     { key: 'eco', name: '生态效益', value: clamp(b.eco + (variant === 'D' ? -14 : 6)) },
-    { key: 'econ', name: '经济可行', value: clamp(b.econ - (quota >= 2.5 ? 8 : 0)) },
+    { key: 'econ', name: '经济可行', value: clamp(b.econ - (quota >= 8 ? 8 : 0)) },
     { key: 'live', name: '民生收益', value: clamp(b.live) },
     { key: 'risk', name: '风险韧性', value: clamp(b.risk + (variant === 'D' ? -16 : 4)) },
   ];
@@ -447,9 +447,9 @@ const stages = [
     brief: '截污、清淤、调水，治的是三件不同的事，顺序和力度都得对得上调查数据。',
     routes: ROUTES,
     quota: {
-      label: '年均换水次数', min: 0, max: 4, unit: ' 次/年', default: 0, target: 2.5,
-      sliderLabel: '年均换水次数（调水与闸门调度，低于 1.2 次水还是转不动）',
-      danger: (v) => v < 1.2,
+      label: '年出湖水量', min: 0, max: 10, unit: ' 亿 m³', default: 0, target: 8,
+      sliderLabel: '年出湖水量（调水与闸门调度，低于 5 亿 m³ 水还是转不动）',
+      danger: (v) => v < 5,
     },
     choice: {
       label: '调水怎么调',
@@ -467,7 +467,7 @@ const stages = [
       if (r.id === 'III') {
         if (!has(state, 'flow')) tips.push({ kind: 'bad', text: '没测换水周期，调水量和闸门次数定不准。' });
         if (!has(state, 'external')) tips.push({ kind: 'bad', text: '外源没截住，引来的水也会很快变绿。' });
-        if ((state.quota ?? 0) < 1.2) tips.push({ kind: 'bad', text: `换水次数只有 ${state.quota ?? 0} 次/年，水还是转不起来。` });
+        if ((state.quota ?? 0) < 5) tips.push({ kind: 'bad', text: `年出湖水量只有 ${state.quota ?? 0} 亿 m³，水还是转不起来。` });
       }
       if (r.id === 'IV') tips.push({ kind: 'bad', text: '不投入，藻华年年复发，取水口先受冲击。' });
       return tips;
@@ -494,7 +494,7 @@ export default {
   region: '安徽巢湖 · 半封闭浅水湖',
   problem: '蓝藻水华（富营养化）',
   thumb: '/art/scene/thumb_lake.png',
-  brief: '三十九条河往湖里进水，只有一条闸控河出湖。先在太湖边学四道防线，再自己去巢湖找病根。',
+  brief: '约 40 条河流进出巢湖，主要出湖河道是闸控的裕溪河。先在太湖边学四道防线，再自己去巢湖找病根。',
 
   slots: 6,
   fieldwork: { points: POINTS, keys: KEYS },
@@ -506,7 +506,7 @@ export default {
     fog: 0xd6e2d6,
     fogNear: 105,
     fogFar: 370,
-    camera: { radius: 132, phi: 0.55, theta: 0.12, target: [0, -2, 0] },
+    camera: { radius: 132, phi: 0.55, theta: 0.02, target: [10, -2, 14] },
     tiltShift: 0.55,
     light: {
       sun: 0xfff4dc, sunIntensity: 3.0, dir: [-70, 95, 55],
@@ -554,6 +554,14 @@ export default {
     ],
   },
 
+  entries: [
+    {
+      id: 'village-entry', level: 5, at: [33, 38], lift: 6.6,
+      label: '进村', sub: '巢湖渔村', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village5', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
+
   stages,
 
   grade(state) {
@@ -582,7 +590,7 @@ export default {
     },
     {
       q: '换水周期为什么会影响水质？',
-      a: '藻类繁殖需要时间。水在湖里停留越久，藻类积累的机会越多；出湖水量小、闸门控制严，换水周期就被拉长。巢湖三十九条河入湖、一条河出湖，必须靠调水和闸门调度把水"推"起来。',
+      a: '藻类繁殖需要时间。水在湖里停留越久，藻类积累的机会越多；出湖水量小、闸门控制严，换水周期就被拉长。巢湖约 40 条出入湖河流，主要出湖河道为裕溪河，必须靠调水和闸门调度把水"推"起来。',
     },
     {
       q: '跨流域调水能根治湖泊富营养化吗？',

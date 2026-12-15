@@ -47,13 +47,9 @@ export function createInteriorHub({ level, getInterviewHub, toast }) {
 
   const top = document.createElement('div');
   top.className = 'interior-top';
-  top.innerHTML = '<b></b><span>拖动可环视房间 · 门口可返回</span>';
+  top.innerHTML = '<b></b>';
   mount.appendChild(top);
 
-  const back = document.createElement('button');
-  back.className = 'interior-back';
-  back.textContent = '← 离开房间';
-  mount.appendChild(back);
   document.getElementById('hud').parentNode.insertBefore(mount, document.getElementById('hud'));
 
   let parentScene = null;
@@ -145,8 +141,6 @@ export function createInteriorHub({ level, getInterviewHub, toast }) {
     // 保留已加载场景会占用 GPU；室内体积小，关闭即销毁，下次进入重新加载。
     clearScene();
   }
-
-  back.addEventListener('click', close);
 
   return {
     open,

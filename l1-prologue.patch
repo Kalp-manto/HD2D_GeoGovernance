@@ -1,0 +1,1731 @@
+diff --git a/index.html b/index.html
+index b5c0784..48e29b9 100644
+--- a/index.html
++++ b/index.html
+@@ -4,6 +4,7 @@
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>治理者 · 六地</title>
++<link rel="icon" href="data:," />
+ <link rel="preload" href="/fonts/fusion-pixel/fusion-pixel.css" as="style" />
+ <link rel="stylesheet" href="/fonts/fusion-pixel/fusion-pixel.css" />
+ <link rel="stylesheet" href="/src/style.css" />
+diff --git a/public/art/sprite/huzi_hop_down.png b/public/art/sprite/huzi_hop_down.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..690535b53d7f89989427e8492557afce09272c4b
+GIT binary patch
+literal 1380
+zcmV-q1)KVbP)<h;3K|Lk000e1NJLTq001HY001fo1^@s6))a}a000FmNkl<Zc%1E*
+zT})GF7{`A=VHEHb+FIyQfuew{NUJjw96I7hMK9Q97F`yTakJYkG468NmfbAT>}tu9
+zd1H)OvR$Y*i;B}YBZ$T<lmP-NR4k{Zv{=q)s|92ihjT*x=!YN4F8JS^^S<x%zVHA1
+zpXYtv=fE<Sv5aLb<MkpdT|?1gUf61w2cT;@=eagdk4u4I+Ux7mH3ZnZr<qH)hH1`^
+zvaYNMfXdP$8mzhW`ew-~E~CED$<gnAdLh}@LZrUY34mQ6qSrSIK&!(HfM@}o>kt4n
+zm1T6fC*K^AzV068!+ty!O|)9>0MJD>vimx%4l{EdCy)ZuoXC&_Kz1g^_lE8=7|rAK
+z$unACZ^uOjqj{Wn2ay8P0JJ++zF8t`Yu9mL?E<?TWm;dGvxM~paXb?<WI1-yA2ad6
+zXCJ>=B83$;`eP;pM-zvC>86Wn$`5@>tHVr#Yd620zRcdw4`oaOGK>*W0(Q-YdTdq$
+zYc|v?i@4f}96!au{X2N@Pahv0{yAeJ8RZf6{l~99WxMM=ZR~1CC+9Bw#l_xntuK=t
+z@=`=<gj}lk)zSE*kora^qrPb_J?H}<a&w%yNR(?6v5X0&6(cH%mMRmQ8mfp7gy`^(
+zvt~m*XKq|Wmcp#?KBi1Gv*&#$+qRceBjhH`O@)+f)rGcgFK5*gJ?}QXL*)J_-PsY%
+zW`*}LcF{<Eqm#bw9&IdgbDS$9p|n&<OOe%2VhQc}upa<f3KJg)0cdVgNyG<2NI^N_
+zV_um^L9xKX&?I)zh|OwXFq+5CHTC3pBbbCD?4prT-!!uOIxD=70mysXM5)uNxhNHq
+z9$)oKs`u3a(C?js?j8Ul_eUuc&DcdF^I<;`U@)48T{O~-qRPB`6v)@sO6H=JiahNW
+z75&l_N51(&y9fd7qLJMdb6UG(??$Tk)up9M%7kWXsYRB;2x4(U|H1t`w0FVLq`mvB
+z2IL!mAc)1tQkaFINupsHvh_*#NvcRol}RHYOJUX*#JM^+2B2kCP~2p*8UW>np6Kx@
+z1jS;qYFA=wsZFU$QX*GILJ4Yg`s0{{qUYN7Eyj)tSqeW_$rmB1YuX(vsm#xTsekDV
+zD`lWvG}13kaqjpjK#3K*Xap2x3M*{DEzLFYfe<+}j~JF`U!KUY$4{HH4$)%ZPj?@I
+z*c=xorU3BX8AD%c<i00BNS*;8HZg_AcNuTCo*&+Ngt(=Y^X?#?iFisylDfvVWgVi$
+zfX>y9uCM@$UdQU{a`dG}^rc2jLJ^x9sx<r6)#X%LjeP5}AzGA}X|Sf3N0Jf|98LJF
+zn*o@ML;>(iK}<psCZPzw6nv(=be_)Dj%YE^<}7(NB8QLu%BXLes~w%_3JcJe8p$on
+zPq0zbxC)PNiqj|0Xs60&-HgYwIVF*_FFjC70M$L9#L2aZ7@suP0uYjCn4Nh<JQSd7
+zI*0EMDEZ~<->)mAlVsME2~C|WTFeX4uuK4fK<@|@l@<aqC5!&uJAy^8)7rzb@=tSb
+z=q_!}61E!V8G9H<O0rKzHETh!Kr}34(d!mBoYkHx33UwMgnN=>XK!=l!#Z|tEKj<2
+zS~aWco?&^GW~-7jR%JbVB$tu^^`6S(*xB1D|NPP}o|{Yc=n4w}76Ud;jgYIUBANxw
+zwxz0oD<evsGWKwhaEiMoZ6bl#92S%#ECpq5hvkF~q@c`JTXDi1Z;H*ABCWz!b&XmQ
+myl8`^C4)CxpK&GszrcUBF#vA8-d#rk0000<MNUMnLSTYID2^Ba
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/art/sprite/huzi_hop_up.png b/public/art/sprite/huzi_hop_up.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..f533b78c8a0677abedba0097ce669d5f2b1dc04b
+GIT binary patch
+literal 1401
+zcmV-<1%~>GP)<h;3K|Lk000e1NJLTq001HY001fo1^@s6))a}a000F*Nkl<Zc%1E*
+zUrbY19LGOEVHD~uw56q21&RW)BCXC$aOjACD*C`Sv*@yzjF-J`iE)q1w(MnzW=~6&
+z%ok(KlI=l#SyY_H89_8=p^Sf`gNmgs(6VwzTP^?gaJe^BrGIojnDBk+J?H+;IiLQ1
+zzxzAqz^YdDnkXw>L(yzn+@YTbpmRFsxi(L~_e})To?nx$A;5wCO<cV@L{om0jiovO
+zDl9tct-190XUQolrLMuriEn;b5%zxpscUcoVAqD|@y`O#;xGXqnnB|_3P5#5DV^@g
+zR|nGD)y;f3fTz5X7V~`oI;lc(-=f7~Vy^u(zKLm0X9xk1or&?^_Z~19&Ewpe^J-sD
+z`xOSGd0cV_@l8wv(B>$4wICa6Hgb5wB6}UBYG13fm`w$7JmWKDIrh*OGxFXiAHG_U
+z!g3pZF(ZPbkz+q~(Mc6$M?a^<VWQr(k6+GR<G`m!GlqZ+a|GmsUB9^wn^n*H&2{o5
+zt~Mg4&T{0?ZXW&B%Lm7P%orr2I-)#(|Ha4ba=oLzyV2gk#mj$irDsg-%cO?95J<I<
+zOVz<z8WswvYj85+pXTbLUH~F@#+Zvlxj7!o7$~hAQ6QQtjcl#2B;FsQJut@l&2^l=
+zeG|zSW{vj=rJ{-b?>gDJtBh(PH(_ilrKD9R+PSNYwF_F_ZhVW#!x6f&BdX0B?-T5z
+zfw~4Ky<OevyU3j}t`CRO@=97BS+@{NXwQcO07$+t@%|8i8YTrI-XFpjloI~TOM?^?
+z2`t{5#4Z}JS@jG?^VqY#jvQ|UqoBhs8W{0UBe`#}#`^?-yf=+loK`hNsg(5dRsKoU
+z!CC<Nyi?HC4M61K2&JM4yJ%oO93TP=M)R<X2D*^FGVdM%^3}PLg(#&*o(_wmKHn6_
+zzxqtw2m$P(fqmt3YP<Nr7OD=`rsb8C1<lr6gX9Y%h(!tgM-J^)p9M#w`s}yrk#7Hn
+zAQmC{!YtmKBpQ|=Tbp#9q#kLmG^zlSFU+QbI5!4I0o1Ara+qvZJs|JU<K2E4P%I*=
+zrUYAaO-ipM1-U*PO7KQUAdXScJ=eB(DR&e}zVLHBxssBGrp-}8MSc!U{Yyt!J_g!F
+z1AV?JE}l9I$hl${4S?*K!g3pMR}D?PKSa*VV}_*J7Y7;g1ZZ{EBAWI5?(StGHpk`h
+zDFD3pN6}ggJoHQul4byijZfk6U&EWN<-0c?BW|~F$sNQq9#83!q@i(b--u||qj9yN
+zDJ;OO)v&Ir46Vh0)?&aY=-66csoJlrDx<<`;A@u+(Jbdoy*0f$k`zR6G~%~z17I!^
+z1t8!HVia^31swrj@R|1VaT-?}qFGO?v-ssej-B|K5&twd+B?t`7NE5l$kpX1*eGRO
+zk;gy9xijb0ugY)ThR3`uB}m$v9>_-kB|ISK$<6T?A2rng5Rzt?oq0?=G(qQd4&NS@
+z>&utF-jbn{RMwOQO&KhjO^c#Qpj0%iXloR7gn)QRzHBJ~sUXq<S*`~UylN=QE6hy9
+z<Z}LJ&oE}KMr{vC^5v?{Q9`S;n3ER<7+ok_yc3MP_+GPI1w{hUu!LEwSz2&b{Z$~8
+zcL1l|lbpOT!14EM*}J7I>D*~~M9GsOX_h9dT)ft1JzE==Lx8ej=5g}EK*}p<+M#K(
+zXweiF04#kuajJz})hnV&P;Hwl3%EWkADBk}SprV6>7@-a5u3w|TuXdGiGi?`uz)Wp
+zvBOrBFvgo=@#RYEgsp@|Ih(As!1A+;H(Q(Wm10$^dM)%HFI@?s=8#dN00000NkvXX
+Hu0mjf;ZvTC
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/art/sprite/huzi_look_left.png b/public/art/sprite/huzi_look_left.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..02edd527e44ac0210f814c467838b084c4aee4d1
+GIT binary patch
+literal 1467
+zcmV;s1w{IZP)<h;3K|Lk000e1NJLTq001HY001fo1^@s6))a}a000GoNkl<Zc%1E+
+zUrbY17{Gr(VYJjsZEK-dK#BsgBCXC$aOjAC5PfjdEV?Wv<7KZ~V%+00m%W&1_OxWl
+zd~wDs*&fuFMa8)|qlm@_%RmvGR4unqT2}68t8IZjT<;B4>8+sIi{H~d=X~d!-~GPt
+zeCN9t-pCtyBd=IQhkZtL*k|TDo~z{PL98#G0-$@M;DtKRj!U6%)-~r6gPy|nZLM6m
+zF-U81oE7C}0IJK(G&u|D4W=ltl+)Pk<?uJ(&k6fVKpLC90Jx12dV?tdIy`m&L<bn!
+z_W@8>T~4=e?Dc{4_1t7CI)Z;$3muNT0CZD}?7K>b$4<KI7*c40V+())$k$W&`_4TE
+z;zgW1eoE`>?K;muyoj^DFj8m&fKJbn*9)?|eg%7$&#=W)uJ!HoE@q`EiGOsGJkMtO
+z6E;5h^rP1cQnJiNf5L{~X<`45J#<q`)xIz2@Yrc;-^wp1|6u!P`xXQNIm8Gk0b9AM
+z5tp-+%2kcZ#P&{NM^CVK_a+|w)yJ;=KP(7DH;<^#-+lQB8{6O0#x8YT;mo-|Io~_{
+z+`ReZlAI@~P<28fwL2PUo-U!W*~?IHf(wuO0Ek^5CLN1&c{K6TP`WWP8=|eo#+s%Y
+zlD8ssjSN${s*zLIE+b1(76qPAF521lzLyOftEdwSGv?}vF0H!IhK*G$oi_4r%R9s#
+z4AGMx({vUEp5PX(G&Xzb>$$0o#jX!?@qQ#HtK?*nis?i~dn!5tfGkBx-iiQdZc-tV
+zw<1VkIpbv(3}Uhf%-k8nEn0CoOBsk4vAMF5f<O$LV8$(4846Ay`>wJm@C1OOw{4Vp
+zotlgEB<t~2-=ua&0|5Pjap<`TK<vQ~<)R(8Xk{uoLJSy)7vUDI^q^Q}$~OcQYinh5
+zk*-Cab&D$f(l`gc{#?5h0o<aMt;^C{d-3+w)b41=$tt=D&DB<qEJYDSOGf|R-J7&$
+z!PBBW2c4zJ*M36~Eyz-onLA^|qcY?hv+k4CB5gG`4M3KntTZLLH1H5W%dnuh$>l5s
+zl-qjrW>5hXE#%cN!PQo;Yn7}Z7w<<htZ`)|iA^xSP`B@C?5HA3(HB~BF3IYePR|mm
+ziwj`<U#>)zlF%($>6gYibMyqD#EM(A0*Ylymbri%nro7`A{0zMW>8MeA7s!!!cK1k
+zqN9}GeSL%yY0iy~0}#0T5M!B@2mTNdc@luc=s5o19|ZD^9D3_9;<_@<`oj1}le!kk
+z>YDa-D-a!}7}`5Al$dZB4OG-tVJx#^EVE)0%&cju(ex{7tEhHbIoR$(bSN>?<jgIP
+zWCamCEd-rw0Z7N<0E|dsY=Rk^U}i)LKi8f;&(Pk9=qP2Uck#kN_8<P4q2L6Ux~^a-
+zF<~sTQfMyD&{5O4D*oU&Cy$@fPF2vk7QbVyE=bPx2q-0h>K;(y<nm~Ok6Y^jh{%(q
+zCLfcGgy^0q;M+Y)e);Oxs|s|M%$hY=XHOIz_8HMGP%hf%)VB#{B0w^te0Zq<dJvG~
+zrT46;r^HZV0+hIk$dg3m$&5TRyRz52fnTaZtC&t;vIsbg2JPq$$|)+Q6I45`nr<kO
+z=Flz|y}=Y69y@1!VGec;Wwpw@ED}njGukGLp!J6mX$IvKyMG$QKRSsNnxO02y*V$>
+zd4ZTL0`aJf!>ELonk@(Alm@4c0UYy<apd%E4t&_ameo~R*Uss4LiO*UoTBxq3zp_R
+zpDkxYfLcNnapd%E-4FDfKmc0Hj9PFixg<%QP^ei&v<sSUTaAf}_mvXz;XhA-b;^L8
+zK|+Z%4wURFg=KC><%|uau*`awC1XxNXY<*T)2UHiqXyhu8_W*KK)!L_KW+Y3`47ch
+VG?N8BHyZ!|002ovPDHLkV1kD9!z%y)
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/art/sprite/huzi_look_right.png b/public/art/sprite/huzi_look_right.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..9b658d0ee6f98b720fb361d4265b10590c1dde73
+GIT binary patch
+literal 1468
+zcmV;t1w;CYP)<h;3K|Lk000e1NJLTq001HY001fo1^@s6))a}a000GpNkl<Zc%1E*
+zUrbY17{Gr*VYbvuZEK-d{uKpeMOvMi;Ls8OAo}2@S#()U#>-x}#JI<0E_*T2>}ko8
+z`QnUOvOTCTi;8n`Mi7k;lz}2TsakHKw5;6GR@(x5xZWFz(v~`xJ@`G{bIy0p`Q7jP
+z&Ud~8ujRG8mj6gZn{`&SS!Z({pD#;th1gU)4M6u~{tI>Hk4u4I+P!qSfB@{;*}~;p
+zL$oZ7vbxj=Kvjv6MtcE${sj4^QW~1v9Q*3q1!4ackcK8V08V{~K7Rs$c9#_Z(FVG<
+zg8<Z4mD24Qe{~@JJ-tkaNAXrR({8&5KsPnWp6j%`tRy>6A_XQnnFRzuUala2-o4LY
+zw2(8W&T4&qotGGl7IMK8L<&p-(BWF~YC%@jt!DqKS+=`MwZ1*><*YHp@s3Tg#I=oq
+zn1%N~{@~Su6jeGHh*=O^%^do^hi+=9IQSXuE-Q^~JNW6$Z|wTyVAkv993!9vZ28&-
+z9QI<$*ET2%wsjCWahe1Bw(|Ioe)b;vE~~W`ok!*;sc%02h%IgJXzi<=U7Wx8JD2)K
+zw7yI^WKke0K&?<f&F*@dW{PNNax?6o<nrTw03tU>NJgSu8;dOp0<w$|6{5A;!urN)
+z;<rO|j*d{iwt=%Zt|3cdmieAiDq7k3uA9wUDyS6-Qs!oojI`=Po3~W3az@YF&2JHT
+zI80AoMAKR3dx}#u)6nFmzo%Cli`*RH%7ai=R>{gDWizpq_H=j@09gtXza0Y5+@wOp
+zZ-<bAa>~!VG>E|@Fnf0#r)b7uFJ>@W$hPtZ@_i93f)S@^X4pT8?77Y|-%|hz-?UKT
+zwreiRBx#SY`X@EJ>j4<>O+ZgC0Fj5ol!{iIqM7ONC=p;VT8L9L(}QA_Y0ogQR9h>Z
+zi!xedzFSlokR~|%<)_-^2jCRV?5Ip??d7}HQM0=~E30HoXpYu8WGRdwno{}??Axk+
+z3$AAE+ix#MzVQo!XhN34%-$U*8kQkXpLU<L7HO@vXaKSlW{n}v)xk#qS|$a>O%8i8
+zpxnx1y?zByG_j;^1&-Fbj8;hta^*oN#Ts3saV&!Ig}VLEVn-EO3ct{j3rSknbhuVf
+zwKN|l{-!IelzvXp%z!k(`4guBC03lG8Bi=!ROtY2X|9Ri4v|0ggdsVRJIIiCls)cx
+zL|ZYxdin{(l3W~{0Kj+e5&9A{54{0G@)Q8Eu?f8X-|*$>Ir_#E#Em6f@C5OW#WPwY
+zt!vsgu12&KqigFxS7gAZ*HKnefxg6yzQl}0FtWa}TGKD9si4Yk=17|Z(Wb;qqdmJk
+zk`_d8HRHE$03aEO0x&8Cu?R*if{{@v_*{GLJY8D{qOF)c?&U8Ba_HEP4Era!+S!G!
+z$bi1YOo4G}ijJDbRq^^KICJW(cB=gL4R~!EGJ>SNjOO1FwL*dB9#G=s+E|PaTj~G^
+z$x|ezo)8ZO=$_2y>-|c8`Qqp63Ur#xnl@PHP84m{S<xy`Dq0uRw+Kc;Ks=;8uvCCd
+z5RhZds-6;EkpWQRCL~W0lBZJg%-jk-(+#|+3axA=hQTCY)9bXOJ0vG4n~70nH*30q
+zSdycA9rXDVw7aZa@B}&1Ih@uiIawqSOQy69CPC{D#F7lj3HJRkgm-KTDKJUrjr$8;
+zo;iUSOajrcj7_hEmYOYx<b(#NjscwXjC1_l9S*-=&-Qf{Y1hu`IidP@NKVl5%mpi#
+zJfAJ+LV#LA6mtCBos19htlu>)C3-D5m0S|1Rw&S{B3cDax3${9l?O@*`RK1_z!}Pb
+ztU&^?BsP@nDg|ZkgyobCq@c_uhbd)_FT>_@C96}Tx<(DSg*KQQkiI;9)^D2smHY!B
+Wx-^q}Y>=@40000<MNUMnLSTZBK*J^g
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/art/sprite/huzi_stand.png b/public/art/sprite/huzi_stand.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..0fd31f80dbd526e3f963124a7b3be67c0d7c3f10
+GIT binary patch
+literal 1459
+zcmV;k1x)&hP)<h;3K|Lk000e1NJLTq001HY001fo1^@s6))a}a000GgNkl<Zc%1E*
+zUrbY17{Gr*VYJjsZEK-d1d0N(BCXC$aOjAC5PfjdEV?Wv<7KZ~V%+00m%W&1_OxWl
+zd~wDs*&fuFMa8)|BZ$Ta$^a3aR4unqT2}68t8IZjT<;B4=^vcQmiRs0bIy0p`Q7jP
+z&Ud~8ujRG8mj9_N$yQOcS?4yD%mC0mmH$GWXUC;LFzfYo*(w6;+S$V8Tf?*zMOj^D
+z1fZ(aNTa=gK7WFIQyC3SZjOER?SioX3P?kf8vv(1M4vwaK)cHdfM^3<+d%+otIFv1
+zOuRaf{+?cD!ee+Vn`yV*1)!T6WY2ZlT~?BvCy@eEoXimdATJl?KkwXQC|bywQ)jil
+zzRpVwMGLv$2_gli0O)Wnf3+a1>Q=LV)g0ShWm?}J_cGQP;&{iWS>oEpK+M8>AAj&_
+zL5eFK48$x5u4WE>-$OSwR2=+_c9)gLwjKO*<~MeIaxiBI$T3Dh3D}iu8*tc5Sh==A
+zS){Fl$cfV&*teBOfAq8W(04h5<djF$?{7Z;h%IgJXk%A9yEuRGcP{mfYJIunkVS#i
+z3I){cuBU0Xn1&`dBmOBaKk5e{a&weqB+9k%Sk6FM#fS>gT5Vx{V>R)?5S?SAtX$i`
+z*&El8r7%l<Pbd?u?0nbF<}DS}3I!>1Gf75Tb)n5$Dp)bA=k4aVh&&jfCoiJuEcHFX
+zDVk|$a?{__tBpl&j&kLGC@ZUEWs&mPSW0^)JO+R)g^3S_05mtL5b?nfQczC$nU@AJ
+zm;~nTOyCsFIP4`1MGM)svVnYG1dCwADViDaPa%7*v()zlfWkK|l)CMji!w>t<E#Ej
+z&F*>t27Hsy(+fc4!3brd6{l!sCOk$27>X9+6wUOYSY^gD0u*U$rE^h6i#+QVRR*L<
+z4uAQnb`b(NMKe1plUjS(u65MxuFuLU855eLwGLSdBZ#Jy{sa5AYTtsZS^M_eOOS8;
+zf*_iZr7&}MCWwY*$kV6YC#^+Vt1TLUEQMKPh;w!5A%K=uL2;AAUIHjL^mwmd0TfLv
+zsauYtwJxJo(t=#MA4;)C*H|2jV0@u&|I^q}MV7)ZwB$mP)-@fj<x~~r!{py|g_SbU
+zDViCOCOLoNG@!(aQ#1pLWr`~uz%9)+@xc)J(~lXJ6N?8K_KvZ~U5{uh;a5*Tfmo7@
+z<C6gR?mk3cYUY7AKuDejAT~aU*Z&*7JUvI>c#OEQlnb69-tl-wi==f;+s4(1wi0x0
+z9q5V;*z`KeYbwx}n$ee<u?R-iH&$!<<uw&l+07hjb0FH3m}#_Umq*fq2(D)Q_6-0e
+zBT)dxq#zc-h($0mCIz2s&!4Aj>p--Xu*bdZ<v<P{`;ig<6jwXD&=nidmzpUs7NzK@
+zX<QYrf08q&&T6O1Z{L8|wjm=(+RNzKJEB%7(A)z`oLn1^@nK6H03msr#Pnn0p#a@e
+z`Fy=!$uD30d|iP~lUdUS>->qL%{nJq1<FM0g8CN0NC=3Bl*g6|kO=~EtXWl2Pl>MB
+z04Q-2lBWsD(<ymoel?%z2F|HME1!*FFbUZ7I_>BV%L&S7V^rDAnr<ML<mg@pef|XP
+zE-M#2L5_5eq_xVTEE0$%Q`!cTp!El0NrvSF`+gY4J3fsRn4<H>y#+7NMS&Ph0@1LH
+zO|OKOnk|Rrga)UM0i5(qaQxhD4!>W|_H`9$*UsuWq55}NPSEny1uK?3pDpJ@fLcNn
+za{S!wjF0lH-!(0zdM!AWToR{NDA24TS_MtFwc5ay`$`G<@UN%98OngHK?1QPHk9lt
+z1!ZoB<&+Jipv)$RDP@i?!{+lPt5c)8Mh&=yHkcofzC3--kF5WM`~!uFFNd6Py9NLN
+N002ovPDHLkV1h=mxNHCb
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/art/sprite/huzi_surprise.png b/public/art/sprite/huzi_surprise.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..987b45fc0f6404cec648ff61409d89edf18c87f0
+GIT binary patch
+literal 1485
+zcmV;;1v2`HP)<h;3K|Lk000e1NJLTq001HY001fo1^@s6))a}a000G)Nkl<Zc%1E+
+zT}+c#7{`Bnj+XkiwzZ|Ne3c1|QJ^|9QIQdyh+ep9%v?;CakVVj;)T)6MVH-}NX(XO
+zSu$_fLUyq%)0+jwxu_9E;}SqX?VNm-77AtM9i>_d?BcbrRHf~US+WbCtM{DqoOAyD
+zKhOD}=M-MrOM7YREG1b-(PCcQte*$q+H~4;eV!io_$HHHKRsDTfL%Llxp>P(ZPqO7
+za&!O`T6I*~GU)Nnk!HxjQRC#~=U*=ib~#H`<Lsz$5(&<7xG|4HtByjej>al8qD4<*
+zm6`LGyU43>P*Rwq3IwQRq_?w+FI$@d5ZhY-xJEH`4O;+criJ0wuW0F>Pz^*CBY)ky
+zPxX#ZV)}a8FDQK;-!uSCRcroRAg`9L<JN_5V*2(tS1WxfRom$cnRw^J{i=be3Qcx_
+zown1hWEa@^`Mb_117|;G|3@Ei^ZFkgId+JV+r6rRsA2@<gsp4X!qH=&0#A-=aA<%7
+z`?fK1yO+I(zf}!Hm5xNePaQp|Bq+d@_72+4U*<y3sM4oKLsSDfb@U*1o1VN12P3z8
+z$*XWE<87x~anv{g6h_p5QO!t+kU{b8GHMpGanv{&@J@4aM9zue%~2x3S+0(UlzGX5
+zNh(L8AnJ=uY^W?E-0!D-Y?QnT2WM_vMe+n#<$gqtXlCbIPPW$NQzB%<%uQqo(MA{A
+zT9?n-1r2X*dV}E50G+8p#b=fK5#^#0M~#!-&Msvvcyp9X5By27k`yDk3!#|yd|(U!
+z$rB*l?*~xA6a^9P_v4wAVt&jE1JN1;7Vk|^E*i1h^xU1zWP6^2G<Oh_prc$gGT@y?
+z>b}k@_agu@UpHZO+LRC_vbcg4{Uyb_%K+$ePeErFAnQhsXr^2=G9MTt2;7~`q+B%8
+ziOkA;_W+QktQ9Xr2^o1hEK%$8OmXDcA?3&dl#51o6hxHv>Rsz8-d&ayD+wjuUSEpj
+z2_T4unEnI%wkh92)h6ZJYttj$_!U7kAbA2T-kV@HAVI1o?mlrDsV_1q03=U<*R)}-
+z+#Lpp5wqaX0Ct-mkV}Q}F0TwwG>}rd277&JLRR7ex%9vv!$!wg7?YrTu5a(-+=-gx
+z2|Sm{<t%P!nyS`Nn3V=o|IiVT>(O%2NS|klw$rVEoGay`5s;b5F0cc)l+c9x{iMx2
+z#3jwG9EfXhj6KdWM2nu^x_j}3BAg$e0>J&}FdD0op+O&hX$FAM_!NWQ-*KmEIPuCu
+z#En+Ybx$%l9!|(e+|V>^T!(1UlituodbSpeCY{{kd^A=g8mkeLpkqU2k>a0QoKK<6
+z$ngd{qD9V`N?UR|5*LV2wF$4S8h}V}7JxC&Bql+JNzgIonS7?bbY6Nx6QV`W9_Q*8
+z19JG}j|_OHxzgT2dbSpg)kuaeE5;`(<53&*PVvhRXOvUrwN*1{sZIza?q&4!9Z@1=
+zDB%G)Pp*!Kc)zw30KYWD+{{D5ejnGS)A-^&SzkW;>ADO$j<Uv0)}<3gi+NEr3*?CA
+zW&KTp4nGj~%dfsDfJ7i*1vM+6oRaixEg<KOUz))$&BW-;(q~1Y8(39^mb(x_YY?z#
+z(v_p@lIF-=2vKM=D!#r@gcE!1^mylJtTJ=1dy?br194ed5hK1(B&Mx32ui;%6u~9U
+zvG02qgX1%JeABewxWDY>xgsE1gTQP+!lIE=E2@?*X-)wb9Rq0To}l^c9ge(P#@p-j
+z<F1|511lO|mo!K1;}EP(c~&i#f`DiVkxBE}I|=_CNcyE$Yt<;pDQiiX5+OrjMKlYF
+zZ+(%LOAq7{a`^AZfD@DfNdxhPB3O{s)iWt^Cm_Xa;F*-zY&XQraVOY(sU>x4qM?Z<
+n+;ST%O-OgDM)hm&e_{UukWVwk!Vo$P00000NkvXXu0mjfO83QZ
+
+literal 0
+HcmV?d00001
+
+diff --git a/src/engine/actor.js b/src/engine/actor.js
+new file mode 100644
+index 0000000..dc9b484
+--- /dev/null
++++ b/src/engine/actor.js
+@@ -0,0 +1,126 @@
++import * as THREE from 'three';
++
++/**
++ * 虎子（及后续村民）的精灵角色封装：序列帧 + 程序化位移/挤压/镜像。
++ *
++ * 占位策略：共享目录暂未提供 huzi_* 新帧时，所有新姿势回落到现有的
++ * stand / dig / note 三帧；把 PNG 放进 public/art/sprite/huzi_*.png 后，
++ * 下面的 glob 会在构建时自动识别并优先使用，不需要改代码。
++ */
++const NEW_FRAME_URLS = import.meta.glob('../../public/art/sprite/huzi_*.png', {
++  eager: true,
++  query: '?url',
++  import: 'default',
++});
++
++/** huzi_hop_up.png → 'hop_up' */
++const NEW_FRAMES = Object.fromEntries(
++  Object.entries(NEW_FRAME_URLS).map(([path, url]) => [
++    path.split('/').pop().replace(/^huzi_/, '').replace(/\.png$/, ''),
++    url,
++  ]),
++);
++
++const BASE_FRAMES = {
++  stand: 'crew_stand',
++  dig: 'crew_dig',
++  note: 'crew_note',
++};
++
++/** 新帧未到位时的回退姿势 */
++const POSE_FALLBACK = {
++  hop_up: 'stand',
++  hop_down: 'stand',
++  look_left: 'stand',
++  look_right: 'stand',
++  surprise: 'stand',
++  walk_a: 'stand',
++  walk_b: 'stand',
++};
++
++function resolveFrame(pose) {
++  const newUrl = NEW_FRAMES[pose];
++  if (newUrl) return newUrl;
++  const fallback = POSE_FALLBACK[pose] ?? (BASE_FRAMES[pose] ? pose : 'stand');
++  return `/art/sprite/${BASE_FRAMES[fallback]}.png`;
++}
++
++/**
++ * @param {import('./hd2d.js').Hd2dScene} scene
++ * @param {{ at:number[], size?:number, name?:string }} spec  at 沿用 Blender 坐标约定
++ */
++export async function createSpriteActor(scene, { at, size = 2.4, name = '', shadow = true } = {}) {
++  const sprite = await scene.addSprite({
++    sprite: 'crew_stand', at, size, name, shadow: shadow ? 0.8 : false,
++  });
++  const baseScale = sprite.scale.clone();
++  const base = sprite.userData.base.clone();
++
++  let facing = 1;
++  let lift = 0;
++  let sx = 1;
++  let sy = 1;
++  let url = resolveFrame('stand');
++
++  const apply = () => {
++    sprite.scale.set(baseScale.x * sx * facing, baseScale.y * sy, 1);
++    sprite.position.x = base.x;
++    sprite.position.z = base.z;
++    // 以底边为支点做挤压：中心随高度收缩下移，脚不悬空
++    sprite.position.y = base.y + lift - (1 - sy) * baseScale.y * 0.5;
++  };
++
++  const api = {
++    sprite,
++
++    /** 换姿势（序列帧）：同一张纹理不重复请求，回退帧与正式帧都走纹理缓存 */
++    async setPose(next, { mirror } = {}) {
++      // 新帧自带朝向（如 look_left/right），只在占位帧上用镜像模拟左右
++      if (mirror !== undefined) facing = mirror && !NEW_FRAMES[next] ? -1 : 1;
++      const nextUrl = resolveFrame(next);
++      if (nextUrl !== url) {
++        const tex = await scene._tex(nextUrl);
++        sprite.material.map = tex;
++        sprite.material.needsUpdate = true;
++        url = nextUrl;
++      }
++      apply();
++    },
++
++    /** 以「脚底世界坐标」摆放 */
++    place(x, y, z) {
++      base.set(x, y + baseScale.y / 2, z);
++      apply();
++    },
++
++    groundPos() {
++      return { x: base.x, y: base.y - baseScale.y / 2, z: base.z };
++    },
++
++    setLift(v) {
++      lift = v;
++      apply();
++    },
++
++    setSquash(x, y) {
++      sx = x;
++      sy = y;
++      apply();
++    },
++
++    reset() {
++      lift = 0;
++      sx = 1;
++      sy = 1;
++      apply();
++    },
++
++    /** 头顶世界坐标，供「！」气泡投影 */
++    headWorld(pad = 0.35) {
++      return new THREE.Vector3(base.x, base.y + lift + baseScale.y * 0.5 + pad, base.z);
++    },
++  };
++
++  apply();
++  return api;
++}
+diff --git a/src/engine/hd2d.js b/src/engine/hd2d.js
+index 1f9141d..3c28c64 100644
+--- a/src/engine/hd2d.js
++++ b/src/engine/hd2d.js
+@@ -196,6 +196,7 @@ export class Hd2dScene {
+     this.npc = null;
+     this.frameCbs = [];
+     this.focusLock = false;
++    this.idleDrift = true;
+     this.clock = new THREE.Clock();
+     this.time = 0;
+     this._boundLoop = this._loop.bind(this);
+@@ -420,6 +421,9 @@ export class Hd2dScene {
+   /** 让虎子走到目标点旁边（带一个小跳步），返回镜头应对准的位置 */
+   async moveNpcNear(target, dur = 820) {
+     if (!this.npc) return target.clone();
++    // 新位移覆盖旧位移前必须先 resolve：否则上一段 await 会永久悬挂（连续走位/跳过时卡流程）
++    this._npcTween?.resolve?.();
++    this._npcTween = null;
+     const hh = this.npc.scale.y;
+     const to = new THREE.Vector3(target.x + 3.0, target.y + hh / 2 + 0.02, target.z + 2.5);
+     const from = this.npc.position.clone();
+@@ -646,6 +650,11 @@ export class Hd2dScene {
+   }
+ 
+   clearAll() {
++    // 清场前把所有未完成的运镜/位移 resolve 掉：切场景时等待它们的过场协程不能悬挂
++    this._camTween?.resolve?.();
++    this._camTween = null;
++    this._npcTween?.resolve?.();
++    this._npcTween = null;
+     this.clearMarkers();
+     this.dynamic.clear();
+     this.tappables = [];
+@@ -724,6 +733,9 @@ export class Hd2dScene {
+ 
+   /** 平滑运镜：缓入缓出，俯冲/回位共用 */
+   _tweenCam(to, dur = 900) {
++    // 覆盖旧运镜前先 resolve：旧 Promise 若不结算，await 它的过场协程会永久挂起
++    this._camTween?.resolve?.();
++    this._camTween = null;
+     const tw = {
+       t: 0,
+       dur,
+@@ -826,7 +838,7 @@ export class Hd2dScene {
+         this._camTween = null;
+         tw.resolve?.();
+       }
+-    } else {
++    } else if (this.idleDrift) {
+       this.camState.theta += Math.sin(this.time * 0.11) * 0.00012;
+     }
+     this._updateCamera();
+diff --git a/src/engine/timeline.js b/src/engine/timeline.js
+new file mode 100644
+index 0000000..898dffb
+--- /dev/null
++++ b/src/engine/timeline.js
+@@ -0,0 +1,300 @@
++/**
++ * 场景时间轴：把镜头、场景组件、角色精灵与对白串成一段可跳过的演出。
++ *
++ * 契约：
++ * - 每个 cue 必须有 dur（毫秒）和终态 poster；poster 幂等，只写终态。
++ * - update(t) 只写数值，t ∈ [0,1]；不要在 update 里 new 对象。
++ * - play() 返回的 Promise 只会 resolve 一次：播完、skip()、abort()、看门狗超时都会 resolve。
++ * - skip() 按队列顺序执行所有 cue 的终态（poster），跳过点之后的 cue 也一起落位，
++ *   因此「跳过」与「播完」得到同一份终态。
++ */
++
++/** 常用缓动；与 hd2d.js 的 quintic 保持一致的观感 */
++export const EASINGS = {
++  linear: (t) => t,
++  inQuad: (t) => t * t,
++  outQuad: (t) => 1 - (1 - t) * (1 - t),
++  inOutQuad: (t) => (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2),
++  inCubic: (t) => t * t * t,
++  outCubic: (t) => 1 - (1 - t) ** 3,
++  inOutCubic: (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2),
++  inOutQuint: (t) => (t < 0.5 ? 16 * t ** 5 : 1 - ((-2 * t + 2) ** 5) / 2),
++  outBack: (t) => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2,
++  steps2: (t) => (t < 0.5 ? 0 : 1),
++};
++
++const easeOf = (ease) => (typeof ease === 'function' ? ease : EASINGS[ease] ?? EASINGS.linear);
++
++const rawVec = (v) => (v?.isVector3 ? v : { x: v?.[0] ?? 0, y: v?.[1] ?? 0, z: v?.[2] ?? 0 });
++
++/** 把 seq/all 树编译成「绝对开始时间 + 时长」的平坦 cue 列表 */
++function compile(node, start) {
++  const n = Array.isArray(node) ? { type: 'seq', items: node } : node;
++  if (!n) return { duration: 0, items: [] };
++  if (n.type === 'seq') {
++    let cursor = start;
++    const items = [];
++    for (const child of n.items ?? []) {
++      const r = compile(child, cursor);
++      items.push(...r.items);
++      cursor += r.duration;
++    }
++    return { duration: cursor - start, items };
++  }
++  if (n.type === 'all') {
++    let duration = 0;
++    const items = [];
++    for (const child of n.items ?? []) {
++      const r = compile(child, start);
++      items.push(...r.items);
++      duration = Math.max(duration, r.duration);
++    }
++    return { duration, items };
++  }
++  const dur = Math.max(0, n.dur ?? 0);
++  return { duration: dur, items: [{ ...n, start, dur }] };
++}
++
++export function createTimeline(scene, { onSay } = {}) {
++  let items = [];
++  let total = 0;
++  let elapsed = 0;
++  let playing = false;
++  let paused = false;
++  let offFrame = null;
++  let watchdog = 0;
++  let lastProgress = 0;
++  let resolvePlay = null;
++
++  const cue = (def) => ({
++    type: 'cue',
++    id: def.id,
++    dur: Math.max(0, def.dur ?? 0),
++    onStart: def.onStart,
++    onEnd: def.onEnd,
++    update: def.update,
++    poster: def.poster ?? (def.update ? () => def.update(1) : undefined),
++  });
++
++  const seq = (...list) => ({ type: 'seq', items: list.flat(Infinity).filter(Boolean) });
++  const all = (...list) => ({ type: 'all', items: list.flat(Infinity).filter(Boolean) });
++  const wait = (ms) => cue({ id: 'wait', dur: ms });
++
++  /** 纯函数副作用：正常播放执行一次，跳过时按队列位置执行一次 */
++  const call = (fn, id = 'call') => ({
++    type: 'cue',
++    id,
++    dur: 0,
++    onStart: fn,
++    poster: undefined,
++  });
++
++  const camSnapshot = () => ({
++    radius: scene.camState.radius,
++    phi: scene.camState.phi,
++    theta: scene.camState.theta,
++    target: scene.camState.target.clone(),
++  });
++
++  const applyCam = (from, to, e) => {
++    const s = scene.camState;
++    s.radius = from.radius + (to.radius - from.radius) * e;
++    s.phi = from.phi + (to.phi - from.phi) * e;
++    s.theta = from.theta + (to.theta - from.theta) * e;
++    s.target.lerpVectors(from.target, to.target, e);
++    scene._updateCamera(true);
++  };
++
++  /** 运镜：只写 camState，随后立刻收敛相机，避免 0.12 lerp 造成的「跳过没跳」 */
++  const camTo = (to, dur = 1000, { ease = 'inOutQuint', id = 'cam' } = {}) => {
++    const fn = easeOf(ease);
++    let from = null;
++    let dst = null;
++    const build = () => {
++      from = camSnapshot();
++      const p = rawVec(to.target ?? from.target);
++      dst = {
++        radius: to.radius ?? from.radius,
++        phi: to.phi ?? from.phi,
++        theta: to.theta ?? from.theta,
++        target: from.target.clone().set(p.x, p.y, p.z),
++      };
++    };
++    return cue({
++      id,
++      dur,
++      onStart: build,
++      update: (t) => { if (!dst) build(); applyCam(from, dst, fn(t)); },
++      poster: () => { if (!dst) build(); applyCam(from, dst, 1); },
++    });
++  };
++
++  /** 场景组件/精灵位移 */
++  const moveTo = (obj, to, dur = 600, { ease = 'inOutQuad', id = 'move' } = {}) => {
++    const fn = easeOf(ease);
++    let from = null;
++    let dst = null;
++    const build = () => {
++      from = obj.position.clone();
++      const p = rawVec(to);
++      dst = from.clone().set(p.x, p.y, p.z);
++    };
++    return cue({
++      id,
++      dur,
++      onStart: build,
++      update: (t) => { if (!dst) build(); obj.position.lerpVectors(from, dst, fn(t)); },
++      poster: () => { if (!dst) build(); obj.position.copy(dst); },
++    });
++  };
++
++  /** 数值属性（rotation.x/y/z、材质 opacity 等） */
++  const numTo = (obj, key, to, dur = 500, { ease = 'inOutQuad', id = 'num' } = {}) => {
++    const fn = easeOf(ease);
++    let from = null;
++    const build = () => { from = obj[key] ?? 0; };
++    return cue({
++      id,
++      dur,
++      onStart: build,
++      update: (t) => { if (from === null) build(); obj[key] = from + (to - from) * fn(t); },
++      poster: () => { if (from === null) build(); obj[key] = to; },
++    });
++  };
++
++  /** 对白：打字机 + 停留；跳过时直接置为完整句 */
++  const say = (text, { who = '', hold = 1600, type = 26 } = {}) => {
++    const typeMs = Math.max(0, text.length * type);
++    return cue({
++      id: 'say',
++      dur: typeMs + hold,
++      onStart: () => onSay?.({ text, who, full: false }),
++      poster: () => onSay?.({ text, who, full: true }),
++      onEnd: () => onSay?.({ clear: true }),
++    });
++  };
++
++  const disarm = () => {
++    if (watchdog) clearInterval(watchdog);
++    watchdog = 0;
++  };
++
++  /** 看门狗只看「是否还在推进」，不预设总时长：低帧率下不会把正常播放提前掐断 */
++  const arm = () => {
++    lastProgress = Date.now();
++    if (watchdog) return;
++    watchdog = setInterval(() => {
++      if (!playing || paused) return;
++      if (Date.now() - lastProgress > 8000) skip();
++    }, 1000);
++  };
++
++  const finish = () => {
++    if (!playing) return;
++    playing = false;
++    paused = false;
++    if (offFrame) offFrame();
++    offFrame = null;
++    disarm();
++    const done = resolvePlay;
++    resolvePlay = null;
++    done?.();
++  };
++
++  const tick = (dt) => {
++    if (!playing || paused) return;
++    elapsed += Math.min(Math.max(dt, 0), 0.1) * 1000;
++    lastProgress = Date.now();
++    for (const it of items) {
++      if (elapsed < it.start) continue;
++      if (it.ended) continue;
++      const local = it.dur > 0 ? Math.min(1, (elapsed - it.start) / it.dur) : 1;
++      if (!it.started) {
++        it.started = true;
++        it.onStart?.();
++        // 相位标记可能在这一刻请求暂停，暂停后不再启动同一帧的后续 cue
++        if (paused) break;
++      }
++      it.update?.(local);
++      if (local >= 1) {
++        it.ended = true;
++        it.onEnd?.();
++      }
++    }
++    if (elapsed >= total) finish();
++  };
++
++  /** 调试用：停在某一帧（截图/验收），暂停期间看门狗不触发 */
++  const pause = () => {
++    if (!playing || paused) return;
++    paused = true;
++    disarm();
++  };
++
++  const resume = () => {
++    if (!playing || !paused) return;
++    paused = false;
++    arm();
++  };
++
++  /** 跳到整段演出终态：所有 cue 依次落到 poster，然后 resolve */
++  const skip = () => {
++    if (!playing) return;
++    paused = false;
++    for (const it of items) {
++      if (!it.started) {
++        it.started = true;
++        it.onStart?.();
++      }
++      it.update?.(1);
++      if (!it.ended) {
++        it.ended = true;
++        it.onEnd?.();
++      }
++    }
++    for (const it of items) it.poster?.();
++    elapsed = total;
++    finish();
++  };
++
++  /** 中止：不落终态，只保证 Promise 结算（退出关卡/销毁时用） */
++  const abort = () => {
++    if (!playing) {
++      offFrame?.();
++      offFrame = null;
++      disarm();
++      return;
++    }
++    finish();
++  };
++
++  const play = (root) => {
++    abort();
++    const compiled = compile(root, 0);
++    items = compiled.items.map((it) => ({ ...it, started: false, ended: false }));
++    total = Math.max(1, compiled.duration);
++    elapsed = 0;
++    playing = true;
++    paused = false;
++    return new Promise((resolve) => {
++      resolvePlay = resolve;
++      offFrame = scene.onFrame((dt) => tick(dt));
++      arm();
++      tick(0);
++    });
++  };
++
++  const destroy = () => {
++    abort();
++    items = [];
++  };
++
++  return {
++    cue, seq, all, wait, call,
++    camTo, moveTo, numTo, say,
++    play, skip, abort, destroy, pause, resume,
++    get playing() { return playing; },
++    get paused() { return paused; },
++    get duration() { return total; },
++  };
++}
+diff --git a/src/game/runner.js b/src/game/runner.js
+index edade2b..8916ee4 100644
+--- a/src/game/runner.js
++++ b/src/game/runner.js
+@@ -11,6 +11,7 @@ import { createInteriorHub } from './interiorHub.js';
+ import { createBookcase } from '../ui/bookcase.js';
+ import { createAnchors } from './anchors.js';
+ import { nextHuziLine, resolveNpcState } from './npcState.js';
++import { playLevelStory } from './story.js';
+ 
+ export class Runner {
+   constructor() {
+@@ -108,6 +109,16 @@ export class Runner {
+     // 调试：?variant=B 可直接查看某个场景变体
+     const qv = new URLSearchParams(location.search).get('variant');
+     if (qv) this.scene.setVariant(qv.toUpperCase(), { animate: false, push: 0 });
++    // 第一关线性开场（特性开关）：第 2–6 关没有 level.story，行为完全不变。
++    // ?stage=n（n>0）沿用旧的调试直达语义，不插播开场。
++    if (level.story?.enabled && startStage === 0) {
++      await playLevelStory({
++        level,
++        mainScene: this.scene,
++        stageEl: this.elStage,
++        hudEl: this.elHud,
++      });
++    }
+     this.stepEls.forEach((el, k) => { el.className = 'step' + (k < startStage ? ' done' : ''); });
+     this.goto(startStage);
+   }
+diff --git a/src/game/story.js b/src/game/story.js
+new file mode 100644
+index 0000000..42bad2a
+--- /dev/null
++++ b/src/game/story.js
+@@ -0,0 +1,233 @@
++import { Hd2dScene } from '../engine/hd2d.js';
++import { createTimeline } from '../engine/timeline.js';
++import { buildPrologue1, buildPrologue1Cues } from '../story/level1.js';
++import { hasSeenStory, markStorySeen } from './storySave.js';
++
++/**
++ * 第一关线性开场原型：只负责「过场 + 第一天交接」。
++ * 用 level.story.enabled 做特性开关，第 2–6 关没有该字段，Runner 不会调用这里。
++ */
++
++const BANG_OFFSET = -0.55;
++
++function createLayer(story) {
++  const layer = document.createElement('div');
++  layer.className = 'story-layer';
++  const fd = story.firstDay ?? {};
++  layer.innerHTML = `
++    <div class="story-view"></div>
++    <div class="story-sub" aria-live="polite"><span class="who"></span><span class="what"></span></div>
++    <div class="story-bang" aria-hidden="true">！</div>
++    <button class="story-skip" type="button" aria-label="跳过开场">⏩</button>
++    <div class="story-card" hidden>
++      <div class="kicker">${fd.kicker ?? '第一天'}</div>
++      <p class="line">${fd.line ?? ''}</p>
++      <div class="acts"></div>
++    </div>`;
++  document.getElementById('ui-root').appendChild(layer);
++  return layer;
++}
++
++function makeSay(layer) {
++  const sub = layer.querySelector('.story-sub');
++  const whoEl = sub.querySelector('.who');
++  const whatEl = sub.querySelector('.what');
++  let timer = 0;
++  return (evt = {}) => {
++    clearInterval(timer);
++    if (evt.clear) {
++      sub.classList.remove('show');
++      whoEl.textContent = '';
++      whatEl.textContent = '';
++      return;
++    }
++    const text = evt.text ?? '';
++    whoEl.textContent = evt.who ?? '';
++    sub.classList.add('show');
++    if (evt.full) {
++      whatEl.textContent = text;
++      return;
++    }
++    whatEl.textContent = '';
++    let i = 0;
++    timer = setInterval(() => {
++      i += 1;
++      whatEl.textContent = text.slice(0, i);
++      if (i >= text.length) clearInterval(timer);
++    }, 26);
++  };
++}
++
++function makeBang(layer, scene) {
++  const el = layer.querySelector('.story-bang');
++  let off = null;
++  return {
++    show(actor) {
++      el.classList.add('show');
++      off?.();
++      off = scene.onFrame(() => {
++        const p = scene.project(actor.headWorld(BANG_OFFSET));
++        const x = Math.max(28, Math.min(window.innerWidth - 28, p.x + 34));
++        const y = Math.max(56, Math.min(window.innerHeight - 40, p.y));
++        el.style.left = `${x}px`;
++        el.style.top = `${y}px`;
++        el.style.display = p.visible ? 'flex' : 'none';
++      });
++    },
++    hide() {
++      el.classList.remove('show');
++      el.style.display = 'none';
++      off?.();
++      off = null;
++    },
++  };
++}
++
++async function playPrologue({ level, layer, view }) {
++  const story = level.story;
++  let scene = null;
++  let tl = null;
++  let refs = null;
++  let offKey = null;
++  let skipBtn = null;
++  let completed = false;
++
++  try {
++    scene = new Hd2dScene(view, document.createElement('div'));
++    scene.focusLock = true;
++    refs = await buildPrologue1(scene);
++    const bangCtl = makeBang(layer, scene);
++    tl = createTimeline(scene, { onSay: makeSay(layer) });
++    const hold = new URLSearchParams(location.search).get('storyhold');
++    const phase = (name) => {
++      layer.dataset.phase = name;
++      // ?storyhold=wide 等：停在指定构图，方便截图验收；默认不生效
++      if (hold && hold === name) tl.pause();
++    };
++    const script = buildPrologue1Cues(tl, refs, {
++      showBang: () => bangCtl.show(refs.huzi),
++      hideBang: () => bangCtl.hide(),
++      phase,
++    });
++    if (import.meta.env?.DEV) {
++      window.__l1Story = { timeline: tl, scene, resume: () => tl.resume(), skip: () => tl.skip() };
++    }
++
++    skipBtn = layer.querySelector('.story-skip');
++    skipBtn.hidden = false;
++    skipBtn.onclick = () => tl.skip();
++    const onKey = (e) => {
++      if (e.key === 'Escape') {
++        e.preventDefault();
++        tl.skip();
++      }
++    };
++    offKey = onKey;
++    window.addEventListener('keydown', onKey);
++
++    await tl.play(script);
++    completed = true;
++  } catch (err) {
++    // 过场失败也要落到终态并继续，不能白屏或卡流程
++    console.warn('[l1-story] 开场演出异常，已跳到第一天占位节点：', err?.message ?? err);
++  } finally {
++    if (offKey) window.removeEventListener('keydown', offKey);
++    if (skipBtn) skipBtn.hidden = true;
++    if (import.meta.env?.DEV && refs && scene) {
++      // 验收用：跳过与播完的终态必须一致
++      const p = refs.huzi.sprite.position;
++      window.__l1StoryFinal = {
++        cam: {
++          radius: scene.camState.radius,
++          phi: scene.camState.phi,
++          theta: scene.camState.theta,
++          target: scene.camState.target.toArray(),
++        },
++        huzi: [p.x, p.y, p.z],
++        scale: refs.huzi.sprite.scale.toArray(),
++      };
++    }
++    tl?.destroy();
++    refs?.dispose?.();
++    scene?.destroy();
++    view.innerHTML = '';
++    layer.querySelector('.story-sub')?.classList.remove('show');
++    layer.querySelector('.story-bang')?.classList.remove('show');
++    if (import.meta.env?.DEV) delete window.__l1Story;
++  }
++
++  // 只有真正播完/跳过才记为已看过；异常中断则下次重播
++  if (completed) markStorySeen(level.id, story.prologue?.id ?? 'n01', 'n02');
++}
++
++function showCard(layer, { replayable }) {
++  const card = layer.querySelector('.story-card');
++  const acts = card.querySelector('.acts');
++  acts.innerHTML = '';
++  layer.querySelector('.story-skip').hidden = true;
++  card.hidden = false;
++  return new Promise((resolve) => {
++    const cont = document.createElement('button');
++    cont.type = 'button';
++    cont.className = 'btn primary';
++    cont.textContent = '继续';
++    cont.onclick = () => { card.hidden = true; resolve('continue'); };
++    acts.appendChild(cont);
++
++    if (replayable) {
++      const again = document.createElement('button');
++      again.type = 'button';
++      again.className = 'btn ghost';
++      again.textContent = '重看开场';
++      again.onclick = () => { card.hidden = true; resolve('replay'); };
++      acts.appendChild(again);
++    }
++
++    cont.focus();
++  });
++}
++
++/**
++ * 进入第一关前调用；resolve 时主场景已经可以接管。
++ * 返回 { played, skipped } 便于调试输出。
++ */
++export async function playLevelStory({ level, mainScene, stageEl, hudEl }) {
++  const story = level.story;
++  if (!story?.enabled) return { played: false, skipped: true };
++
++  // 调试：?cut=skip 直接进入原有阶段，不写存档
++  if (new URLSearchParams(location.search).get('cut') === 'skip') return { played: false, skipped: true };
++
++  const layer = createLayer(story);
++  hudEl.style.visibility = 'hidden';
++  stageEl.style.display = 'none';
++  mainScene.paused = true;
++
++  let seen = hasSeenStory(level.id, story.prologue?.id ?? 'n01');
++  let needPlay = !seen;
++  let played = false;
++
++  try {
++    for (;;) {
++      if (needPlay) {
++        await playPrologue({ level, layer, view: layer.querySelector('.story-view') });
++        played = true;
++        seen = true;
++        needPlay = false;
++      }
++      const choice = await showCard(layer, { replayable: seen });
++      if (choice === 'replay') {
++        needPlay = true;
++        continue;
++      }
++      break;
++    }
++  } finally {
++    layer.remove();
++    mainScene.paused = false;
++    stageEl.style.display = 'block';
++    hudEl.style.visibility = '';
++  }
++
++  return { played, skipped: false };
++}
+diff --git a/src/game/storySave.js b/src/game/storySave.js
+new file mode 100644
+index 0000000..ee3cc5a
+--- /dev/null
++++ b/src/game/storySave.js
+@@ -0,0 +1,57 @@
++/**
++ * 剧情存档：只记录「哪些过场看过」，不记录分数、阶段或台账。
++ * 旧键 geo4.progress.v1 / geo4.longline.v1 一律不碰。
++ *
++ * 结构：
++ * { v: 1, levels: { 1: { seen: ['n01'], node: 'n02', at: 1734600000000 } } }
++ */
++export const STORY_KEY = 'geo4.story.v1';
++
++const empty = () => ({ v: 1, levels: {} });
++
++/** 宽容读取：缺键、坏 JSON、版本不符都返回空档，不抛错 */
++export function readStory() {
++  try {
++    const raw = JSON.parse(localStorage.getItem(STORY_KEY) || 'null');
++    if (!raw || raw.v !== 1 || !raw.levels || typeof raw.levels !== 'object') return empty();
++    const levels = {};
++    for (const [key, val] of Object.entries(raw.levels)) {
++      const id = Number(key);
++      if (!Number.isFinite(id) || !val || typeof val !== 'object') continue;
++      levels[id] = {
++        seen: Array.isArray(val.seen) ? val.seen.filter((x) => typeof x === 'string') : [],
++        node: typeof val.node === 'string' ? val.node : undefined,
++        at: Number.isFinite(val.at) ? val.at : undefined,
++      };
++    }
++    return { v: 1, levels };
++  } catch (_) {
++    return empty();
++  }
++}
++
++/** 未知节点（版本回滚/改名）按「没看过」处理，从片头重播 */
++export function hasSeenStory(levelId, nodeId) {
++  if (!nodeId) return false;
++  const level = readStory().levels[levelId];
++  return !!level?.seen?.includes(nodeId);
++}
++
++/** 幂等标记：重复跳过/重看/刷新不会产生重复记录，也不会覆盖旧字段 */
++export function markStorySeen(levelId, nodeId, node) {
++  const data = readStory();
++  const cur = data.levels[levelId] ?? { seen: [] };
++  const seen = Array.isArray(cur.seen) ? [...cur.seen] : [];
++  if (nodeId && !seen.includes(nodeId)) seen.push(nodeId);
++  data.levels[levelId] = {
++    seen,
++    node: node ?? cur.node,
++    at: Date.now(),
++  };
++  try {
++    localStorage.setItem(STORY_KEY, JSON.stringify(data));
++  } catch (_) {
++    // 隐私模式/配额满时静默失败，不阻断过场
++  }
++  return data.levels[levelId];
++}
+diff --git a/src/levels/level1.js b/src/levels/level1.js
+index 4b97074..5983884 100644
+--- a/src/levels/level1.js
++++ b/src/levels/level1.js
+@@ -425,6 +425,34 @@ export default {
+   thumb: '/art/scene/thumb_desert.png',
+   brief: '包兰铁路沙坡头段，中国最早开展治沙的地方。调查队只批到六个作业时段，风不等报告。',
+ 
++  // 第一关线性化（原型）：只接入开场过场与「第一天」交接，stages 与旧路径一律不动。
++  // 用 story.enabled 做特性开关，第 2–6 关没有该字段即保持原行为。
++  story: {
++    version: 1,
++    enabled: true,
++    start: 'n01',
++    prologue: {
++      id: 'n01',
++      kind: 'cutscene',
++      title: '进站',
++      scene: 'prologue1',
++      skippable: true,
++      poster: 'prologue.arrive.end',
++      next: 'n02',
++    },
++    firstDay: {
++      id: 'n02',
++      kind: 'cutscene',
++      kicker: '第一天 · 上午',
++      place: '中卫站 → 村口',
++      line: '风从铁路那边来。你拎着仪器箱走下站台，鞋底碾过一层细沙；铁路和沙丘离得很近。',
++    },
++    nodes: [
++      { id: 'n01', kind: 'cutscene', title: '进站', next: 'n02' },
++      { id: 'n02', kind: 'cutscene', title: '第一天', next: null },
++    ],
++  },
++
+   slots: 6,
+   fieldwork: { points: POINTS, keys: KEYS },
+ 
+diff --git a/src/story/level1.js b/src/story/level1.js
+new file mode 100644
+index 0000000..9c1ad45
+--- /dev/null
++++ b/src/story/level1.js
+@@ -0,0 +1,490 @@
++import * as THREE from 'three';
++import { EASINGS } from '../engine/timeline.js';
++import { createSpriteActor } from '../engine/actor.js';
++
++/**
++ * 第一关开场「进站」：灰盒站台 + 轨道 + 列车 + 风沙粒子。
++ * 资产未到位前全部用基础几何体搭白模，用来验证时间轴、运镜、跳过与角色动作。
++ * 坐标直接用 three 坐标（不经 Blender b2t 转换）；只有精灵仍按 b2t 约定传 at。
++ */
++
++const START_X = 34;             // 列车初始偏移（从画面右侧进站）
++const PLATFORM_Y = 0.6;         // 站台面高度
++const DOOR_X = -1.2;            // 车门中心（世界 x）
++const TRAIN_Z = -2.7;           // 列车中心线
++const WINDOW = { x: 2.6, y: 3.0, z: -1.28 }; // 特写车窗（世界坐标，列车停稳时）
++const HUZI_START = [-1.2, 1.15, -1.0];
++
++const COLORS = {
++  sand: 0xc2a679,
++  sandDark: 0xa98f66,
++  concrete: 0xb7b1a3,
++  concreteDark: 0x8f897c,
++  steel: 0x5b615c,
++  steelDark: 0x3e453f,
++  rail: 0x6d6153,
++  sleeper: 0x4a4037,
++  train: 0x47604f,
++  trainDark: 0x2f4038,
++  rust: 0x8a5a3c,
++  glass: 0x9fb4b3,
++  coat: 0x5a6c74,
++  trouser: 0x2b3439,
++  skin: 0xc9a27a,
++  pack: 0x6b573a,
++};
++
++const lam = (color, opts = {}) => new THREE.MeshLambertMaterial({ color, ...opts });
++
++function mesh(geo, material, pos = [0, 0, 0], { cast = true, receive = true } = {}) {
++  const m = new THREE.Mesh(geo, material);
++  m.position.set(...pos);
++  m.castShadow = cast;
++  m.receiveShadow = receive;
++  return m;
++}
++
++function box(w, h, d, color, x, y, z, opts = {}) {
++  return mesh(new THREE.BoxGeometry(w, h, d), lam(color), [x, y, z], opts);
++}
++
++function signTexture(text) {
++  const c = document.createElement('canvas');
++  c.width = 256;
++  c.height = 64;
++  const g = c.getContext('2d');
++  g.fillStyle = '#2c3a32';
++  g.fillRect(0, 0, c.width, c.height);
++  g.strokeStyle = '#e6eade';
++  g.lineWidth = 4;
++  g.strokeRect(4, 4, c.width - 8, c.height - 8);
++  g.fillStyle = '#e6eade';
++  g.font = 'bold 34px monospace';
++  g.textAlign = 'center';
++  g.textBaseline = 'middle';
++  g.fillText(text, c.width / 2, c.height / 2 + 2);
++  const tex = new THREE.CanvasTexture(c);
++  tex.magFilter = THREE.NearestFilter;
++  tex.minFilter = THREE.LinearFilter;
++  tex.colorSpace = THREE.SRGBColorSpace;
++  return tex;
++}
++
++function makeDust(count, bounds, { size = 2, color = 0xead9b0, opacity = 0.6 } = {}) {
++  const pos = new Float32Array(count * 3);
++  const vel = new Float32Array(count);
++  for (let i = 0; i < count; i++) {
++    pos[i * 3] = bounds.x[0] + Math.random() * (bounds.x[1] - bounds.x[0]);
++    pos[i * 3 + 1] = bounds.y[0] + Math.random() * (bounds.y[1] - bounds.y[0]);
++    pos[i * 3 + 2] = bounds.z[0] + Math.random() * (bounds.z[1] - bounds.z[0]);
++    vel[i] = 1.4 + Math.random() * 3.2;
++  }
++  const geo = new THREE.BufferGeometry();
++  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
++  const mat = new THREE.PointsMaterial({
++    color,
++    size,
++    sizeAttenuation: false,
++    transparent: true,
++    opacity,
++    depthWrite: false,
++  });
++  const points = new THREE.Points(geo, mat);
++  points.frustumCulled = false;
++  return { points, geo, mat, pos, vel, bounds };
++}
++
++function buildTrain() {
++  const group = new THREE.Group();
++  group.position.set(START_X, 0, TRAIN_Z);
++  const wheels = [];
++
++  const addWheels = (cx, len) => {
++    for (const dx of [-len * 0.3, -len * 0.1, len * 0.1, len * 0.3]) {
++      for (const dz of [-0.72, 0.72]) {
++        const geo = new THREE.CylinderGeometry(0.45, 0.45, 0.2, 12);
++        geo.rotateX(Math.PI / 2);
++        const w = mesh(geo, lam(COLORS.steelDark), [cx + dx, 0.55, dz], { receive: false });
++        group.add(w);
++        wheels.push(w);
++      }
++    }
++  };
++
++  const addCar = (cx, len, isLoco = false) => {
++    const bodyH = isLoco ? 2.6 : 2.9;
++    group.add(box(len, bodyH, 2.8, COLORS.train, cx, 1.05 + bodyH / 2, 0));
++    group.add(box(len + 0.2, 0.22, 2.9, COLORS.trainDark, cx, 1.05 + bodyH + 0.1, 0));
++    group.add(box(len - 0.6, 0.45, 2.0, COLORS.trainDark, cx, 0.92, 0));
++    addWheels(cx, len);
++    return bodyH;
++  };
++
++  addCar(0, 12);
++  addCar(12.6, 12);
++  addCar(25.2, 11, true);
++
++  // 车厢 A：车窗 + 车门（朝向站台的一侧，本地 +z）
++  for (const wx of [-5.0, -3.6, -2.2, 0.0, 2.6, 4.0, 5.1]) {
++    group.add(box(1.25, 1.05, 0.06, COLORS.trainDark, wx, WINDOW.y, 1.41, { cast: false }));
++    group.add(box(1.03, 0.83, 0.03, COLORS.glass, wx, WINDOW.y, 1.45, { cast: false }));
++  }
++  // 特写车窗：玻璃上的沙粒与一道抹痕（贴在车体上，随车移动）
++  const grains = new THREE.Group();
++  for (let i = 0; i < 26; i++) {
++    const s = 0.006 + Math.random() * 0.008;
++    const grain = box(s, s, 0.004, 0xd8c08c, WINDOW.x - 0.45 + Math.random() * 0.9, WINDOW.y - 0.36 + Math.random() * 0.72, 1.47, { cast: false, receive: false });
++    grain.rotation.z = Math.random() * Math.PI;
++    grains.add(grain);
++  }
++  grains.add(box(0.52, 0.025, 0.008, 0xb9a887, WINDOW.x, WINDOW.y - 0.28, 1.47, { cast: false, receive: false }));
++  group.add(grains);
++
++  // 车门：铰链在左，向外（+z）转开
++  group.add(box(1.24, 2.15, 0.03, 0x1e2723, DOOR_X, 2.17, 1.42, { cast: false }));
++  const doorPivot = new THREE.Group();
++  doorPivot.position.set(DOOR_X - 0.6, 1.15, 1.46);
++  const panel = box(1.2, 2.05, 0.06, COLORS.trainDark, 0.6, 1.02, 0);
++  doorPivot.add(panel);
++  group.add(doorPivot);
++
++  // 车门踏梯
++  group.add(box(1.3, 0.12, 0.6, COLORS.steel, DOOR_X, 0.92, 1.95));
++  group.add(box(1.1, 0.12, 0.4, COLORS.steelDark, DOOR_X, 0.68, 2.2));
++
++  // 车头细节
++  group.add(box(0.5, 0.5, 0.5, COLORS.steelDark, 25.2 - 4.2, 4.35, 0.8));
++  group.add(box(1.1, 0.7, 2.4, COLORS.rust, 25.2 + 5.2, 1.9, 0));
++
++  return { group, wheels, doorPivot };
++}
++
++function buildPlayer() {
++  const g = new THREE.Group();
++  g.add(box(0.17, 0.74, 0.2, COLORS.trouser, -0.14, 0.37, 0));
++  g.add(box(0.17, 0.74, 0.2, COLORS.trouser, 0.14, 0.37, 0));
++  g.add(box(0.54, 0.8, 0.34, COLORS.coat, 0, 1.12, 0));
++  g.add(box(0.13, 0.72, 0.18, COLORS.coat, -0.34, 1.12, 0));
++  g.add(box(0.13, 0.72, 0.18, COLORS.coat, 0.34, 1.12, 0));
++  g.add(box(0.4, 0.55, 0.22, COLORS.pack, 0, 1.1, -0.26));
++  g.add(mesh(new THREE.SphereGeometry(0.18, 10, 8), lam(COLORS.skin), [0, 1.7, 0]));
++  g.add(box(0.42, 0.1, 0.42, COLORS.steelDark, 0, 1.86, 0, { cast: false }));
++  g.visible = false;
++  return g;
++}
++
++export async function buildPrologue1(scene) {
++  scene.scene.fog = new THREE.Fog(0xcdb98f, 46, 240);
++  scene.renderer.setClearColor(0xcdb98f, 1);
++  scene.camera.fov = 26;
++  scene.camera.updateProjectionMatrix();
++  scene.postMat.uniforms.uTilt.value = 0.25;
++  scene.sun.position.set(-50, 80, 60);
++  scene.sun.intensity = 4.8;
++  scene.hemi.intensity = 2.2;
++  scene.camState.radius = 2.9;
++  // 过场期间关闭待机飘移：跳过与播完的相机终态必须逐位一致
++  scene.idleDrift = false;
++  scene.camState.phi = 0.02;
++  scene.camState.theta = 0.0;
++  scene.camState.target.set(START_X + WINDOW.x, WINDOW.y, WINDOW.z);
++  scene._updateCamera(true);
++
++  const root = new THREE.Group();
++  scene.scene.add(root);
++
++  // 地面与站台
++  root.add(box(360, 0.2, 360, COLORS.sand, 0, -0.1, 0, { cast: false }));
++  root.add(box(54, 0.6, 7, COLORS.concrete, 0, 0.3, 3.0));
++  root.add(box(54, 0.14, 0.28, COLORS.concreteDark, 0, 0.67, -0.34, { cast: false }));
++
++  // 轨道与轨枕
++  for (const dz of [-0.72, 0.72]) root.add(box(140, 0.12, 0.16, COLORS.rail, 0, 0.08, TRAIN_Z + dz, { cast: false }));
++  for (let x = -64; x <= 64; x += 4) {
++    root.add(box(0.26, 0.1, 2.8, COLORS.sleeper, x, 0.03, TRAIN_Z, { cast: false }));
++  }
++
++  // 站房、站牌、长凳、灯柱
++  root.add(box(44, 5.2, 8, COLORS.sandDark, 0, 2.6, -14));
++  for (const wx of [-14, -8, -2, 4, 10, 16]) {
++    root.add(box(1.4, 1.0, 0.1, COLORS.trainDark, wx, 2.6, -9.95, { cast: false }));
++  }
++  const sign = new THREE.Mesh(
++    new THREE.PlaneGeometry(4.4, 1.1),
++    new THREE.MeshBasicMaterial({ map: signTexture('中卫站'), transparent: false }),
++  );
++  sign.position.set(8.5, 2.7, 6.4);
++  root.add(sign);
++  root.add(box(0.16, 2.4, 0.16, COLORS.steelDark, 6.5, 1.8, 6.4));
++  root.add(box(0.16, 2.4, 0.16, COLORS.steelDark, 10.5, 1.8, 6.4));
++  root.add(box(2.8, 0.14, 0.62, COLORS.pack, -8, 1.05, 3.4));
++  root.add(box(2.8, 0.7, 0.12, COLORS.pack, -8, 1.4, 3.68));
++  for (const lx of [-12, 2, 16]) {
++    root.add(box(0.14, 3.4, 0.14, COLORS.steelDark, lx, 2.3, 5.6));
++    root.add(box(0.42, 0.32, 0.42, 0xf2dfae, lx, 4.2, 5.6, { cast: false }));
++  }
++
++  // 远景沙丘
++  for (const [dx, dz, s] of [[-40, -34, 16], [-12, -40, 22], [20, -36, 18], [48, -30, 14]]) {
++    const dune = mesh(new THREE.ConeGeometry(s, s * 0.42, 9), lam(COLORS.sandDark), [dx, 0, dz], { cast: false });
++    root.add(dune);
++  }
++
++  // 列车
++  const train = buildTrain();
++  root.add(train.group);
++
++  // 玩家（灰盒小人）
++  const player = buildPlayer();
++  player.position.set(DOOR_X, 1.15, -1.75);
++  root.add(player);
++
++  // 虎子：精灵 + 序列帧封装；先从车门内待命，玩家下车后再出现
++  const huzi = await createSpriteActor(scene, {
++    at: [HUZI_START[0], -HUZI_START[2], HUZI_START[1]],
++    size: 2.4,
++    name: '虎子',
++    shadow: false,
++  });
++  await huzi.setPose('stand');
++  huzi.sprite.visible = false;
++
++  // 风沙粒子：镜头特写时在玻璃与站台之间流动
++  const dust = makeDust(420, { x: [-14, 14], y: [0.4, 6.5], z: [-1.4, 5.5] }, { size: 2, opacity: 0.55 });
++  root.add(dust.points);
++
++  // 车门扬尘
++  const burst = makeDust(70, { x: [DOOR_X - 0.8, DOOR_X + 0.8], y: [0.5, 1.6], z: [-0.9, 0.2] }, { size: 3, opacity: 0 });
++  burst.mat.opacity = 0;
++  root.add(burst.points);
++  const burstEmit = () => {
++    const pos = burst.geo.attributes.position;
++    for (let i = 0; i < burst.vel.length; i++) {
++      pos.setXYZ(i, DOOR_X - 0.8 + Math.random() * 1.6, 0.5 + Math.random() * 1.1, -0.9 + Math.random() * 1.1);
++    }
++    pos.needsUpdate = true;
++    burst.mat.opacity = 0.85;
++  };
++
++  const offDust = scene.onFrame((dt) => {
++    for (const cloud of [dust, burst]) {
++      const pos = cloud.geo.attributes.position;
++      const arr = pos.array;
++      for (let i = 0; i < cloud.vel.length; i++) {
++        arr[i * 3] += cloud.vel[i] * dt;
++        if (arr[i * 3] > cloud.bounds.x[1]) arr[i * 3] = cloud.bounds.x[0];
++        arr[i * 3 + 2] += Math.sin((arr[i * 3] + i) * 0.7) * dt * 0.25;
++      }
++      pos.needsUpdate = true;
++    }
++  });
++
++  const dispose = () => {
++    offDust();
++    scene.scene.remove(root);
++    root.traverse((o) => {
++      if (!o.isMesh) return;
++      o.geometry?.dispose();
++      const mats = Array.isArray(o.material) ? o.material : [o.material];
++      for (const m of mats) {
++        m?.map?.dispose?.();
++        m?.dispose?.();
++      }
++    });
++    dust.geo.dispose();
++    dust.mat.dispose();
++    burst.geo.dispose();
++    burst.mat.dispose();
++  };
++
++  return {
++    scene,
++    root,
++    train: train.group,
++    wheels: train.wheels,
++    doorPivot: train.doorPivot,
++    windowLocal: { ...WINDOW },
++    player,
++    huzi,
++    burst: { ...burst, emit: burstEmit },
++    dispose,
++  };
++}
++
++/** 开场分镜：特写 → 进站停稳 → 拉远 → 车门 → 玩家下车 → 虎子三跳 → 张望 → 注意 → 台词 */
++export function buildPrologue1Cues(tl, r, fx = {}) {
++  const { train, wheels, doorPivot, player, huzi, burst, scene } = r;
++
++  const arrival = tl.cue({
++    id: 'train-arrive',
++    dur: 4200,
++    onStart: () => { train.visible = true; },
++    update: (t) => {
++      const e = EASINGS.outCubic(t); // 进站减速：先快后慢
++      const x = -START_X * (1 - e);
++      train.position.x = x;
++      const spin = -x / 0.45;
++      for (const w of wheels) w.rotation.z = spin;
++      train.position.y = t > 0.93 ? Math.sin(((t - 0.93) / 0.07) * Math.PI) * 0.035 : 0;
++      // 特写阶段镜头跟着车窗走，拉远与进站同时发生
++      scene.camState.target.set(x + r.windowLocal.x, r.windowLocal.y, r.windowLocal.z);
++      scene.camState.radius = 2.9 + 7.0 * t;
++      scene._updateCamera(true);
++    },
++    poster: () => {
++      train.position.set(0, 0, TRAIN_Z);
++      for (const w of wheels) w.rotation.z = 0;
++      scene.camState.target.set(r.windowLocal.x, r.windowLocal.y, r.windowLocal.z);
++      scene.camState.radius = 9.9;
++      scene._updateCamera(true);
++    },
++  });
++
++  /** 虎子单次弧跳，落地由 land() 做挤压 */
++  const hop = (to, height, dur) => {
++    let from = null;
++    return tl.cue({
++      id: 'huzi-hop',
++      dur,
++      onStart: () => {
++        from = huzi.groundPos();
++        huzi.setPose('hop_up');
++      },
++      update: (t) => {
++        if (!from) from = huzi.groundPos();
++        const air = Math.sin(Math.PI * t);
++        huzi.place(
++          from.x + (to[0] - from.x) * t,
++          from.y + (to[1] - from.y) * t + air * height,
++          from.z + (to[2] - from.z) * t,
++        );
++        huzi.setSquash(1 - 0.05 * air, 1 + 0.07 * air);
++      },
++      poster: () => {
++        huzi.place(to[0], to[1], to[2]);
++        huzi.setSquash(1, 1);
++      },
++    });
++  };
++
++  const land = (sx, sy, dur = 150) => tl.cue({
++    id: 'huzi-land',
++    dur,
++    onStart: () => huzi.setPose('hop_down'),
++    update: (t) => {
++      const k = Math.min(1, t);
++      huzi.setSquash(sx + (1 - sx) * k, sy + (1 - sy) * k);
++    },
++    poster: () => huzi.setSquash(1, 1),
++  });
++
++  /** 张望：序列帧 + 轻微左右位移；新帧未到位时用镜像占位 */
++  const look = (pose, mirror, dx, dur = 420) => {
++    let from = null;
++    return tl.cue({
++      id: 'huzi-look',
++      dur,
++      onStart: () => {
++        from = huzi.groundPos();
++        huzi.setPose(pose, { mirror });
++      },
++      update: (t) => {
++        if (!from) from = huzi.groundPos();
++        huzi.place(from.x + dx * Math.sin(Math.PI * t), from.y, from.z);
++      },
++      poster: () => {
++        if (!from) from = huzi.groundPos();
++        huzi.place(from.x, from.y, from.z);
++        huzi.setPose(pose, { mirror });
++      },
++    });
++  };
++
++  const notice = tl.cue({
++    id: 'huzi-notice',
++    dur: 620,
++    onStart: () => {
++      huzi.setPose('surprise', { mirror: true });
++      fx.showBang?.();
++    },
++    update: (t) => {
++      const air = Math.sin(Math.PI * t);
++      huzi.setLift(air * 0.16);
++      huzi.setSquash(1 - 0.03 * air, 1 + 0.04 * air);
++    },
++    poster: () => {
++      huzi.setLift(0);
++      huzi.setSquash(1, 1);
++      huzi.setPose('surprise', { mirror: true });
++    },
++  });
++
++  const doorOpen = tl.numTo(doorPivot.rotation, 'y', -1.35, 620, { ease: 'inOutQuad', id: 'door' });
++  const doorDust = tl.cue({
++    id: 'door-dust',
++    dur: 760,
++    onStart: () => burst.emit(),
++    update: (t) => { burst.mat.opacity = 0.85 * (1 - t); },
++    poster: () => { burst.mat.opacity = 0; },
++  });
++
++  // 相位标记：供调试与截图停在指定构图（?storyhold=wide）
++  const mark = (name) => tl.call(() => fx.phase?.(name), `phase-${name}`);
++
++  return tl.seq([
++    mark('closeup'),
++    tl.wait(320),
++    arrival,
++    mark('arrived'),
++    tl.wait(300),
++    tl.camTo({ target: [0.2, 2.5, 1.2], radius: 26, phi: 0.24, theta: 0.16 }, 1900),
++    mark('wide'),
++    tl.camTo({ target: [0.0, 1.5, 1.2], radius: 14, phi: 0.13, theta: 0.05 }, 1300),
++    mark('platform'),
++    tl.wait(160),
++    tl.all([doorOpen, tl.call(() => burst.emit(), 'dust-emit'), doorDust]),
++    mark('door'),
++    tl.wait(180),
++    tl.call(() => { player.visible = true; player.position.set(DOOR_X, 1.15, -1.75); }, 'player-show'),
++    tl.moveTo(player, [DOOR_X, 0.96, -0.72], 520),
++    tl.moveTo(player, [DOOR_X, PLATFORM_Y, 1.5], 760),
++    mark('off'),
++    tl.wait(120),
++    tl.call(() => {
++      huzi.place(HUZI_START[0], HUZI_START[1], -0.55);
++      huzi.sprite.visible = true;
++      huzi.setPose('stand');
++    }, 'huzi-enter'),
++    tl.wait(160),
++    hop([-0.55, 0.92, 0.0], 0.35, 380),
++    land(1.12, 0.84),
++    tl.wait(90),
++    hop([0.0, 0.74, 0.8], 0.3, 360),
++    land(1.12, 0.84),
++    tl.wait(90),
++    hop([0.45, PLATFORM_Y, 1.5], 0.26, 340),
++    land(1.16, 0.8, 170),
++    mark('huzi-down'),
++    tl.wait(120),
++    tl.call(() => huzi.setPose('stand'), 'huzi-stand'),
++    tl.wait(120),
++    look('look_left', true, -0.16, 420),
++    tl.wait(100),
++    look('look_right', false, 0.16, 420),
++    tl.wait(100),
++    look('stand', false, 0, 220),
++    mark('look'),
++    tl.all([
++      tl.camTo({ target: [0.45, 1.6, 1.5], radius: 11.5, phi: 0.08, theta: 0.02 }, 1000),
++      notice,
++    ]),
++    mark('notice'),
++    tl.call(() => fx.hideBang?.(), 'bang-hide'),
++    tl.say('你就是队里派来跟我搭班的吧？我叫虎子，你叫我虎子就行嘎嗷。', {
++      who: '虎子', hold: 2400, type: 24,
++    }),
++    mark('line'),
++    tl.wait(200),
++    mark('end'),
++  ]);
++}
+diff --git a/src/style.css b/src/style.css
+index 4d1f0d0..bd7678d 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -27,5 +27,6 @@
+ @import "./styles/04-surfaces/minigame-race.css";
+ @import "./styles/04-surfaces/minigame-rhythm.css";
+ @import "./styles/04-surfaces/result.css";
++@import "./styles/04-surfaces/story.css";
+ 
+ @import "./styles/05-states.css";
+diff --git a/src/styles/04-surfaces/story.css b/src/styles/04-surfaces/story.css
+new file mode 100644
+index 0000000..0cb3ebd
+--- /dev/null
++++ b/src/styles/04-surfaces/story.css
+@@ -0,0 +1,120 @@
++/* 第一关开场：全屏演出层（过场 + 第一天交接）
++   像素字幕沿用 HUD 的字号与色板，不再另造一套字体。 */
++
++.story-layer {
++  position: fixed;
++  inset: 0;
++  z-index: var(--z-vn);
++  background: var(--c-void);
++  pointer-events: none;
++  overflow: hidden;
++}
++
++.story-view,
++.story-view canvas {
++  position: absolute;
++  inset: 0;
++  width: 100%;
++  height: 100%;
++  display: block;
++  image-rendering: pixelated;
++}
++
++.story-sub {
++  position: absolute;
++  left: 50%;
++  bottom: 8%;
++  transform: translateX(-50%);
++  max-width: min(760px, 78vw);
++  padding: var(--sp-5) var(--sp-6);
++  background: var(--c-ink-92);
++  border: 2px solid var(--c-line);
++  box-shadow: 0 2px 0 var(--c-shadow);
++  opacity: 0;
++  transition: opacity var(--t-panel) linear;
++}
++.story-sub.show { opacity: 1; }
++.story-sub .who {
++  margin-right: var(--sp-5);
++  color: var(--c-gold);
++  letter-spacing: var(--ls-2);
++}
++.story-sub .what {
++  color: var(--c-text);
++  line-height: 24px;
++}
++
++.story-bang {
++  position: absolute;
++  left: 0;
++  top: 0;
++  transform: translate(-50%, -100%);
++  width: 40px;
++  height: 40px;
++  display: none;
++  align-items: center;
++  justify-content: center;
++  font-size: 26px;
++  line-height: 36px;
++  color: var(--c-gold);
++  background: var(--c-ink-92);
++  border: 2px solid var(--c-gold);
++  box-shadow: 0 2px 0 var(--c-shadow);
++  opacity: 0;
++  transition: opacity var(--t-press) linear;
++}
++.story-bang.show { opacity: 1; }
++
++.story-skip {
++  position: absolute;
++  right: var(--sp-7);
++  bottom: var(--sp-7);
++  width: 56px;
++  height: 40px;
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  font-size: var(--fs-body);
++  color: var(--c-dim);
++  background: var(--c-ink-92);
++  border: 2px solid var(--c-line-2);
++  box-shadow: 0 2px 0 var(--c-shadow);
++  pointer-events: auto;
++  cursor: pointer;
++  transition: color var(--t-hover), border-color var(--t-hover);
++}
++.story-skip:hover { color: var(--c-gold); border-color: var(--c-gold); }
++.story-skip[hidden] { display: none; }
++
++.story-card {
++  position: absolute;
++  inset: 0;
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  justify-content: center;
++  padding: var(--sp-7);
++  background: var(--c-void);
++  pointer-events: auto;
++}
++.story-card[hidden] { display: none; }
++.story-card .kicker {
++  color: var(--c-gold);
++  letter-spacing: var(--ls-4);
++}
++.story-card .line {
++  max-width: 640px;
++  margin: var(--sp-7) 0;
++  text-align: center;
++  line-height: 26px;
++  color: var(--c-text);
++}
++.story-card .acts {
++  display: flex;
++  gap: var(--sp-5);
++}
++
++@media (max-width: 767px) {
++  .story-sub { bottom: 12%; max-width: 88vw; padding: var(--sp-4) var(--sp-5); }
++  .story-skip { right: var(--sp-5); bottom: var(--sp-5); }
++}

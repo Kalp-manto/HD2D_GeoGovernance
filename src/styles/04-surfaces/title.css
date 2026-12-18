@@ -1,0 +1,165 @@
+/* UI 统一 · 表面：标题页与启动屏 */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+  overflow: hidden;
+}
+#screen-title {
+  background: var(--c-void);
+  justify-content: center;
+  align-items: center;
+  gap: var(--sp-7);
+}
+#screen-title .bg {
+  position: absolute;
+  inset: 0;
+  background: url("/art/scene/title_grid.png") center/cover;
+  image-rendering: pixelated;
+  filter: brightness(.42) saturate(.9);
+}
+#screen-title .veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, rgba(11, 14, 15, .15), var(--c-void) 72%);
+}
+#screen-title .head { position: relative; text-align: center; }
+#screen-title h1 {
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-8);
+  color: var(--c-gold);
+  text-shadow: 0 4px 0 var(--c-shadow);
+}
+#screen-title .sub {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-4);
+  color: var(--c-dim);
+}
+#screen-title .levels {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 224px);
+  justify-content: center;
+  gap: var(--sp-6);
+  margin-top: var(--sp-4);
+}
+.lvcard {
+  width: 224px;
+  padding: var(--sp-2);
+  border: 2px solid var(--c-line);
+  background: var(--c-ink-92);
+  cursor: pointer;
+  transition: transform var(--t-panel) var(--e-panel), border-color var(--t-hover);
+}
+.lvcard:hover { transform: translateY(-4px); border-color: var(--c-gold); }
+.lvcard .pic {
+  position: relative;
+  height: 88px;
+  background-size: cover;
+  background-position: center;
+  image-rendering: pixelated;
+}
+.lvcard .pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -24px 24px -18px var(--c-void);
+}
+.lvcard .meta { padding: var(--sp-2) var(--sp-3) var(--sp-3); }
+.lvcard .meta .n {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-2);
+  color: var(--c-brass-hi);
+}
+.lvcard .meta .t {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-gold);
+}
+.lvcard .meta .d {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lvcard .badge {
+  position: absolute;
+  right: var(--sp-2);
+  top: var(--sp-2);
+  height: 20px;
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: 18px;
+  letter-spacing: var(--ls-1);
+  color: var(--c-gold);
+  background: var(--c-void-86);
+  border: 2px solid var(--c-shadow);
+}
+#screen-title .foot {
+  position: relative;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-1);
+  color: var(--c-mute);
+}
+
+/* 启动屏 */
+#boot {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-boot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-void);
+  pointer-events: auto;
+  transition: opacity var(--t-scene) var(--e-panel);
+}
+#boot.hide { opacity: 0; pointer-events: none; }
+.boot-inner { text-align: center; }
+.boot-title {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-8);
+  color: var(--c-gold);
+  margin-bottom: var(--sp-5);
+}
+.boot-sub {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-2);
+  color: var(--c-dim);
+  margin-bottom: var(--sp-4);
+}
+.boot-bar { width: 320px; height: 8px; background: var(--c-ink-2); border: 2px solid var(--c-line); }
+.boot-bar i {
+  display: block;
+  height: 100%;
+  width: 30%;
+  background: var(--c-gold);
+  animation: bootrun 1.1s var(--e-step) infinite;
+}
+@keyframes bootrun {
+  0% { width: 8%; }
+  50% { width: 82%; }
+  100% { width: 8%; }
+}
+
+@media (max-width: 1024px) {
+  #screen-title .levels { grid-template-columns: repeat(3, 200px); }
+  .lvcard { width: 200px; }
+}
+@media (max-width: 900px) {
+  #screen-title .levels { grid-template-columns: repeat(2, 200px); }
+}

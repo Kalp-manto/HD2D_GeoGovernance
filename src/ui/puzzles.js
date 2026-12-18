@@ -15,7 +15,7 @@ export function matchPuzzle({ lefts, rights, pairs, title }) {
 
   const mk = (txt, side, id) => {
     const c = h('div', 'card', txt);
-    c.style.cssText = 'flex:none;min-width:0;font-size:11px;padding:6px 7px;';
+    c.style.cssText = 'flex:none;min-width:0;padding:6px 7px;';
     c.dataset.id = id;
     c.dataset.side = side;
     c.addEventListener('click', () => pick(c, side, id));
@@ -61,7 +61,7 @@ export function orderPuzzle({ items, correct, hint }) {
   const order = [];
   const pool = h('div', 'cards');
   const slots = h('div', '');
-  slots.style.cssText = 'min-height:34px;border:1px dashed #46564f;padding:6px;display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;';
+  slots.style.cssText = 'min-height:34px;border:2px dashed var(--c-line-2);padding:6px;display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;';
   const tip = h('div', 'hint', hint || '按时间先后排好。');
   el.append(pool, slots, tip);
 
@@ -71,14 +71,14 @@ export function orderPuzzle({ items, correct, hint }) {
     items.forEach((it) => {
       if (order.includes(it.id)) return;
       const c = h('div', 'card', it.text);
-      c.style.cssText = 'flex:1 1 calc(50% - 7px);min-width:0;font-size:11px;padding:6px;';
+      c.style.cssText = 'flex:1 1 calc(50% - 7px);min-width:0;padding:6px;';
       c.onclick = () => { order.push(it.id); paint(); };
       pool.appendChild(c);
     });
     order.forEach((id, i) => {
       const it = items.find((x) => x.id === id);
       const c = h('div', 'card picked', `${i + 1}. ${it.text}`);
-      c.style.cssText = 'flex:1 1 100%;font-size:11px;padding:5px 6px;min-width:0;';
+      c.style.cssText = 'flex:1 1 100%;padding:5px 6px;min-width:0;';
       c.onclick = () => { order.splice(i, 1); paint(); };
       slots.appendChild(c);
     });
@@ -96,7 +96,7 @@ export function pickPuzzle({ items, mustInclude, mustExclude, max }) {
   const picked = new Set();
   for (const it of items) {
     const c = h('div', 'card', it.text);
-    c.style.cssText = 'flex:1 1 calc(50% - 7px);min-width:0;font-size:11px;padding:6px;';
+    c.style.cssText = 'flex:1 1 calc(50% - 7px);min-width:0;padding:6px;';
     c.onclick = () => {
       if (picked.has(it.id)) picked.delete(it.id);
       else if (picked.size < max) picked.add(it.id);

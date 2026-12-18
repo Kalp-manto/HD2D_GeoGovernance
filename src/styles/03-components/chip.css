@@ -1,0 +1,89 @@
+/* UI 统一 · 组件：选择卡与分支卡
+   修复：删除已废弃 branchHub.js 留下的 flex 覆盖，分支卡恢复块级纵向排版
+   （.bh / .bd / .bw 三行不再被压成一行）。 */
+
+.card {
+  flex: 1 1 calc(50% - 8px);
+  min-width: 130px;
+  padding: var(--sp-4);
+  border: 2px solid var(--c-shadow);
+  background: var(--c-ink-3);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  cursor: pointer;
+  position: relative;
+  transition:
+    transform var(--t-press) linear,
+    border-color var(--t-hover),
+    background-color var(--t-hover);
+}
+.card:hover { transform: translateY(-2px); border-color: var(--c-gold); }
+.card:active { transform: translateY(0); }
+.card.picked {
+  border-color: var(--c-gold);
+  background: var(--c-ink-3);
+  color: var(--c-gold-hi);
+}
+.card.ok { border-color: var(--c-good); }
+.card.no { border-color: var(--c-bad); }
+.card .tagline { font-size: var(--fs-body); color: var(--c-dim); margin-top: var(--sp-1); }
+.card .ico {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+  vertical-align: -3px;
+  margin-right: var(--sp-2);
+  background-size: contain;
+  image-rendering: pixelated;
+}
+.cards { display: flex; flex-wrap: wrap; gap: var(--sp-4); }
+
+/* 分支卡：块级布局（bh / bd / bw 纵向） */
+.branch-cards { display: flex; flex-direction: column; gap: var(--sp-3); }
+.branch-card {
+  display: block;
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-1);
+  border: 2px solid var(--c-line);
+  border-left: 4px solid var(--c-line-2);
+  background: var(--c-ink-2);
+  cursor: pointer;
+  transition: border-color var(--t-hover), background-color var(--t-hover);
+}
+.branch-card:hover { border-color: var(--c-gold); background: var(--c-ink-3); }
+.branch-card.picked { border-color: var(--c-gold); background: var(--c-ink-3); }
+.branch-card.ok { border-left-color: var(--c-good); }
+.branch-card.off { opacity: .5; }
+.branch-card .bh {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.branch-card .bh em { margin-left: auto; font-style: normal; color: var(--c-brass); }
+.branch-card .bid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--c-brass);
+  color: var(--c-brown);
+  font-size: var(--fs-body);
+  font-weight: 700;
+}
+.branch-card .bd {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+  margin: var(--sp-1) 0;
+}
+.branch-card .bw {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-dim);
+}
+.branch-card .bm { font-size: var(--fs-body); line-height: var(--lh-body); margin-top: var(--sp-1); }

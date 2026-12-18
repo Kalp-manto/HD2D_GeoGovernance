@@ -135,7 +135,7 @@ export class Runner {
     const steps = h('div', 'steps');
     this.stepEls = lv.stages.map((s, i) => {
       const d = h('div', 'step');
-      d.innerHTML = `<i></i><span>${i + 1}. ${s.name}</span>`;
+      d.innerHTML = `<i></i><span>${s.name}</span>`;
       steps.appendChild(d);
       return d;
     });
@@ -284,14 +284,12 @@ export class Runner {
       wrap.appendChild(rp);
     }
 
-    const rv = h('div', '');
-    rv.style.marginTop = '14px';
+    const rv = h('div', 'review-block');
     rv.innerHTML = '<div class="title-sm">综合题复盘</div>';
     this.level.review.forEach((item, i) => {
-      const d = h('div', '');
-      d.style.cssText = 'border-bottom:1px dashed rgba(92,114,108,.3);padding:7px 0;';
-      d.innerHTML = `<p style="color:#e8be68;font-size:12px;">设问 ${i + 1}：${item.q}</p>
-        <p style="font-size:11.5px;color:#b9c6bd;line-height:1.75;">${item.a}</p>`;
+      const d = h('div', 'review-item');
+      d.innerHTML = `<p class="review-q">设问 ${i + 1}：${item.q}</p>
+        <p class="review-a">${item.a}</p>`;
       rv.appendChild(d);
     });
     wrap.appendChild(rv);

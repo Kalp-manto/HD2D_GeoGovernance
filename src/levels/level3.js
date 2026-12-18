@@ -335,12 +335,12 @@ const stages = [
         wrap.innerHTML = '';
         for (const [img, tag] of [['/art/scene/l3_before.png', '治理前'], ['/art/scene/l3_after.png', '治理后']]) {
           const box = h('div', '');
-          box.style.cssText = 'position:relative;border:1px solid #46564f;';
+          box.className = 'pic-box';
           const im = h('img');
           im.src = img;
           im.style.cssText = 'width:100%;display:block;image-rendering:pixelated;';
           const lab = h('span', '', tag);
-          lab.style.cssText = 'position:absolute;left:4px;top:4px;font-size:10px;background:rgba(8,11,12,.75);color:#e8be68;padding:1px 5px;';
+          lab.className = 'pic-label';
           box.append(im, lab);
           box.addEventListener('click', (e) => {
             if (!meta) return;
@@ -351,7 +351,8 @@ const stages = [
         }
         for (const m of marks) {
           const d = h('div', '');
-          d.style.cssText = `position:absolute;left:${m.x / meta.width * 100}%;top:${m.y / meta.height * 100}%;width:${m.w / meta.width * 100}%;height:${m.h / meta.height * 100}%;border:2px solid ${m.ok ? '#8cc47f' : '#d4695a'};pointer-events:none;`;
+          d.className = 'pic-mark ' + (m.ok ? 'ok' : 'no');
+          d.style.cssText = `position:absolute;left:${m.x / meta.width * 100}%;top:${m.y / meta.height * 100}%;width:${m.w / meta.width * 100}%;height:${m.h / meta.height * 100}%;`;
           wrap.children[m.img]?.appendChild(d);
         }
         hintEl.textContent = `已找到真实变化 ${found.size} / 5。`;

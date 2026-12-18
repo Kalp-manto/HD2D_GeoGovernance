@@ -361,7 +361,7 @@ const stages = [
             s.classList.add('ok');
             s.onclick = () => { placed[i] = null; paint(); };
           } else {
-            s.innerHTML = `<span style="opacity:.45;font-size:11px">第 ${i + 1} 层（${i === 0 ? '地表' : i === 5 ? '深部' : '…'}）</span>`;
+            s.innerHTML = `<span style="opacity:.45">第 ${i + 1} 层（${i === 0 ? '地表' : i === 5 ? '深部' : '…'}）</span>`;
             s.onclick = () => {
               if (!selected) return;
               placed[i] = selected;
@@ -521,9 +521,9 @@ const stages = [
           c.querySelector('.wv').textContent = `${depth.toFixed(2)} m`;
           c.querySelector('.sv').textContent = `${s.toFixed(0)}%`;
           c.querySelector('.wbar').style.width = `${clamp((depth - 0.6) / 2.6 * 100, 0, 100)}%`;
-          c.querySelector('.wbar').style.background = depth < 1.1 ? '#c45e48' : depth < 1.6 ? '#d8a844' : '#8cc47f';
+          c.querySelector('.wbar').style.background = depth < 1.1 ? 'var(--c-bad)' : depth < 1.6 ? 'var(--c-warn)' : 'var(--c-good)';
           c.querySelector('.sbar').style.width = `${clamp(s, 0, 100)}%`;
-          c.querySelector('.sbar').style.background = s >= 45 ? '#c45e48' : s >= 38 ? '#d8a844' : '#8cc47f';
+          c.querySelector('.sbar').style.background = s >= 45 ? 'var(--c-bad)' : s >= 38 ? 'var(--c-warn)' : 'var(--c-good)';
           c.querySelector('.sf-state').textContent = s >= 45 ? '盐斑压不住' : s >= 38 ? '还在返盐' : '稳住了';
           c.querySelector('.sf-state').className = 'sf-state ' + (s >= 45 ? 'bad' : s >= 38 ? 'warn' : 'good');
         }

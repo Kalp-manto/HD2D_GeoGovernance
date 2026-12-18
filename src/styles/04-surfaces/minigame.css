@@ -1,0 +1,76 @@
+/* UI 统一 · 表面：小游戏外壳
+   976×536 + 标题栏 56 + 状态/动作条；内部各游戏皮肤只改色与字号。 */
+
+.game-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+  background: var(--c-scrim);
+  pointer-events: auto;
+  z-index: var(--z-game);
+}
+
+.game-box {
+  width: min(976px, 96vw);
+  height: min(536px, 92vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: var(--bd-panel);
+  border: var(--bd-panel) solid transparent;
+  border-image: url("/art/ui/panel.png") 12 fill stretch;
+  background: var(--c-ink-92);
+}
+.game-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  min-height: 56px;
+  padding-bottom: var(--sp-3);
+  border-bottom: 2px solid var(--c-line);
+}
+.game-head > div { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-4); }
+.game-head b {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-gold);
+}
+.game-head span { font-size: var(--fs-body); color: var(--c-dim); }
+.game-head .game-hint {
+  flex: 0 0 100%;
+  margin: var(--sp-1) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-dim);
+}
+.game-content { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+
+.game-result {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.gr-mark img { width: 84px; height: 84px; }
+.game-result h3 {
+  margin: var(--sp-5) 0 var(--sp-3);
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-4);
+  color: var(--c-gold);
+}
+.gr-line { max-width: 620px; font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-text); }
+.gr-detail { max-width: 620px; margin-top: var(--sp-3); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-dim); }
+.gr-items { display: flex; flex-wrap: wrap; gap: var(--sp-4); justify-content: center; margin-top: var(--sp-5); }
+.gr-items span { padding: var(--sp-1) var(--sp-4); font-size: var(--fs-body); color: var(--c-good); border: 2px solid var(--c-good); }
+.gr-acts { display: flex; gap: var(--sp-4); margin-top: var(--sp-7); }
+
+@media (max-width: 900px) {
+  .game-box { width: 96vw; height: 92vh; }
+}

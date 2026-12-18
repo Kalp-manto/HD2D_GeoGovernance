@@ -1,0 +1,49 @@
+/* UI 统一 · 表面：体素面塑 */
+
+.clay { height: 100%; display: flex; gap: var(--sp-5); min-height: 0; }
+.clay-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--c-void);
+  border: 2px solid var(--c-line);
+  overflow: hidden;
+}
+.clay-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+.clay-caption {
+  position: absolute;
+  left: var(--sp-5);
+  bottom: var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--c-ink-96);
+  border-left: 4px solid var(--c-gold);
+}
+.clay-caption b { display: block; font-size: var(--fs-body); letter-spacing: var(--ls-2); color: var(--c-gold); }
+.clay-caption span { display: block; margin-top: var(--sp-1); font-size: var(--fs-body); color: var(--c-text); }
+.clay-side { width: 286px; flex: 0 0 286px; overflow-y: auto; scrollbar-width: none; }
+.clay-side::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.clay-tip { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-text); }
+.clay-modes { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.clay-label { margin-top: var(--sp-5); font-size: var(--fs-body); letter-spacing: var(--ls-2); color: var(--c-brass); }
+.clay-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: var(--sp-2); margin-top: var(--sp-2); }
+.clay-swatch { height: 24px; border: 2px solid var(--c-shadow); cursor: pointer; }
+.clay-swatch.on { border-color: var(--c-gold-hi); box-shadow: 0 0 0 2px var(--c-gold); }
+.clay-name { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-5); }
+.clay-name span { flex: 0 0 auto; font-size: var(--fs-body); color: var(--c-dim); }
+.clay-name input {
+  flex: 1;
+  min-width: 0;
+  height: var(--sp-8);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-body);
+  color: var(--c-text);
+  background: var(--c-ink-2);
+  border: 2px solid var(--c-line-2);
+}
+.clay-count { margin-top: var(--sp-4); font-size: var(--fs-body); color: var(--c-dim); }
+.clay-count b { color: var(--c-gold); font-size: var(--fs-title); line-height: var(--lh-title); }
+
+@media (max-width: 900px) {
+  .clay { flex-direction: column; }
+  .clay-side { width: 100%; flex: 0 0 40%; }
+}

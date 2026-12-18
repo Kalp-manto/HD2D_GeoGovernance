@@ -1,0 +1,401 @@
+/* UI 统一 · 组件：书柜与书页
+   内页 9-slice 96×96 / slice 24 / border 24（沿用唯一对齐的资源）；
+   页签恢复 32×96 竖排原件 1:1；纸页内不出现系统滚动条。 */
+
+.bookcase {
+  position: absolute;
+  top: 64px;
+  bottom: 58px;
+  right: 0;
+  z-index: var(--z-book);
+  pointer-events: none;
+}
+
+.bookcase-marks {
+  position: absolute;
+  right: 0;
+  top: 18px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  pointer-events: auto;
+}
+.book-mark {
+  position: relative;
+  width: 32px;
+  height: 96px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform var(--t-panel) var(--e-panel);
+  image-rendering: pixelated;
+}
+.book-mark img { width: 32px; height: 96px; }
+.book-mark span {
+  position: absolute;
+  left: 9px;
+  top: 26px;
+  width: 14px;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-2);
+  color: var(--c-paper);
+  text-shadow: 0 1px 0 var(--c-shadow), 0 -1px 0 var(--c-shadow);
+  pointer-events: none;
+}
+.book-mark:hover,
+.book-mark.on { transform: translateX(-4px); }
+.book-mark.on img { filter: brightness(1.12); }
+.book-mark .mark-dot {
+  display: none;
+  position: absolute;
+  left: 2px;
+  top: 4px;
+  width: var(--sp-4);
+  height: var(--sp-4);
+  background: var(--c-gold);
+  border: 2px solid var(--c-shadow);
+}
+.book-mark.unread .mark-dot,
+.book-mark.todo .mark-dot { display: block; }
+.book-mark.todo .mark-dot { background: var(--c-good); }
+.book-mark.todo .mark-dot { animation: mark-dot-step 1.2s var(--e-step) infinite alternate; }
+
+.bookcase-drawer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(480px, 92vw);
+  display: flex;
+  align-items: stretch;
+  pointer-events: auto;
+  transform: translateX(calc(100% + 16px));
+  transition: transform var(--t-panel) var(--e-panel);
+}
+.bookcase.open .bookcase-drawer { transform: translateX(0); }
+.bookcase-book { flex: 1; display: flex; min-width: 0; }
+.bookcase-spine {
+  flex: 0 0 24px;
+  width: 24px;
+  background-repeat: repeat-y;
+  background-position: left top;
+  image-rendering: pixelated;
+}
+.book-frame {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  border: var(--bd-frame) solid transparent;
+  border-image-slice: 24;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+}
+.book-host { position: absolute; inset: 0; }
+.book-host.field,
+.book-host.human { display: none; }
+
+.bookcase-close { position: absolute; right: 8px; top: -24px; }
+
+.book-view { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
+.book-paper {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 20px 16px 14px;
+  background-image: var(--book-paper);
+  background-repeat: repeat;
+  background-size: 48px 48px;
+  image-rendering: pixelated;
+  color: var(--c-brown);
+}
+.book-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+.book-workbench { display: none; flex: 1; min-height: 0; overflow-y: auto; padding-top: var(--sp-2); }
+.book-workbench.show { display: block; }
+.book-paper.has-workbench .book-body { flex: 0 0 auto; }
+.book-paper.has-workbench .book-lead {
+  margin: 0 0 var(--sp-3);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-brown);
+  border-bottom: 2px dashed var(--c-paper-line);
+  padding-bottom: var(--sp-2);
+}
+
+.book-kicker { font-size: var(--fs-body); letter-spacing: var(--ls-2); color: var(--c-brown-3); }
+.book-lead { margin: var(--sp-1) 0 var(--sp-3); font-size: var(--fs-body); color: var(--c-brown-2); }
+.book-body h2 {
+  margin: var(--sp-1) 0 var(--sp-3);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-brown);
+}
+.book-body h3 {
+  margin: var(--sp-1) 0 var(--sp-2);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-brown);
+}
+
+.book-cover { display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); padding-top: var(--sp-3); }
+.book-cover-art { width: 144px; height: 192px; }
+.book-cover-tx { text-align: center; }
+.book-cover-tx h2 { font-size: var(--fs-title); letter-spacing: var(--ls-4); }
+.book-cover-tx p { margin: var(--sp-1) 0; font-size: var(--fs-body); color: var(--c-brown-2); }
+.book-illu {
+  width: 100%;
+  max-width: 224px;
+  height: auto;
+  display: block;
+  margin: 0 auto var(--sp-3);
+  border: 2px solid var(--c-brown-line);
+}
+.book-meta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-1) var(--sp-5); margin: var(--sp-3) 0; }
+.book-meta div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-body);
+  color: var(--c-brown-2);
+  border-bottom: 2px dotted var(--c-paper-line);
+  padding-bottom: var(--sp-1);
+}
+.book-meta b { color: var(--c-brown); }
+.book-entry-head { display: flex; align-items: flex-start; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+.book-entry-icon { width: 24px; height: 24px; flex: 0 0 24px; margin-top: var(--sp-1); }
+.book-p {
+  margin: 0 0 var(--sp-5);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-brown);
+  text-indent: 2em;
+}
+.book-facts { list-style: none; margin: var(--sp-2) 0 var(--sp-4); padding: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.book-fact {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-3);
+  min-height: var(--sp-7);
+  font-size: var(--fs-body);
+  border-bottom: 2px dotted var(--c-paper-line);
+  padding-bottom: var(--sp-1);
+}
+.book-fact span { flex: 1; color: var(--c-brown-2); }
+.book-fact b { font-size: var(--fs-body); color: var(--c-brown); }
+.book-fact em { font-style: normal; color: var(--c-brown-3); }
+.book-fact.best b { color: var(--c-brass); }
+.book-fact.bad b { color: var(--c-bad); }
+.book-quote {
+  margin: 0 0 var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-brown);
+  background: var(--c-paper-hi);
+  border-left: 4px solid var(--c-brass);
+}
+.book-quote cite { display: block; margin-top: var(--sp-1); font-style: normal; color: var(--c-brown-3); }
+.book-source {
+  margin: var(--sp-3) 0 var(--sp-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-brown-3);
+  border-top: 2px dashed var(--c-paper-line);
+  padding-top: var(--sp-2);
+}
+.book-list { margin: var(--sp-1) 0 var(--sp-3); padding-left: var(--sp-6); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-brown); }
+.book-empty { padding: var(--sp-7) var(--sp-3); font-size: var(--fs-body); color: var(--c-brown-3); }
+
+/* 页脚：去掉深色底盒，页码回到纸面 */
+.book-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-5);
+  height: 40px;
+  border-top: 2px solid var(--c-paper-edge);
+  background-color: var(--c-paper);
+  background-image: var(--book-paper);
+  background-repeat: repeat;
+  background-size: 48px 48px;
+  image-rendering: pixelated;
+}
+.book-arrow {
+  width: var(--sp-8);
+  height: var(--sp-8);
+  padding: 0;
+  background: var(--c-paper-lo);
+  border-color: var(--c-brown-2);
+  color: var(--c-brown);
+  box-shadow: none;
+}
+.book-no {
+  min-width: 66px;
+  text-align: center;
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-2);
+  color: var(--c-brown-3);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+/* 翻页：唯一保留的像素化过渡 */
+.book-flip {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  z-index: 5;
+  background-image: var(--flip-url);
+  background-repeat: no-repeat;
+  background-size: 400% 100%;
+  background-position: 0 0;
+  image-rendering: pixelated;
+}
+.book-flip.on { display: block; animation: book-flip-next var(--t-flip) var(--e-flip) forwards; }
+.book-flip.on.prev { animation-name: book-flip-prev; }
+@keyframes book-flip-next {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+@keyframes book-flip-prev {
+  from { background-position: 100% 0; transform: scaleX(-1); }
+  to { background-position: 0% 0; transform: scaleX(-1); }
+}
+
+/* 页签：32×96 原件 1:1 竖排，不再压成 58×24 */
+.book-tabs {
+  position: absolute;
+  right: 8px;
+  top: 20px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  pointer-events: auto;
+}
+.book-tab {
+  width: 32px;
+  height: 96px;
+  padding: var(--sp-2) 0;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-2);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: var(--c-paper);
+  text-shadow: 0 1px 0 var(--c-shadow);
+  background-color: var(--c-paper-lo);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border: 2px solid var(--c-paper-edge);
+  image-rendering: pixelated;
+  opacity: .92;
+  cursor: pointer;
+  transition: opacity var(--t-hover), border-color var(--t-hover);
+}
+.book-tab:hover { opacity: 1; border-color: var(--c-brass); }
+.book-paper.has-tabs .book-body,
+.book-paper.has-tabs .book-workbench,
+.book-paper.has-tabs .book-cover { padding-right: 40px; }
+
+/* 抽屉打开后书签退场，避免与页签、关闭键抢右上角 */
+.bookcase.open .bookcase-marks { opacity: 0; pointer-events: none; }
+.bookcase-marks { transition: opacity var(--t-panel); }
+
+@keyframes mark-dot-step {
+  from { opacity: 1; }
+  to { opacity: .25; }
+}
+
+/* 作业页：纸面反色域，取消墨绿内环与近黑硬投影 */
+.book-workbench .stage-panel {
+  position: static;
+  width: auto;
+  max-height: none;
+  height: auto;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-image: none;
+  box-shadow: none;
+  pointer-events: auto;
+}
+.book-workbench .stage-panel .panel-head { display: none; }
+.book-workbench .stage-panel .title-sm {
+  color: var(--c-brown-2);
+  border-bottom: 2px solid var(--c-paper-line);
+}
+.book-workbench .stage-panel .hint {
+  color: var(--c-brown-2);
+  background: var(--c-paper-quote);
+  border-left: 2px solid var(--c-brass);
+}
+.book-workbench .stage-panel .card {
+  background: var(--c-paper-card);
+  border: 2px solid var(--c-paper-edge);
+  box-shadow: none;
+  color: var(--c-brown);
+}
+.book-workbench .stage-panel .card:hover { border-color: var(--c-brass); }
+.book-workbench .stage-panel .card.picked {
+  background: var(--c-paper-lo);
+  border-color: var(--c-brass);
+  color: var(--c-brown);
+}
+.book-workbench .stage-panel .card.ok { border-color: var(--c-good); }
+.book-workbench .stage-panel .card.no { border-color: var(--c-bad); }
+.book-workbench .stage-panel .card .tagline { color: var(--c-brown-3); }
+.book-workbench .stage-panel .ledger-row,
+.book-workbench .stage-panel .ev-col,
+.book-workbench .stage-panel .salina-card,
+.book-workbench .stage-panel .study-row {
+  background: var(--c-paper-card);
+  border-color: var(--c-paper-edge);
+  color: var(--c-brown);
+}
+.book-workbench .stage-panel .ledger-row { border-left: 2px solid var(--c-brown-line); }
+.book-workbench .stage-panel .ledger-row b,
+.book-workbench .stage-panel .ev-row b { color: var(--c-brass); }
+.book-workbench .stage-panel .ledger-row .pt,
+.book-workbench .stage-panel .ev-row,
+.book-workbench .stage-panel .ledger-row .mt { color: var(--c-brown-3); }
+.book-workbench .stage-panel .stat { border-bottom: 2px dotted var(--c-paper-line); }
+.book-workbench .stage-panel .stat span,
+.book-workbench .stage-panel .row .k { color: var(--c-brown-2); }
+.book-workbench .stage-panel .stat b,
+.book-workbench .stage-panel .row .v { color: var(--c-brown); }
+.book-workbench .stage-panel .btn {
+  background: var(--c-paper-lo);
+  border-color: var(--c-brown-2);
+  color: var(--c-brown);
+  box-shadow: 0 2px 0 var(--c-paper-edge);
+}
+.book-workbench .stage-panel .btn:hover { border-color: var(--c-brass); color: var(--c-brown); }
+.book-workbench .stage-panel .btn.primary {
+  background: var(--c-gold);
+  border-color: var(--c-brass);
+  color: var(--c-brown);
+}
+.book-workbench .stage-panel .quote-sm { color: var(--c-brown-2); border-left: 2px solid var(--c-brass); }
+.book-workbench .stage-panel .sub-label { color: var(--c-brown-3); }
+.book-workbench .stage-panel .title-sm { margin-bottom: var(--sp-3); }
+.book-workbench .stage-panel input[type="range"] { accent-color: var(--c-brass); }

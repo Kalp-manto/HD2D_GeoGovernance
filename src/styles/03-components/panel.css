@@ -1,0 +1,54 @@
+/* UI 统一 · 组件：面板
+   9-slice 硬规则：border-width == border-image-slice，1x 资源，pixelated。
+   panel.png 48×48 → slice 12 / border 12（唯一小面板资源）。 */
+
+.panel {
+  border: var(--bd-panel) solid transparent;
+  border-image: url("/art/ui/panel.png") 12 fill stretch;
+  background: var(--c-panel-bg);
+  padding: var(--bd-panel);
+}
+
+/* 通用弹窗：大面板同样走 12/12，不再混用 14/20 */
+.modal-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-scrim);
+  pointer-events: auto;
+}
+.modal {
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.modal::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.modal h3 {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-gold);
+  margin-bottom: var(--sp-4);
+}
+.modal p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+  margin: var(--sp-3) 0;
+}
+.modal .quote {
+  border-left: 2px solid var(--c-brass);
+  padding-left: var(--sp-5);
+  color: var(--c-dim);
+  font-size: var(--fs-body);
+}
+.modal .actions {
+  display: flex;
+  gap: var(--sp-4);
+  justify-content: flex-end;
+  margin-top: var(--sp-5);
+}

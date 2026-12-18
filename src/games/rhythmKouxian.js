@@ -257,7 +257,7 @@ export async function mountKouxian({ root, onComplete, toast }) {
     // 连击
     if (state.combo >= 4) {
       ctx.fillStyle = 'rgba(255, 232, 170, .92)';
-      ctx.font = 'bold 26px "Microsoft YaHei", sans-serif';
+      ctx.font = 'bold 24px "Fusion Pixel 12px Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`${state.combo} 连`, W / 2, 86);
       ctx.textAlign = 'left';

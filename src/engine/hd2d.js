@@ -271,17 +271,19 @@ export class Hd2dScene {
     }, { passive: false });
   }
 
+  /** 场景像素 SP 固定为 2 逻辑 px：渲染缓冲与 RT 都是视口的 1/2，canvas 以整数 2× 铺满。
+      这样 UI 的 1px 颗粒与场景的 2px 颗粒倍数关系恒定，移动时不会闪烁。 */
   resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    this.renderer.setSize(w, h, false);
+    const rtW = Math.max(1, Math.floor(w / 2));
+    const rtH = Math.max(1, Math.floor(h / 2));
+    this.renderer.setSize(rtW, rtH, false);
     this.canvas.style.width = w + 'px';
     this.canvas.style.height = h + 'px';
     this.camera.aspect = w / h;
-    // 以 270 行像素为基准，保持像素为正方形
-    const pxDivider = this.level?.pixelScale ?? 3;
-    this.rtH = Math.round(270 * 3 / pxDivider);
-    this.rtW = Math.round(this.rtH * (w / h));
+    this.rtW = rtW;
+    this.rtH = rtH;
     this.rt.setSize(this.rtW, this.rtH);
     this.postMat.uniforms.uTexel.value.set(1 / this.rtW, 1 / this.rtH);
     this.camera.updateProjectionMatrix();

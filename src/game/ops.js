@@ -133,7 +133,7 @@ export function fieldwork(ctx, cfg) {
       clear(hypCards);
       for (const hp of HYPS) {
         const cc = h('div', 'card' + (state.hypothesis === hp.id ? ' picked' : ''), hp.label);
-        cc.style.cssText = 'flex:1 1 100%;font-size:11px;padding:5px 7px;min-width:0;';
+        cc.style.cssText = 'flex:1 1 100%;padding:5px 7px;min-width:0;';
         cc.onclick = () => { state.hypothesis = hp.id; paintHyp(); };
         hypCards.appendChild(cc);
       }

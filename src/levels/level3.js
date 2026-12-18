@@ -523,6 +523,14 @@ export default {
     ],
   },
 
+  entries: [
+    {
+      id: 'village-entry', level: 3, at: [-14, -64], lift: 7.2,
+      label: '进村', sub: '喀斯特村寨', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village3', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
+
   stages,
 
   grade(state) {

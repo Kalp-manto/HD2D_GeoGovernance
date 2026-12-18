@@ -619,9 +619,13 @@ export class Hd2dScene {
   }
 
   addHotspot(h) {
-    const el = document.createElement('div');
-    el.className = 'marker';
-    el.innerHTML = `<span class="tag">${h.tag ?? '线索'}</span>`;
+    const isEntry = h.kind === 'entry';
+    const el = document.createElement(isEntry ? 'button' : 'div');
+    el.className = isEntry ? 'entry-anchor' : 'marker';
+    el.innerHTML = isEntry
+      ? `<img class="anchor-icon" src="${h.icon ?? '/art/book/nature/hb_nat_tab_field.png'}" alt="">
+         <span class="anchor-label">${h.tag ?? '进入'}${h.sub ? `<em>${h.sub}</em>` : ''}</span>`
+      : `<span class="tag">${h.tag ?? '线索'}</span>`;
     const item = { ...h, el, pos: b2t(h.at) };
     el.addEventListener('click', (e) => {
       e.stopPropagation();

@@ -196,6 +196,7 @@ export class Hd2dScene {
     this.npc = null;
     this.frameCbs = [];
     this.focusLock = false;
+    this.idleDrift = true;
     this.clock = new THREE.Clock();
     this.time = 0;
     this._boundLoop = this._loop.bind(this);
@@ -420,6 +421,9 @@ export class Hd2dScene {
   /** 让虎子走到目标点旁边（带一个小跳步），返回镜头应对准的位置 */
   async moveNpcNear(target, dur = 820) {
     if (!this.npc) return target.clone();
+    // 新位移覆盖旧位移前必须先 resolve：否则上一段 await 会永久悬挂（连续走位/跳过时卡流程）
+    this._npcTween?.resolve?.();
+    this._npcTween = null;
     const hh = this.npc.scale.y;
     const to = new THREE.Vector3(target.x + 3.0, target.y + hh / 2 + 0.02, target.z + 2.5);
     const from = this.npc.position.clone();
@@ -646,6 +650,11 @@ export class Hd2dScene {
   }
 
   clearAll() {
+    // 清场前把所有未完成的运镜/位移 resolve 掉：切场景时等待它们的过场协程不能悬挂
+    this._camTween?.resolve?.();
+    this._camTween = null;
+    this._npcTween?.resolve?.();
+    this._npcTween = null;
     this.clearMarkers();
     this.dynamic.clear();
     this.tappables = [];
@@ -724,6 +733,9 @@ export class Hd2dScene {
 
   /** 平滑运镜：缓入缓出，俯冲/回位共用 */
   _tweenCam(to, dur = 900) {
+    // 覆盖旧运镜前先 resolve：旧 Promise 若不结算，await 它的过场协程会永久挂起
+    this._camTween?.resolve?.();
+    this._camTween = null;
     const tw = {
       t: 0,
       dur,
@@ -826,7 +838,7 @@ export class Hd2dScene {
         this._camTween = null;
         tw.resolve?.();
       }
-    } else {
+    } else if (this.idleDrift) {
       this.camState.theta += Math.sin(this.time * 0.11) * 0.00012;
     }
     this._updateCamera();

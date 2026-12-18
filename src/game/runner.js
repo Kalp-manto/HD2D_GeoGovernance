@@ -11,6 +11,7 @@ import { createInteriorHub } from './interiorHub.js';
 import { createBookcase } from '../ui/bookcase.js';
 import { createAnchors } from './anchors.js';
 import { nextHuziLine, resolveNpcState } from './npcState.js';
+import { playLevelStory } from './story.js';
 
 export class Runner {
   constructor() {
@@ -108,6 +109,16 @@ export class Runner {
     // 调试：?variant=B 可直接查看某个场景变体
     const qv = new URLSearchParams(location.search).get('variant');
     if (qv) this.scene.setVariant(qv.toUpperCase(), { animate: false, push: 0 });
+    // 第一关线性开场（特性开关）：第 2–6 关没有 level.story，行为完全不变。
+    // ?stage=n（n>0）沿用旧的调试直达语义，不插播开场。
+    if (level.story?.enabled && startStage === 0) {
+      await playLevelStory({
+        level,
+        mainScene: this.scene,
+        stageEl: this.elStage,
+        hudEl: this.elHud,
+      });
+    }
     this.stepEls.forEach((el, k) => { el.className = 'step' + (k < startStage ? ' done' : ''); });
     this.goto(startStage);
   }

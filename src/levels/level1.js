@@ -425,6 +425,34 @@ export default {
   thumb: '/art/scene/thumb_desert.png',
   brief: '包兰铁路沙坡头段，中国最早开展治沙的地方。调查队只批到六个作业时段，风不等报告。',
 
+  // 第一关线性化（原型）：只接入开场过场与「第一天」交接，stages 与旧路径一律不动。
+  // 用 story.enabled 做特性开关，第 2–6 关没有该字段即保持原行为。
+  story: {
+    version: 1,
+    enabled: true,
+    start: 'n01',
+    prologue: {
+      id: 'n01',
+      kind: 'cutscene',
+      title: '进站',
+      scene: 'prologue1',
+      skippable: true,
+      poster: 'prologue.arrive.end',
+      next: 'n02',
+    },
+    firstDay: {
+      id: 'n02',
+      kind: 'cutscene',
+      kicker: '第一天 · 上午',
+      place: '中卫站 → 村口',
+      line: '风从铁路那边来。你拎着仪器箱走下站台，鞋底碾过一层细沙；铁路和沙丘离得很近。',
+    },
+    nodes: [
+      { id: 'n01', kind: 'cutscene', title: '进站', next: 'n02' },
+      { id: 'n02', kind: 'cutscene', title: '第一天', next: null },
+    ],
+  },
+
   slots: 6,
   fieldwork: { points: POINTS, keys: KEYS },
 

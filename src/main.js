@@ -88,6 +88,6 @@ if (q.get('lv') && LEVELS[Number(q.get('lv'))]) {
   startLevel(Number(q.get('lv')), Math.max(0, Number(q.get('stage') || 0)))
     .then(() => {
       const branch = q.get('branch');
-      if (branch) setTimeout(() => app.runner.branchHub?.openBranch(branch), 500);
+      if (branch) setTimeout(() => app.runner.branchRunner?.openBranch(branch), 500);
     });
 }

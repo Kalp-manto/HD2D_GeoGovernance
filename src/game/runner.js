@@ -1,13 +1,16 @@
 import { Hd2dScene } from '../engine/hd2d.js';
 import { sfx } from '../engine/audio.js';
-import { h, button, panel, clear, modal, meter } from '../ui/dom.js';
+import { h, button, panel, clear, modal } from '../ui/dom.js';
 import { radarChart, verdictOf } from '../ui/radar.js';
 import { replayTimeline } from '../ui/replay.js';
 import { createInterviewHub } from './interview.js';
 import { INTERVIEW_DATA } from './interviewData.js';
-import { createBranchHub } from './branchHub.js';
+import { createBranchRunner } from './branchRunner.js';
 import { createVillageHub } from './villageHub.js';
 import { createInteriorHub } from './interiorHub.js';
+import { createBookcase } from '../ui/bookcase.js';
+import { createAnchors } from './anchors.js';
+import { nextHuziLine, resolveNpcState } from './npcState.js';
 
 export class Runner {
   constructor() {
@@ -26,24 +29,27 @@ export class Runner {
     this.villageHub = null;
     this.interviewHub?.destroy();
     this.interviewHub = null;
-    this.branchHub?.destroy();
-    this.branchHub = null;
+    this.branchRunner?.destroy();
+    this.branchRunner = null;
+    this.anchors?.destroy();
+    this.anchors = null;
+    this.bookcase?.destroy();
+    this.bookcase = null;
     this.level = level;
     this.onExit = onExit;
     document.body.dataset.theme = level.theme || level.key || 'desert';
-    this.state = { credibility: 100, stages: {} };
+    this.state = { credibility: 100, stages: {}, npcSeen: {}, huziSeen: {} };
     this.locked = false;
     clear(this.elOverlay);
     this.buildHud();
     if (!this.scene) this.scene = new Hd2dScene(this.elStage, this.elMarkers);
     this.elStage.style.display = 'block';
     await this.scene.load(level.scene);
-    // 虎子：随行调查员，只给现场判断
+    // 虎子：随行调查员，只给现场判断；同一句一次调查里只说一次
     const npc = level.scene?.npc;
     if (npc) {
-      let ni = 0;
       this.scene.onNpcTap = () => {
-        const line = npc.lines?.[ni++ % npc.lines.length] ?? '……';
+        const line = nextHuziLine(this.state, npc.lines ?? []);
         const who = npc.name?.includes('虎子') ? '虎子' : (npc.name ?? '调查员');
         if (this.interviewHub) this.interviewHub.openHuziTalk([line], who);
         else this.say(line, npc.name ?? '调查员');
@@ -51,17 +57,23 @@ export class Runner {
     } else {
       this.scene.onNpcTap = null;
     }
+    // 小游戏：由 NPC 二次点击启动，不再有「搭把手」列表
+    this.branchRunner = createBranchRunner({
+      level,
+      state: this.state,
+      toast: (m, k) => this.toast(m, k),
+    });
     // 村民：随时可走访，不占作业时段
     this.interviewHub = createInterviewHub({
       level,
       data: INTERVIEW_DATA[level.key],
       state: this.state,
       toast: (m, k) => this.toast(m, k),
+      getHelp: (n) => this.branchRunner?.helpInfo(n) ?? { unlocked: false, done: false },
     });
+    this.interviewHub?.setHelpHandler((n) => this.branchRunner?.openForNpc(n));
     this.scene.onVillagerTap = (id) => this.interviewHub?.openNpc(id);
-    this.scene.onEntryTap = (entry) => {
-      if (entry === 'station1') this.interiorHub?.open('station1', { parent: this.scene });
-    };
+    this.scene.onEntryTap = null;
     this.interiorHub = createInteriorHub({
       level,
       getInterviewHub: () => this.interviewHub,
@@ -69,13 +81,26 @@ export class Runner {
     });
     this.villageHub = createVillageHub({
       level,
+      state: this.state,
       scene: this.scene,
       getInterviewHub: () => this.interviewHub,
       getInteriorHub: () => this.interiorHub,
+      getNpcState: (id) => this.npcStateOf(id),
       toast: (m, k) => this.toast(m, k),
     });
-    // 搭把手：村里的事，独立于阶段机与环境判定
-    this.branchHub = createBranchHub({
+    // 场景入口锚点：村庄 / 室内
+    this.anchors = createAnchors({
+      level,
+      scene: this.scene,
+      state: this.state,
+      onEntry: (a) => {
+        this.bookcase?.close();
+        if (a.hub === 'village') this.villageHub?.enter();
+        else if (a.hub === 'interior') this.interiorHub?.open(a.target, { parent: this.scene });
+      },
+    });
+    // 书柜：Runner 级单例，跨阶段复用
+    this.bookcase = createBookcase({
       level,
       state: this.state,
       toast: (m, k) => this.toast(m, k),
@@ -85,6 +110,18 @@ export class Runner {
     if (qv) this.scene.setVariant(qv.toUpperCase(), { animate: false, push: 0 });
     this.stepEls.forEach((el, k) => { el.className = 'step' + (k < startStage ? ' done' : ''); });
     this.goto(startStage);
+  }
+
+  /** NPC 六态：供村庄角标与对话层共用同一份判定。 */
+  npcStateOf(id) {
+    const npc = INTERVIEW_DATA[this.level?.key]?.npcs?.find((n) => n.id === id);
+    if (!npc) return 'unmet';
+    const info = this.branchRunner?.helpInfo(npc) ?? { unlocked: false, done: false };
+    return resolveNpcState(npc, {
+      state: this.state,
+      helpUnlocked: info.unlocked,
+      helpDone: info.done,
+    });
   }
 
   buildHud() {
@@ -98,7 +135,7 @@ export class Runner {
     const steps = h('div', 'steps');
     this.stepEls = lv.stages.map((s, i) => {
       const d = h('div', 'step');
-      d.innerHTML = `<i></i><span>${i + 1}. ${s.name}</span>`;
+      d.innerHTML = `<i></i><span>${s.name}</span>`;
       steps.appendChild(d);
       return d;
     });
@@ -124,30 +161,16 @@ export class Runner {
     requestAnimationFrame(() => { this.dialog.style.transition = 'opacity .25s'; this.dialog.style.opacity = '1'; });
   }
 
-  toast(msg, kind = '') {
+  toast(msg, kind = '', ms = 2600) {
     this.toastEl.className = 'toast show ' + kind;
     this.toastEl.textContent = msg;
     clearTimeout(this._tt);
-    this._tt = setTimeout(() => { this.toastEl.className = 'toast ' + kind; }, 2200);
+    this._tt = setTimeout(() => { this.toastEl.className = 'toast ' + kind; }, ms);
   }
 
   credibility(v) {
     this.state.credibility = v;
     if (this.credEl) this.credEl.textContent = v;
-  }
-
-  /** 阶段切换会 clearMarkers；需跨阶段保留的入口在这里统一重建。 */
-  addPersistentMapHotspots() {
-    if (this.level.id !== 1 || !this.scene) return;
-    const sy = this.level.scene.heightAt?.(9, -27) ?? 0;
-    const hs = this.scene.addHotspot({
-      id: 'map-station-door', tag: '进治沙站', at: [9, -27, sy + 4.0],
-    });
-    hs.el.classList.add('village-door-marker');
-    hs.el.addEventListener('click', (e) => {
-      e.stopPropagation();
-      this.interiorHub?.open('station1', { parent: this.scene });
-    });
   }
 
   goto(i) {
@@ -156,7 +179,6 @@ export class Runner {
     this.interiorHub?.close();
     this.villageHub?.exit();
     this.scene.clearMarkers();
-    this.addPersistentMapHotspots();
     this.current = i;
     this.locked = false;
 
@@ -166,23 +188,16 @@ export class Runner {
 
     const old = this.elHud.querySelectorAll('.stage-panel');
     old.forEach((e) => e.remove());
+    this.bookcase?.clearStage();
 
     const st = this.level.stages[i];
     if (st.brief) this.say(st.brief);
 
     const ui = panel();
-    this.elHud.appendChild(ui);
     this.uiPanel = ui;
-    // 作业台可以收起，只留一条标题栏
+    // 作业台纸面化：标题保留，原「收起」按钮删除，改由书签开合
     const head = h('div', 'panel-head');
     head.innerHTML = `<span class="pt">${st.name ?? '作业台'}</span>`;
-    const tog = h('button', 'panel-toggle', '▾');
-    tog.title = '收起 / 展开作业台';
-    tog.onclick = () => {
-      ui.classList.toggle('min');
-      tog.textContent = ui.classList.contains('min') ? '▸' : '▾';
-    };
-    head.appendChild(tog);
     ui.prepend(head);
 
     const ctx = {
@@ -190,6 +205,8 @@ export class Runner {
       scene: this.scene,
       level: this.level,
       state: this.state,
+      book: this.bookcase,
+      closeBook: () => this.bookcase?.close(),
       toast: (m, k) => this.toast(m, k),
       say: (t) => this.say(t),
       credibility: (v) => this.credibility(v),
@@ -201,6 +218,14 @@ export class Runner {
     };
     const cleanup = st.mount(ctx);
     this.cleanup = typeof cleanup === 'function' ? cleanup : null;
+
+    // 入口锚点按阶段重建：案例研习换了场景，锚点只挂在关卡主场景上
+    window.dispatchEvent(new CustomEvent('geo-stage', { detail: { stageKey: st.key } }));
+    if (st.scene) this.anchors?.clear();
+    else this.anchors?.mount(st.key);
+
+    this.bookcase?.setStage({ name: st.name ?? '作业', el: ui });
+    this.toast('作业台夹进右侧研究手册了，点书签翻到「作业」页', '', 3800);
   }
 
   completeStage(result) {
@@ -221,8 +246,12 @@ export class Runner {
     this.interiorHub?.close();
     this.villageHub?.exit();
     this.interviewHub?.close();
-    this.branchHub?.destroy();
-    this.branchHub = null;
+    this.branchRunner?.destroy();
+    this.branchRunner = null;
+    this.bookcase?.destroy();
+    this.bookcase = null;
+    this.anchors?.destroy();
+    this.anchors = null;
     const grade = this.level.grade(this.state);
     sfx.win();
     saveProgress(this.level.id, grade);
@@ -255,14 +284,12 @@ export class Runner {
       wrap.appendChild(rp);
     }
 
-    const rv = h('div', '');
-    rv.style.marginTop = '14px';
+    const rv = h('div', 'review-block');
     rv.innerHTML = '<div class="title-sm">综合题复盘</div>';
     this.level.review.forEach((item, i) => {
-      const d = h('div', '');
-      d.style.cssText = 'border-bottom:1px dashed rgba(92,114,108,.3);padding:7px 0;';
-      d.innerHTML = `<p style="color:#e8be68;font-size:12px;">设问 ${i + 1}：${item.q}</p>
-        <p style="font-size:11.5px;color:#b9c6bd;line-height:1.75;">${item.a}</p>`;
+      const d = h('div', 'review-item');
+      d.innerHTML = `<p class="review-q">设问 ${i + 1}：${item.q}</p>
+        <p class="review-a">${item.a}</p>`;
       rv.appendChild(d);
     });
     wrap.appendChild(rv);
@@ -286,8 +313,12 @@ export class Runner {
     this.villageHub = null;
     this.interviewHub?.destroy();
     this.interviewHub = null;
-    this.branchHub?.destroy();
-    this.branchHub = null;
+    this.branchRunner?.destroy();
+    this.branchRunner = null;
+    this.bookcase?.destroy();
+    this.bookcase = null;
+    this.anchors?.destroy();
+    this.anchors = null;
     this.scene?.clearMarkers();
     clear(this.elHud);
     clear(this.elOverlay);

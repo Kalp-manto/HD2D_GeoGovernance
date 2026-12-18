@@ -1,0 +1,46 @@
+/* UI 统一 · 第 6 层：状态与响应
+   打开村庄/室内/对话时收起 HUD；取证聚焦时压暗入口锚点；减少动效。 */
+
+body.village-open #hud .stage-panel,
+body.village-open #hud .topbar,
+body.village-open #hud .dialog,
+body.village-open #markers { display: none !important; }
+
+body.interior-open #hud .stage-panel,
+body.interior-open #hud .topbar,
+body.interior-open #hud .dialog,
+body.interior-open #markers { display: none !important; }
+
+body.vn-open #hud .stage-panel,
+body.vn-open #hud .topbar,
+body.vn-open #hud .dialog,
+body.vn-open #markers,
+body.vn-open #village-markers,
+body.vn-open #interior-markers,
+body.vn-open .village-top,
+body.vn-open .interior-top { display: none !important; }
+
+/* 村庄/室内/对话里 toast 仍可见，抬到立绘层之上但不遮挡底部对话 */
+body.village-open .toast,
+body.interior-open .toast,
+body.vn-open .toast { top: 72px; z-index: calc(var(--z-vn) + 2); }
+
+/* 书柜在独立场景与对话中收起 */
+body.village-open .bookcase,
+body.interior-open .bookcase,
+body.vn-open .bookcase { display: none; }
+
+/* 取证聚焦：标记隐藏，入口锚点降到 30% 且不可点 */
+body.focus-mode #markers .marker { opacity: 0; pointer-events: none; }
+body.focus-mode #markers .entry-anchor { opacity: .3; pointer-events: none; }
+body.focus-mode .dialog { opacity: 0 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -6,7 +6,6 @@
  *  访谈不在工具环内，改由场景 NPC 走访获得，且不消耗作业时段。
  */
 import { h, button, sectionTitle, statRow, meter, clear } from '../ui/dom.js';
-import { createHandbook } from './handbook.js';
 
 export const METHODS = [
   {
@@ -134,7 +133,7 @@ export function fieldwork(ctx, cfg) {
       clear(hypCards);
       for (const hp of HYPS) {
         const cc = h('div', 'card' + (state.hypothesis === hp.id ? ' picked' : ''), hp.label);
-        cc.style.cssText = 'flex:1 1 100%;font-size:11px;padding:5px 7px;min-width:0;';
+        cc.style.cssText = 'flex:1 1 100%;padding:5px 7px;min-width:0;';
         cc.onclick = () => { state.hypothesis = hp.id; paintHyp(); };
         hypCards.appendChild(cc);
       }
@@ -146,9 +145,6 @@ export function fieldwork(ctx, cfg) {
   const slotRow = statRow('调查时段', '');
   const slotMeter = meter({ value: 0 });
   ui.append(slotRow, slotMeter);
-
-  // 作业手册独立成右侧抽屉，不占作业台位置
-  const book = createHandbook({ cfg, ledger, methods: METHODS });
 
   ui.appendChild(h('div', 'title-sm', '数据台账'));
   const ledgerList = h('div', 'ledger');
@@ -201,7 +197,6 @@ export function fieldwork(ctx, cfg) {
       ? `<span class="gold">尚未测到：</span>${miss.map((k) => k.name).join('、')}`
       : '<span class="good">关键指标已全部测到。可以在台账里核对，再提交。</span>';
     submit.disabled = ledger.records.filter((r) => r.source !== 'interview').length < (cfg.minOps ?? 4);
-    book.refresh();
   }
 
   /* ------------------------------------------------------------ 俯冲 + 环绕 */
@@ -269,7 +264,7 @@ export function fieldwork(ctx, cfg) {
   async function enter(spot, point) {
     if (orbit || guiding) return;
     guiding = true;
-    if (book.el.classList.contains('open')) book.close();
+    ctx.closeBook?.();
     const target = point.focus ? scene.world(point.focus) : spot.pos;
     document.body.classList.add('focus-mode');
     current = { spot, point, anchor: target };
@@ -382,6 +377,7 @@ export function fieldwork(ctx, cfg) {
     if (r.tier === 'best') ctx.toast('方法对路，这组数据靠得住', 'good');
     else if (r.tier === 'ok') ctx.toast('数据能用，只是精度有限', '');
     else ctx.toast('这一手白费了，只记个定性', 'bad');
+    window.dispatchEvent(new CustomEvent('geo-op', { detail: r }));
     void btn;
   }
 
@@ -422,6 +418,5 @@ export function fieldwork(ctx, cfg) {
     window.removeEventListener('geo-clue', onClue);
     window.removeEventListener('keydown', esc);
     removeOrbit(true);
-    book.destroy();
   };
 }

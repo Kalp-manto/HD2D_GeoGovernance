@@ -10,6 +10,7 @@ export function studyStage(cfg) {
     key: cfg.key ?? 'case',
     name: cfg.name ?? '案例研习',
     brief: cfg.brief,
+    scene: cfg.scene,
     mount(ctx) {
       const { ui, scene, state } = ctx;
       const steps = cfg.steps || [];

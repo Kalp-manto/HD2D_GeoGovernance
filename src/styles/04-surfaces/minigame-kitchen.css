@@ -1,0 +1,136 @@
+/* UI 统一 · 表面：蒿子面厨艺（仅外观，3D 宿主内部不动） */
+
+.cook { height: 100%; display: flex; gap: var(--sp-5); min-height: 0; }
+.cook-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-ink);
+  border: 2px solid var(--c-line);
+  overflow: hidden;
+}
+.cook-scene {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 8 / 5;
+  overflow: hidden;
+}
+.kitchen3d-host { position: absolute; inset: 0; z-index: 2; touch-action: none; }
+.kitchen3d-host canvas { width: 100%; height: 100%; display: block; }
+.kitchen3d-host.interactive { cursor: grab; }
+.kitchen3d-host.interactive.dragging { cursor: grabbing; }
+.cook-bowl-chips {
+  position: absolute;
+  right: 3%;
+  top: 4%;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  max-width: 38%;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.cook-bowl-chips:empty { display: none; }
+.cook-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(rgba(8, 11, 12, .02), var(--c-shadow));
+  opacity: .34;
+}
+.cook-sprite { position: absolute; -webkit-user-drag: none; user-select: none; }
+.cook-chef {
+  position: absolute;
+  left: 2%;
+  bottom: 3%;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-3);
+  max-width: 58%;
+  pointer-events: none;
+}
+.cook-chef img { width: 76px; height: 95px; object-fit: contain; object-position: bottom; flex: 0 0 auto; }
+.cook-chef > div {
+  position: relative;
+  margin-bottom: var(--sp-5);
+  padding: var(--sp-4);
+  background: var(--c-ink-96);
+  border: 2px solid var(--c-brass);
+}
+.cook-chef b { display: block; font-size: var(--fs-body); color: var(--c-gold); letter-spacing: var(--ls-1); }
+.cook-chef span { display: block; margin-top: var(--sp-1); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-text); }
+
+.ing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
+.ing-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-2);
+  background: var(--c-ink-2);
+  border: 2px solid var(--c-line);
+  cursor: pointer;
+  transition: border-color var(--t-hover), transform var(--t-press) linear;
+}
+.ing-card:hover { border-color: var(--c-gold); transform: translateY(-2px); }
+.ing-card img { width: 42px; height: 42px; }
+.ing-card span { font-size: var(--fs-body); color: var(--c-dim); }
+.ing-card em { font-style: normal; font-size: var(--fs-body); color: var(--c-brass); }
+.ing-card.got { border-color: var(--c-good); opacity: .55; }
+.ing-card.got em { color: var(--c-good); }
+.ing-card.shake { animation: ingShake .4s var(--e-step); }
+@keyframes ingShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.ing-detail-hd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  border-bottom: 2px solid var(--c-gold-soft);
+}
+.ing-detail-hd img { width: 58px; height: 58px; }
+.ing-detail-hd b { display: block; font-size: var(--fs-title); line-height: var(--lh-title); color: var(--c-gold); letter-spacing: var(--ls-2); }
+.ing-detail-hd span { display: block; margin-top: var(--sp-1); font-size: var(--fs-body); color: var(--c-dim); }
+.ing-detail section { margin-top: var(--sp-5); }
+.ing-detail h4 { margin-bottom: var(--sp-1); font-size: var(--fs-body); color: var(--c-good); letter-spacing: var(--ls-2); }
+.ing-detail p { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-text); }
+
+.cook-side { width: 300px; flex: 0 0 300px; overflow-y: auto; scrollbar-width: none; }
+.cook-side::-webkit-scrollbar { width: 0; height: 0; display: none; }
+.cook-steps { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-2) 0 var(--sp-4); }
+.cook-dot {
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-mute);
+  border: 2px solid var(--c-line);
+}
+.cook-dot.on { color: var(--c-brown); background: var(--c-gold); border-color: var(--c-gold); }
+.cook-dot.done { color: var(--c-good); border-color: var(--c-good); }
+.cook-tip { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-text); }
+.cook-note { margin-top: var(--sp-3); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-brass); }
+.cook-score { margin-top: var(--sp-4); border-top: 2px solid var(--c-line-soft); }
+.cook-score-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--sp-1) 0;
+  font-size: var(--fs-body);
+  color: var(--c-dim);
+  border-bottom: 2px dotted var(--c-line-faint);
+}
+.cook-score-row b { color: var(--c-gold); font-size: var(--fs-title); line-height: var(--lh-title); }
+
+@media (max-width: 900px) {
+  .cook { flex-direction: column; }
+  .cook-side { width: 100%; flex: 0 0 42%; }
+}

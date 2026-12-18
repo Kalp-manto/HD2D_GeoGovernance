@@ -1,0 +1,99 @@
+/* UI 统一 · 组件：说话条 / 提示 / 引导条
+   两套对话语言收敛为同一底色与同一字号：正文 12/20，人名不再用系统字。 */
+
+.dialog {
+  position: absolute;
+  left: var(--sp-7);
+  bottom: var(--sp-7);
+  width: min(576px, calc(100% - 48px));
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-6);
+  background: var(--c-ink-92);
+  border-left: 2px solid var(--c-gold);
+  pointer-events: none;
+  z-index: var(--z-hud);
+}
+.dialog .who {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 20px;
+  padding: 0 var(--sp-3);
+  background: var(--c-gold);
+  color: var(--c-brown);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-1);
+}
+.dialog .what {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-text);
+}
+
+/* 提示气泡：位于顶栏下方，村庄/对话中也保持可见 */
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 72px;
+  transform: translateX(-50%);
+  max-width: min(480px, 70vw);
+  padding: var(--sp-2) var(--sp-6);
+  background: var(--c-ink-96);
+  border: 2px solid var(--c-gold);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-1);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-toast);
+  transition: opacity var(--t-panel);
+}
+.toast.show { opacity: 1; }
+.toast.bad { border-color: var(--c-bad); color: var(--c-bad); }
+.toast.good { border-color: var(--c-good); color: var(--c-good); }
+
+/* 虎子引导条：不遮挡底部说话条以外的画面，禁止模糊投影 */
+.guide {
+  position: absolute;
+  left: 50%;
+  bottom: var(--sp-7);
+  transform: translateX(-50%);
+  width: min(760px, 92vw);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-5);
+  padding: var(--sp-5);
+  background: var(--c-ink-96);
+  border: 2px solid var(--c-line-2);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  pointer-events: auto;
+  z-index: var(--z-hud);
+}
+.guide img {
+  width: 74px;
+  height: 94px;
+  flex: 0 0 auto;
+}
+.guide .gbody { flex: 1; min-width: 0; }
+.guide .gname {
+  color: var(--c-gold);
+  font-size: var(--fs-body);
+  letter-spacing: var(--ls-2);
+}
+.guide .gtext {
+  margin-top: var(--sp-1);
+  color: var(--c-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  min-height: 40px;
+}
+.guide .gnext { margin-left: auto; align-self: flex-end; }

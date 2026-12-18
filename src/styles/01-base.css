@@ -1,0 +1,82 @@
+/* UI 统一 · 第 2 层：基础
+   reset、字体基线、#app 五层容器、滚动条。 */
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-void);
+  color: var(--c-text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-1);
+  image-rendering: pixelated;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img { image-rendering: pixelated; }
+
+#app { position: fixed; inset: 0; }
+
+#stage,
+#stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#stage canvas { image-rendering: pixelated; cursor: grab; }
+#stage canvas.dragging { cursor: grabbing; }
+
+#ui-root,
+#markers,
+#hud,
+#overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 交互白名单：只有这些控件接收指针 */
+.panel,
+.btn,
+.stage-panel,
+.marker,
+.entry-anchor,
+.bookcase,
+.modal-wrap,
+.game-layer,
+.branch-layer,
+.iv-layer { pointer-events: auto; }
+
+/* 纸页与场景内的滚动条一律隐藏，避免系统控件入画 */
+.book-body,
+.book-workbench,
+.flex-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.book-body::-webkit-scrollbar,
+.book-workbench::-webkit-scrollbar,
+.flex-scroll::-webkit-scrollbar { width: 0; height: 0; display: none; }

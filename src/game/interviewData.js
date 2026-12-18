@@ -1,3 +1,5 @@
+import { NPC_VOICE } from './npcVoice.js';
+
 /** 六关的村民人设与口述线索。
  *
  *  写作原则：
@@ -18,7 +20,7 @@ export const INTERVIEW_DATA = {
           {
             id: 'stocking', q: '草场上到底放了多少羊？',
             lines: [
-              '全村六千四百只羊，草场五万三千亩，你自个儿算。',
+              '全村四万二千四百只羊，草场五万三千亩，你自个儿算。',
               '我也知道多了，可草场分到户，谁家不往多了养？',
               '羊道都踩成硬壳了，你要量草，别光看草色，划个方框数。',
             ],
@@ -477,13 +479,13 @@ export const INTERVIEW_DATA = {
             id: 'schedule', q: '闸门为什么常年关着？',
             lines: [
               '汛期要防洪，平时要保水位，闸不敢常开。',
-              '换水一遍要两三年，藻都住下了。',
+              '换水一遍要四年左右，藻都住下了。',
               '你们用影像和水位反演一下，换水周期就出来了。',
             ],
             title: '闸门调度与换水周期', kind: 'human',
-            text: '老陈说闸门汛期防洪、平时保水位，常年不敢常开；全湖水换一遍约需两三年，藻类有充足时间积累。',
+            text: '老陈说闸门汛期防洪、平时保水位，常年不敢常开；全湖水换一遍约需四年，藻类有充足时间积累。',
             why: '口述解释了水动力不足的管理原因，提示用影像与水位反演换水周期。',
-            hint: { pointId: 'gate', methodId: 'remote', text: '老陈说换水要两三年，影像和水位反演能算出换水周期。' },
+            hint: { pointId: 'gate', methodId: 'remote', text: '老陈说换水要四年左右，影像和水位反演能算出换水周期。' },
           },
         ],
       },
@@ -523,6 +525,7 @@ export const INTERVIEW_DATA = {
             ],
             yieldFrom: 'inflow', title: '上游施肥强度', kind: 'human',
             hint: { pointId: 'inflow', methodId: 'sample', text: '王婶说入湖河口总磷最高，去河口采水样。' },
+            repeat: '上游三个乡镇，一亩二十多公斤；雨一来就下湖。',
           },
         ],
       },
@@ -590,11 +593,12 @@ export const INTERVIEW_DATA = {
             id: 'intake', q: '取水口现在怎么样？',
             lines: [
               '格栅上挂着褐色的藻絮，压差一直升。',
-              '藻密度到了三千万，我们就准备关停。',
+              '藻密度过了五千（个/L），格栅压差一升，我们就准备关停。',
               '你们测在线藻密度，别等鱼死了才晓得。',
             ],
             yieldFrom: 'intake', title: '养殖与供水受影响', kind: 'human',
             hint: { pointId: 'intake', methodId: 'instrument', text: '老林说取水口格栅压差在升，在线藻密度仪器能提前报警。' },
+            repeat: '格栅挂藻絮，压差在升；过五千就准备关停。',
           },
         ],
       },
@@ -659,3 +663,21 @@ export const INTERVIEW_DATA = {
     ],
   },
 };
+
+/* 声线、首次/重复/收束台词与小游戏三态：数据在 npcVoice.js，
+ * 这里按 npc.id 合并，话题正文仍以本文件的 P0 修正后数值为准。 */
+for (const [levelKey, voices] of Object.entries(NPC_VOICE)) {
+  for (const npc of INTERVIEW_DATA[levelKey]?.npcs ?? []) {
+    const v = voices[npc.id];
+    if (!v) continue;
+    npc.voice = v.voice;
+    npc.introFirst = v.introFirst;
+    npc.introRepeat = v.introRepeat;
+    npc.closing = v.closing;
+    npc.smallTalk = v.introRepeat?.[0] ?? v.closing ?? '';
+    if (v.help) npc.help = v.help;
+    (npc.topics ?? []).forEach((t, i) => {
+      if (v.topicRepeats?.[i]) t.repeat = v.topicRepeats[i];
+    });
+  }
+}

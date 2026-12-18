@@ -220,7 +220,7 @@ export function mountSunflowerRace({ root, onComplete }) {
     ctx.fill();
 
     ctx.fillStyle = 'rgba(220, 232, 218, .8)';
-    ctx.font = '12px "Microsoft YaHei", sans-serif';
+    ctx.font = '12px "Fusion Pixel 12px Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('入刀角度', cx, cy + 26);
     ctx.restore();
@@ -242,7 +242,7 @@ export function mountSunflowerRace({ root, onComplete }) {
       ctx.globalAlpha = 1;
     }
     ctx.fillStyle = '#e8be68';
-    ctx.font = '11px "Microsoft YaHei", sans-serif';
+    ctx.font = '12px "Fusion Pixel 12px Mono", monospace';
     ctx.fillText('虎子', tigerX, 92);
 
     // 倒计时
@@ -254,7 +254,7 @@ export function mountSunflowerRace({ root, onComplete }) {
       ctx.fillStyle = 'rgba(8, 12, 12, .7)';
       ctx.fillRect(W / 2 - 176, 18, 352, 34);
       ctx.fillStyle = '#e8d7a8';
-      ctx.font = '13px "Microsoft YaHei", sans-serif';
+      ctx.font = '12px "Fusion Pixel 12px Mono", monospace';
       ctx.fillText('先拢花盘，镰刀贴地，斜着下', W / 2, 40);
     }
   }

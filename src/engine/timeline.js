@@ -261,7 +261,8 @@ export function createTimeline(scene, { onSay } = {}) {
   };
 
   /** 场景组件/精灵位移 */
-  const moveTo = (obj, to, dur = 600, { ease = 'inOutQuad', id = 'move' } = {}) => {    const fn = easeOf(ease);
+  const moveTo = (obj, to, dur = 600, { ease = 'inOutQuad', id = 'move' } = {}) => {
+    const fn = easeOf(ease);
     let from = null;
     let dst = null;
     const build = () => {

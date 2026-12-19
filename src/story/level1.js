@@ -4,54 +4,63 @@ import { createSpriteActor } from '../engine/actor.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 /**
- * 第一关开场「进站」：灰盒站台 + 轨道 + 列车 + 风沙粒子。
+ * 第一关开场「进站」：正式模型站台 + 列车，第一人称。
  *
- * 第一人称版：相机就是玩家视点，场景里没有玩家模型。
- * - 开场在车厢内看车窗沙粒，列车进站时相机随车厢移动；
- * - 车门打开后镜头穿过车门踏上站台（带一次下沉回弹）；
- * - 原地回头，虎子从车门跳下，正对镜头张望、惊讶并说话。
+ * 比例基准：正式模型以轨距为锚，3.8 单位 = 1435 mm，即 **1 单位 ≈ 0.38 m**。
+ * 因此本文件的站位、粒子、角色尺寸全部按这套单位写；1 单位 = 1 m 的
+ * public/models/kit/* 若同场出现需 ×2.63。
  *
- * 正式模型接入位见下方 PROLOGUE_MODEL_URLS；共享目录暂无文件时保持灰盒。
+ * 第一人称：相机就是玩家视点，场景里没有玩家模型。
+ * - 车厢内看车窗沙粒，列车进站时相机随车厢移动；
+ * - 车门（door_car_r）外开 95°，镜头穿过车门踏上站台（一次踏步下沉）；
+ * - 原地回头，虎子沿车梯下到站台，正对镜头张望、惊讶并说话。
+ *
+ * 几何常量取自 handoff/l1/art/model 的《正式模型规范》§1–§3，与 GLB 内
+ * 节点坐标一致；正式模型缺失时用同一套常量的灰盒占位，站位不会走样。
  */
 
-const START_X = 34;             // 列车初始偏移（从画面右侧进站）
-const PLATFORM_Y = 0.6;         // 站台面高度
-const DOOR_X = -1.2;            // 车门中心（世界 x）
-const TRAIN_Z = -2.7;           // 列车中心线
-const WINDOW = { x: 2.6, y: 2.55, z: -1.28 }; // 特写车窗（世界坐标，列车停稳时）
-const HUZI_START = [-1.2, 1.15, -1.0];
-// 踏出车门后的站位与视线：顺着站台看向站牌，走过去正好能收进画面
-const OFF_EYE = [-0.9, 2.2, 1.7];
-const OFF_LOOK = [5.6, 2.15, 6.1];
-
-/** 共享目录 handoff/l1/art/model 暂无文件；填入 public 路径后自动加载 */
 export const PROLOGUE_MODEL_URLS = {
-  prologue: null,   // '/models/prologue1.glb'：站台/站房/轨道整体
-  trainLoco: null,  // '/models/train_loco.glb'
-  trainCar: null,   // '/models/train_car.glb'
+  prologue: '/models/prologue/prologue1.glb',
+  trainLoco: '/models/prologue/train_loco.glb',
+  trainCar: '/models/prologue/train_car.glb',
 };
+
+const START_X = 60;                 // 进站起始偏移（单位）
+const GROUND_Y = -1.05;             // 场院地面（模型基准）
+const PLATFORM_Y = 2.6;             // 站台面
+const CAR = { x0: -48, x1: -8, y0: 2.8, y1: 12.2, z0: -14.1, z1: -5.9 };
+const DOOR = { x: -12, halfW: 1.2, y0: 4.4, y1: 9.6 };        // door_car_r
+const WINDOW = { x0: -21, x1: -18, y0: 7.6, y1: 10.8, z: -14.13 }; // 第 6 扇车窗
+const EYE_IN = 8.6;                 // 车厢地板 4.40 + 1.6 m 眼高
+const EYE_OUT = 6.8;                // 站台面 2.60 + 1.6 m 眼高
+
+const WINDOW_EYE = [-19.5, EYE_IN, -6.9];
+const WINDOW_LOOK = [-19.5, 9.15, WINDOW.z];
+const DOOR_EYE = [-12, EYE_IN, -8.0];
+const DOOR_LOOK = [-12, 7.0, -14.1];
+const OFF_EYE = [-12, EYE_OUT, -16.6];
+const OFF_LOOK = [6, 6.2, -21.5];
+const BACK_EYE = [-12, EYE_OUT, -22.4];
+const BACK_LOOK = [-12, 6.7, -14.4];
+const TALK_EYE = [-12, EYE_OUT, -22.0];
+const TALK_LOOK = [-12, 5.05, -15.9];
+const HUZI_LAND = [-12.2, PLATFORM_Y, -15.9];
+
+/** 虎子 1.8 m ≈ 4.74 单位；size 是精灵宽度，高度 = size × 图高/图宽（≈1.235） */
+const HUZI_SIZE = 3.8;
 
 const COLORS = {
   sand: 0xc2a679,
   sandDark: 0xa98f66,
   concrete: 0xb7b1a3,
-  concreteDark: 0x8f897c,
   steel: 0x5b615c,
   steelDark: 0x3e453f,
-  rail: 0x6d6153,
-  sleeper: 0x4a4037,
-  train: 0x47604f,
-  trainDark: 0x2f4038,
-  rust: 0x8a5a3c,
-  glass: 0x9fb4b3,
-  pack: 0x6b573a,
-  interior: 0x46564c,
-  interiorDark: 0x33403a,
+  carBody: 0x4a5b4e,
+  carDark: 0x1b211c,
 };
 
 const lam = (color, opts = {}) => new THREE.MeshLambertMaterial({ color, ...opts });
 const lamD = (color, opts = {}) => new THREE.MeshLambertMaterial({ color, side: THREE.DoubleSide, ...opts });
-const basicD = (color) => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
 
 function mesh(geo, material, pos = [0, 0, 0], { cast = true, receive = true } = {}) {
   const m = new THREE.Mesh(geo, material);
@@ -61,34 +70,17 @@ function mesh(geo, material, pos = [0, 0, 0], { cast = true, receive = true } = 
   return m;
 }
 
-function box(w, h, d, color, x, y, z, opts = {}) {
-  return mesh(new THREE.BoxGeometry(w, h, d), lam(color), [x, y, z], opts);
-}
-
-function dbox(w, h, d, color, x, y, z, opts = {}) {
-  return mesh(new THREE.BoxGeometry(w, h, d), lamD(color), [x, y, z], opts);
-}
-
-function signTexture(text) {
-  const c = document.createElement('canvas');
-  c.width = 256;
-  c.height = 64;
-  const g = c.getContext('2d');
-  g.fillStyle = '#2c3a32';
-  g.fillRect(0, 0, c.width, c.height);
-  g.strokeStyle = '#e6eade';
-  g.lineWidth = 4;
-  g.strokeRect(4, 4, c.width - 8, c.height - 8);
-  g.fillStyle = '#e6eade';
-  g.font = 'bold 34px monospace';
-  g.textAlign = 'center';
-  g.textBaseline = 'middle';
-  g.fillText(text, c.width / 2, c.height / 2 + 2);
-  const tex = new THREE.CanvasTexture(c);
-  tex.magFilter = THREE.NearestFilter;
-  tex.minFilter = THREE.LinearFilter;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
+/** 用世界坐标区间建一块板，避免手算中心点 */
+function slab(mat, x0, x1, y0, y1, z0, z1) {
+  const w = Math.max(0.02, x1 - x0);
+  const h = Math.max(0.02, y1 - y0);
+  const d = Math.max(0.02, z1 - z0);
+  return mesh(
+    new THREE.BoxGeometry(w, h, d),
+    mat,
+    [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2],
+    { cast: false },
+  );
 }
 
 function makeDust(count, bounds, { size = 2, color = 0xead9b0, opacity = 0.6 } = {}) {
@@ -115,282 +107,275 @@ function makeDust(count, bounds, { size = 2, color = 0xead9b0, opacity = 0.6 } =
   return { points, geo, mat, pos, vel, bounds };
 }
 
-function buildTrain() {
+/** 大地与远山：正式模型只到站台/场院，镜头窗外需要地平线 */
+function buildOutdoors() {
+  const g = new THREE.Group();
+  const ground = mesh(new THREE.PlaneGeometry(700, 700), lam(COLORS.sand), [0, GROUND_Y, -60], { cast: false });
+  ground.rotation.x = -Math.PI / 2;
+  g.add(ground);
+  // 远处沙丘：地平线剪影
+  for (const [dx, dz, r] of [[-60, -70, 26], [-10, -86, 34], [40, -74, 22], [-110, -60, 20], [90, -64, 24]]) {
+    g.add(mesh(new THREE.ConeGeometry(r, r * 0.34, 9), lam(COLORS.sandDark), [dx, GROUND_Y, dz], { cast: false }));
+  }
+  // 站台外的电线杆：车窗里唯一能读出「车在动」的中景
+  for (let x = -50; x <= 30; x += 10) {
+    g.add(slab(lam(COLORS.steelDark), x, x + 0.3, GROUND_Y, GROUND_Y + 12, -38.2, -37.9));
+    g.add(slab(lam(COLORS.steelDark), x - 0.9, x + 1.2, GROUND_Y + 11.2, GROUND_Y + 11.45, -38.1, -38));
+  }
+  return g;
+}
+
+/** 灰盒站台：正式模型加载失败时的占位，尺寸与正式模型一致 */
+function buildGreyStation() {
+  const g = new THREE.Group();
+  g.add(slab(lam(COLORS.concrete), -36, 16, PLATFORM_Y - 0.6, PLATFORM_Y, -24, -15));
+  g.add(slab(lam(COLORS.sandDark), 8, 20, PLATFORM_Y, 10.6, -32.1, -24.9));
+  for (const z of [-8.1, -11.9]) {
+    g.add(slab(lam(COLORS.steelDark), -44, 30, 1.0, 1.3, z - 0.14, z + 0.14));
+  }
+  for (let x = -43; x <= 29; x += 4) {
+    g.add(slab(lam(COLORS.steel), x, x + 0.55, 0.8, 1.0, -12.2, -7.8));
+  }
+  return g;
+}
+
+/** 灰盒车厢外壳（正式模型缺失时使用）：只有车顶 + 车门，侧壁由内壳兼任 */
+function buildGreyCar() {
   const group = new THREE.Group();
-  // 与进站动画 t=0 的位置一致，避免第一帧把整列车瞬移
-  group.position.set(-START_X, 0, TRAIN_Z);
-  const shell = new THREE.Group(); // 正式 train_*.glb 到位时可整体隐藏
-  group.add(shell);
-  const wheels = [];
-
-  const addWheels = (cx, len) => {
-    for (const dx of [-len * 0.3, -len * 0.1, len * 0.1, len * 0.3]) {
-      for (const dz of [-0.72, 0.72]) {
-        const geo = new THREE.CylinderGeometry(0.45, 0.45, 0.2, 12);
-        geo.rotateX(Math.PI / 2);
-        const w = mesh(geo, lam(COLORS.steelDark), [cx + dx, 0.55, dz], { receive: false });
-        group.add(w);
-        wheels.push(w);
-      }
-    }
-  };
-
-  const addCar = (cx, len, isLoco = false) => {
-    const bodyH = isLoco ? 2.6 : 2.9;
-    shell.add(box(len, bodyH, 2.8, COLORS.train, cx, 1.05 + bodyH / 2, 0));
-    shell.add(box(len + 0.2, 0.22, 2.9, COLORS.trainDark, cx, 1.05 + bodyH + 0.1, 0));
-    shell.add(box(len - 0.6, 0.45, 2.0, COLORS.trainDark, cx, 0.92, 0));
-    addWheels(cx, len);
-  };
-
-  addCar(0, 12);
-  addCar(12.6, 12);
-  addCar(25.2, 11, true);
-
-  // 车厢 A 外窗：特写窗单独做开口，其余保留背板
-  for (const wx of [-5.0, -3.6, -2.2, 0.0, 2.6, 4.0, 5.1]) {
-    if (wx === WINDOW.x) continue;
-    shell.add(box(1.25, 1.05, 0.06, COLORS.trainDark, wx, WINDOW.y, 1.41, { cast: false }));
-    shell.add(box(1.03, 0.83, 0.03, COLORS.glass, wx, WINDOW.y, 1.45, { cast: false }));
-  }
-
-  // 特写车窗：内壁开口 + 四根框条 + 双面透明玻璃（可从车内往外看）
-  const bz = 1.44;
-  shell.add(dbox(1.3, 0.1, 0.09, COLORS.trainDark, WINDOW.x, WINDOW.y + 0.48, bz, { cast: false }));
-  shell.add(dbox(1.3, 0.1, 0.09, COLORS.trainDark, WINDOW.x, WINDOW.y - 0.48, bz, { cast: false }));
-  shell.add(dbox(0.1, 1.05, 0.09, COLORS.trainDark, WINDOW.x - 0.6, WINDOW.y, bz, { cast: false }));
-  shell.add(dbox(0.1, 1.05, 0.09, COLORS.trainDark, WINDOW.x + 0.6, WINDOW.y, bz, { cast: false }));
-  shell.add(mesh(
-    new THREE.PlaneGeometry(1.06, 0.86),
-    new THREE.MeshLambertMaterial({
-      color: 0x77938f,
-      transparent: true,
-      opacity: 0.4,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    }),
-    [WINDOW.x, WINDOW.y, 1.45],
-    { cast: false, receive: false },
-  ));
-  // 玻璃反光条：让“窗”在读感上与车体区分
-  shell.add(mesh(
-    new THREE.PlaneGeometry(0.1, 0.62),
-    new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.1,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    }),
-    [WINDOW.x - 0.34, WINDOW.y + 0.04, 1.455],
-    { cast: false, receive: false },
-  ));
-
-  // 贴窗沙粒：随车一起移动，比世界风沙更近、更慢，形成“打在玻璃上”的近景
-  const windowDust = makeDust(46, {
-    x: [WINDOW.x - 0.5, WINDOW.x + 0.5],
-    y: [WINDOW.y - 0.36, WINDOW.y + 0.36],
-    z: [1.5, 1.52],
-  }, { size: 3, opacity: 0.9 });
-  for (let i = 0; i < windowDust.vel.length; i++) windowDust.vel[i] = 0.15 + Math.random() * 0.55;
-  shell.add(windowDust.points);
-
-  // 玻璃外侧的沙粒与抹痕（随车移动；从车内透过玻璃可见）
-  const grains = new THREE.Group();
-  for (let i = 0; i < 26; i++) {
-    const s = 0.006 + Math.random() * 0.008;
-    const grain = box(s, s, 0.004, 0xd8c08c, WINDOW.x - 0.45 + Math.random() * 0.9, WINDOW.y - 0.36 + Math.random() * 0.72, 1.47, { cast: false, receive: false });
-    grain.rotation.z = Math.random() * Math.PI;
-    grains.add(grain);
-  }
-  shell.add(grains);
-
-  // 车厢内壁：围出车窗与车门两个开口，避免第一人称看到空心车体。
-  // 内饰用不受光材质，保证车内/车门镜头始终可读（灰盒阶段不追求真实光照）。
-  const P = (w, h, x, y) => shell.add(mesh(
-    new THREE.BoxGeometry(w, h, 0.05),
-    basicD(COLORS.interior),
-    [x, y, 1.36],
-    { cast: false, receive: false },
-  ));
-  P(4.15, 2.9, -3.925, 2.5);   // 车门左侧
-  P(2.5, 2.9, 0.7, 2.5);       // 车门与车窗之间
-  P(2.75, 2.9, 4.625, 2.5);    // 车窗右侧
-  P(1.3, 0.65, -1.2, 3.625);   // 车门上方
-  P(1.3, 0.1, -1.2, 1.1);      // 车门下方
-  P(1.3, 0.875, WINDOW.x, 3.5125); // 车窗上方（按 WINDOW.y=2.55 的开口）
-  P(1.3, 0.975, WINDOW.x, 1.5375); // 车窗下方
-  shell.add(mesh(new THREE.BoxGeometry(12, 0.06, 2.6), basicD(COLORS.interiorDark), [0, 3.9, 0], { cast: false }));
-  shell.add(mesh(new THREE.BoxGeometry(12, 0.06, 2.6), basicD(COLORS.interiorDark), [0, 1.08, 0], { cast: false }));
-
-  // 车门：铰链在左，向外（+z）转开；双面不受光材质保证车内能看到门板背面
-  const doorPivot = new THREE.Group();
-  doorPivot.position.set(DOOR_X - 0.6, 1.15, 1.46);
-  doorPivot.add(mesh(new THREE.BoxGeometry(1.2, 2.05, 0.06), basicD(COLORS.trainDark), [0.6, 1.02, 0]));
-  group.add(doorPivot);
-
-  // 车门踏梯
-  group.add(box(1.3, 0.12, 0.6, COLORS.steel, DOOR_X, 0.92, 1.95));
-  group.add(box(1.1, 0.12, 0.4, COLORS.steelDark, DOOR_X, 0.68, 2.2));
-
-  // 车头细节
-  shell.add(box(0.5, 0.5, 0.5, COLORS.steelDark, 25.2 - 4.2, 4.35, 0.8));
-  shell.add(box(1.1, 0.7, 2.4, COLORS.rust, 25.2 + 5.2, 1.9, 0));
-
-  // 车内暖光：第一人称门/窗镜头不至于死黑
-  const cabinLight = new THREE.PointLight(0xffd8a0, 55, 10, 2);
-  cabinLight.position.set(0, 2.9, -2.4);
-  group.add(cabinLight);
-
-  return { group, shell, wheels, doorPivot, windowDust };
+  group.add(slab(lam(COLORS.carBody), CAR.x0, CAR.x1, CAR.y1, CAR.y1 + 0.45, CAR.z0, CAR.z1));
+  const door = new THREE.Group();
+  door.position.set(-10.9, 6.9, -14.25);
+  door.add(slab(lamD(COLORS.carDark), -2.2, 0, -2.6, 2.6, -0.08, 0.08));
+  group.add(door);
+  return { group, door, wheels: [], steps: [] };
 }
 
 /**
- * 正式模型加载接口：共享目录暂无 prologue1.glb / train_*.glb，默认全部为 null。
- * 填入 URL 后：prologue 替换站台灰盒；trainLoco/trainCar 挂进列车组并隐藏灰盒外壳。
- * 车门/车轮仍保留灰盒节点，保证现有开门与进站动画可用。
+ * 车厢内壳：正式车身 car_body 是实心盒（双面），从车内看不到窗洞与门洞。
+ * 这里按同一套尺寸补一层带开口的内壁，并隐藏原车身 —— 外表面颜色与 car_body 同色。
+ * 正式模型的车窗/门洞节点本身也是平贴在车身上的整块面板（不是洞），
+ * 所以平台侧的门窗改由这里统一重建，细节见 loadFormalModels 里的隐藏列表。
  */
-async function loadFormalModels(root, train, station) {
-  const jobs = Object.entries(PROLOGUE_MODEL_URLS).filter(([, url]) => url);
-  if (!jobs.length) return null;
+const WINDOW_XS = [[-41, -38], [-37, -34], [-33, -30], [-29, -26], [-25, -22], [-21, -18], [-17, -14]];
+
+function buildCarShell() {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshLambertMaterial({
+    color: COLORS.carBody, emissive: 0x161f18, side: THREE.DoubleSide,
+  });
+  const frameMat = lamD(0x6f7264);
+  const glassMat = lamD(0x2a3438);
+  const glassClear = new THREE.MeshBasicMaterial({
+    color: 0x9fb6bd, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide,
+  });
+  const wallZ = CAR.z0 + 0.03;
+  const wall = (x0, x1, y0, y1) => g.add(slab(mat, x0, x1, y0, y1, wallZ, wallZ + 0.06));
+
+  // 平台侧壁：留出 1 扇车窗与 2 个门洞
+  wall(CAR.x0, -45.2, CAR.y0, CAR.y1);
+  wall(-45.2, -42.8, CAR.y0, DOOR.y0);
+  wall(-45.2, -42.8, DOOR.y1, CAR.y1);
+  wall(-42.8, WINDOW.x0, CAR.y0, CAR.y1);
+  wall(WINDOW.x0, WINDOW.x1, CAR.y0, WINDOW.y0);
+  wall(WINDOW.x0, WINDOW.x1, WINDOW.y1, CAR.y1);
+  wall(WINDOW.x1, -13.2, CAR.y0, CAR.y1);
+  wall(-13.2, -10.8, CAR.y0, DOOR.y0);
+  wall(-13.2, -10.8, DOOR.y1, CAR.y1);
+  wall(-10.8, CAR.x1, CAR.y0, CAR.y1);
+
+  // 远端壁 / 地板 / 顶 / 两端
+  g.add(slab(mat, CAR.x0, CAR.x1, CAR.y0, CAR.y1, CAR.z1 - 0.06, CAR.z1));
+  g.add(slab(mat, CAR.x0, CAR.x1, DOOR.y0, DOOR.y0 + 0.06, CAR.z0, CAR.z1));
+  g.add(slab(mat, CAR.x0, CAR.x1, CAR.y1 - 0.06, CAR.y1, CAR.z0, CAR.z1));
+  g.add(slab(mat, CAR.x0, CAR.x0 + 0.06, CAR.y0, CAR.y1, CAR.z0, CAR.z1));
+  g.add(slab(mat, CAR.x1 - 0.06, CAR.x1, CAR.y0, CAR.y1, CAR.z0, CAR.z1));
+
+  // 7 扇车窗：边框 + 玻璃；主角那扇用透明玻璃，其余不透明
+  const fz0 = -14.14;
+  const fz1 = -14.12;
+  for (const [x0, x1] of WINDOW_XS) {
+    if (x0 === WINDOW.x0) {
+      const t = 0.12;
+      g.add(slab(frameMat, x0 - t, x1 + t, WINDOW.y1, WINDOW.y1 + t, fz0, fz1));
+      g.add(slab(frameMat, x0 - t, x1 + t, WINDOW.y0 - t, WINDOW.y0, fz0, fz1));
+      g.add(slab(frameMat, x0 - t, x0, WINDOW.y0, WINDOW.y1, fz0, fz1));
+      g.add(slab(frameMat, x1, x1 + t, WINDOW.y0, WINDOW.y1, fz0, fz1));
+      g.add(slab(glassClear, x0, x1, WINDOW.y0, WINDOW.y1, fz0 - 0.05, fz0 - 0.03));
+    } else {
+      g.add(slab(frameMat, x0 - 0.12, x1 + 0.12, WINDOW.y0 - 0.12, WINDOW.y1 + 0.12, fz0, fz1));
+      g.add(slab(glassMat, x0, x1, WINDOW.y0, WINDOW.y1, fz0 - 0.05, fz0 - 0.03));
+    }
+  }
+
+  // 2 个门洞的门框（洞口本身留空，开门后能直接看到站台）
+  const dz0 = -14.15;
+  const dz1 = -14.13;
+  for (const cx of [DOOR.x, DOOR.x - 32]) {
+    const hw = DOOR.halfW + 0.12;
+    g.add(slab(frameMat, cx - hw, cx + hw, DOOR.y1, DOOR.y1 + 0.12, dz0, dz1));
+    g.add(slab(frameMat, cx - hw, cx + hw, DOOR.y0 - 0.12, DOOR.y0, dz0, dz1));
+    g.add(slab(frameMat, cx - hw, cx - DOOR.halfW, DOOR.y0, DOOR.y1, dz0, dz1));
+    g.add(slab(frameMat, cx + DOOR.halfW, cx + hw, DOOR.y0, DOOR.y1, dz0, dz1));
+  }
+
+  // 车内补光：内壁是双面 Lambert，靠这儿把车厢提亮
+  for (const x of [-40, -28, -16]) {
+    const light = new THREE.PointLight(0xffd8a0, 130, 30, 1.6);
+    light.position.set(x, CAR.y1 - 1.4, (CAR.z0 + CAR.z1) / 2);
+    g.add(light);
+  }
+  return g;
+}
+
+/** 取车轮半径：轮节点可能是多 primitive 的 Group，用世界包围盒高度折半 */
+function wheelRadius(obj) {
+  const size = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
+  return Math.max(0.2, size.y / 2);
+}
+
+async function loadFormalModels(train, greyStation, greyCar) {
+  const loader = new GLTFLoader();
   try {
-    const loader = new GLTFLoader();
-    const models = {};
-    for (const [key, url] of jobs) {
-      const gltf = await loader.loadAsync(url);
-      const obj = gltf.scene;
-      obj.traverse((o) => {
+    const [pro, loco, car] = await Promise.all([
+      loader.loadAsync(PROLOGUE_MODEL_URLS.prologue),
+      loader.loadAsync(PROLOGUE_MODEL_URLS.trainLoco),
+      loader.loadAsync(PROLOGUE_MODEL_URLS.trainCar),
+    ]);
+    for (const root of [pro.scene, loco.scene, car.scene]) {
+      root.traverse((o) => {
         if (o.isMesh) {
           o.castShadow = true;
           o.receiveShadow = true;
         }
       });
-      models[key] = obj;
-      if (key === 'prologue') {
-        root.add(obj);
-        station.visible = false;
-      } else {
-        train.group.add(obj);
-        train.shell.visible = false;
+    }
+
+    // 车窗玻璃改成半透明，车内才能看到窗外
+    car.scene.traverse((o) => {
+      const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+      for (const m of mats) {
+        if (m.name === 'car_glass') {
+          m.transparent = true;
+          m.opacity = 0.34;
+          m.depthWrite = false;
+        }
+      }
+    });
+
+    // 实心车身隐藏，由带开口的内壳代替（外观同色，见 buildCarShell）；
+    // 平台侧的车窗/门洞面板是整块平贴板，也一并交给内壳重建，才能真的看到窗外与站台
+    for (const name of [
+      'car_body', 'car_window_a', 'car_window_frame_a',
+      'car_doorway_l', 'car_doorway_r', 'car_doorway_inner_l', 'car_doorway_inner_r',
+    ]) {
+      const node = car.scene.getObjectByName(name);
+      if (node) node.visible = false;
+    }
+
+    train.add(loco.scene, car.scene);
+    greyStation.visible = false;
+    greyCar.group.visible = false;
+
+    const wheels = [];
+    const wheelNames = [
+      [car.scene, ['wheel_car_a1', 'wheel_car_a2', 'wheel_car_b1', 'wheel_car_b2']],
+      [loco.scene, ['wheel_loco_d1', 'wheel_loco_d2', 'wheel_loco_d3', 'wheel_loco_l1', 'wheel_loco_t1']],
+    ];
+    for (const [root, names] of wheelNames) {
+      for (const name of names) {
+        const obj = root.getObjectByName(name);
+        if (obj) wheels.push({ obj, r: wheelRadius(obj) });
       }
     }
-    return models;
+
+    const door = car.scene.getObjectByName('door_car_r');
+    const steps = ['step_car_r1', 'step_car_r2', 'step_car_r3']
+      .map((n) => car.scene.getObjectByName(n))
+      .filter(Boolean)
+      .map((obj) => ({ obj, z: obj.position.z }));
+
+    return { prologue: pro.scene, loco: loco.scene, car: car.scene, door, wheels, steps };
   } catch (err) {
-    // 加载失败要回退灰盒，不能白屏或卡开场
-    console.warn('[l1-story] 正式模型加载失败，保留灰盒：', err?.message ?? err);
+    // 加载失败回退灰盒，不能白屏或卡开场
+    console.warn('[l1-story] 正式模型加载失败，回退灰盒：', err?.message ?? err);
     return null;
   }
 }
 
 export async function buildPrologue1(scene) {
-  scene.scene.fog = new THREE.Fog(0xcdb98f, 46, 240);
+  scene.scene.fog = new THREE.Fog(0xcdb98f, 150, 620);
   scene.renderer.setClearColor(0xcdb98f, 1);
-  scene.camera.fov = 28;
+  scene.camera.fov = 30;
   scene.camera.updateProjectionMatrix();
   scene.postMat.uniforms.uTilt.value = 0.25;
-  scene.sun.position.set(-50, 80, 60);
-  scene.sun.intensity = 4.8;
-  scene.hemi.intensity = 2.2;
+  scene.sun.position.set(-120, 170, -160);
+  scene.sun.intensity = 5.2;
+  scene.hemi.intensity = 4.2;
   // 过场期间关闭待机飘移：跳过与播完的相机终态必须逐位一致
   scene.idleDrift = false;
 
-  // 第一人称：眼位在车厢内，注视车窗外 → 从车内看沙粒
-  const eye = new THREE.Vector3(-START_X + WINDOW.x, 2.2, -3.1);
-  const look = new THREE.Vector3(-START_X + WINDOW.x, 2.45, -1.25);
-  const dx = eye.x - look.x;
-  const dy = eye.y - look.y;
-  const dz = eye.z - look.z;
-  const radius = Math.hypot(dx, dy, dz);
+  // 第一人称：眼位在车厢内，注视窗外；起手位置与进站动画 t=0 对齐（列车在 −START_X）
+  const eye = new THREE.Vector3(WINDOW_EYE[0] - START_X, WINDOW_EYE[1], WINDOW_EYE[2]);
+  const look = new THREE.Vector3(WINDOW_LOOK[0] - START_X, WINDOW_LOOK[1], WINDOW_LOOK[2]);
+  const radius = eye.distanceTo(look);
   scene.camState.target.copy(look);
   scene.camState.radius = radius;
-  scene.camState.phi = Math.asin(dy / radius);
-  scene.camState.theta = Math.atan2(dx, dz);
+  scene.camState.phi = Math.asin((eye.y - look.y) / radius);
+  scene.camState.theta = Math.atan2(eye.x - look.x, eye.z - look.z);
   scene._updateCamera(true);
 
   const root = new THREE.Group();
   scene.scene.add(root);
 
-  // 站台/轨道/站房：正式 prologue1.glb 到位时整组隐藏
-  const station = new THREE.Group();
-  root.add(station);
-  station.add(box(360, 0.2, 360, COLORS.sand, 0, -0.1, 0, { cast: false }));
-  station.add(box(54, 0.6, 7, COLORS.concrete, 0, 0.3, 3.0));
-  station.add(box(54, 0.14, 0.28, COLORS.concreteDark, 0, 0.67, -0.34, { cast: false }));
-  // 站台安全线：给下车后的地面一个尺度参照
-  station.add(box(54, 0.02, 0.22, 0xdccba6, 0, 0.61, 0.12, { cast: false }));
+  const outdoors = buildOutdoors();
+  root.add(outdoors);
+  const greyStation = buildGreyStation();
+  root.add(greyStation);
+  const greyCar = buildGreyCar();
 
-  for (const dzs of [-0.72, 0.72]) station.add(box(140, 0.12, 0.16, COLORS.rail, 0, 0.08, TRAIN_Z + dzs, { cast: false }));
-  for (let x = -64; x <= 64; x += 4) {
-    station.add(box(0.26, 0.1, 2.8, COLORS.sleeper, x, 0.03, TRAIN_Z, { cast: false }));
-  }
+  const train = new THREE.Group();
+  train.position.set(-START_X, 0, 0);
+  train.add(greyCar.group);
+  root.add(train);
 
-  station.add(box(44, 5.2, 8, COLORS.sandDark, 0, 2.6, -14));
-  for (const wx of [-14, -8, -2, 4, 10, 16]) {
-    station.add(box(1.4, 1.0, 0.1, COLORS.trainDark, wx, 2.6, -9.95, { cast: false }));
-  }
-  const sign = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.4, 1.1),
-    new THREE.MeshBasicMaterial({ map: signTexture('中卫站'), transparent: false }),
-  );
-  sign.position.set(8.5, 2.7, 6.4);
-  sign.rotation.y = Math.PI; // 朝向站台/列车一侧，从站台上才看得到正面
-  station.add(sign);
-  station.add(box(0.16, 2.4, 0.16, COLORS.steelDark, 6.5, 1.8, 6.4));
-  station.add(box(0.16, 2.4, 0.16, COLORS.steelDark, 10.5, 1.8, 6.4));
-  station.add(box(2.8, 0.14, 0.62, COLORS.pack, -8, 1.05, 3.4));
-  station.add(box(2.8, 0.7, 0.12, COLORS.pack, -8, 1.4, 3.68));
-  // 车门附近的行李：给下车后的地面一个近景参照
-  station.add(box(0.72, 0.5, 0.56, COLORS.pack, 2.1, 0.85, 2.5));
-  station.add(box(0.54, 0.42, 0.44, COLORS.rust, 2.9, 0.81, 2.9));
-  for (const lx of [-12, 2, 16]) {
-    station.add(box(0.14, 3.4, 0.14, COLORS.steelDark, lx, 2.3, 5.6));
-    station.add(box(0.42, 0.32, 0.42, 0xf2dfae, lx, 4.2, 5.6, { cast: false }));
-  }
+  const shell = buildCarShell();
+  train.add(shell);
 
-  // 站台外的电线杆：车窗与下车镜头靠它们读出“车在动 / 人在站台上”
-  for (let px = -67.5; px <= 72; px += 9) {
-    station.add(box(0.16, 3.8, 0.16, COLORS.steelDark, px, 1.9, 10.5, { cast: false }));
-    station.add(box(0.9, 0.1, 0.1, COLORS.steelDark, px, 3.6, 10.5, { cast: false }));
-    station.add(box(0.9, 0.1, 0.1, COLORS.steelDark, px, 3.2, 10.5, { cast: false }));
-  }
+  const formal = await loadFormalModels(train, greyStation, greyCar);
+  const rig = formal ?? greyCar;
+  if (formal?.prologue) root.add(formal.prologue);
 
-  // 远处沙丘：给车窗一个地平线剪影，避免窗外只剩一片同色
-  for (const [dx, dz, rr] of [[-18, 58, 20], [12, 64, 26], [44, 56, 17], [-52, 52, 15]]) {
-    station.add(mesh(new THREE.ConeGeometry(rr, rr * 0.42, 9), lam(COLORS.sandDark), [dx, 0, dz], { cast: false }));
-  }
+  // 贴窗沙粒：跟着车厢走，形成“打在玻璃上”的近景
+  const windowDust = makeDust(46, {
+    x: [WINDOW.x0, WINDOW.x1],
+    y: [WINDOW.y0, WINDOW.y1],
+    z: [WINDOW.z + 0.02, WINDOW.z + 0.05],
+  }, { size: 3, opacity: 0.9 });
+  for (let i = 0; i < windowDust.vel.length; i++) windowDust.vel[i] = 0.15 + Math.random() * 0.55;
+  shell.add(windowDust.points);
 
-  for (const [ddx, ddz, s] of [[-40, -34, 16], [-12, -40, 22], [20, -36, 18], [48, -30, 14]]) {
-    station.add(mesh(new THREE.ConeGeometry(s, s * 0.42, 9), lam(COLORS.sandDark), [ddx, 0, ddz], { cast: false }));
-  }
-
-  const train = buildTrain();
-  root.add(train.group);
-  const windowDust = train.windowDust;
-
-  const formalModels = await loadFormalModels(root, train, station);
-
-  // 虎子：精灵 + 序列帧封装；先藏在车门内，镜头回头后再出现
+  // 虎子：精灵 + 序列帧；先藏起来，镜头回头后再出现
   const huzi = await createSpriteActor(scene, {
-    at: [HUZI_START[0], -HUZI_START[2], HUZI_START[1]],
-    size: 2.4,
+    at: [HUZI_LAND[0], -HUZI_LAND[2], HUZI_LAND[1]],
+    size: HUZI_SIZE,
     name: '虎子',
     shadow: false,
   });
   await huzi.setPose('stand');
   huzi.sprite.visible = false;
 
-  // 风沙粒子：镜头特写时在玻璃与站台之间流动
-  const dust = makeDust(420, { x: [-14, 14], y: [0.4, 6.5], z: [-1.4, 5.5] }, { size: 2, opacity: 0.55 });
+  // 风沙：站台与车窗之间的空气层
+  const dust = makeDust(360, { x: [-34, -4], y: [2.2, 12], z: [-24, -8] }, { size: 2, opacity: 0.5 });
   root.add(dust.points);
 
   // 车门扬尘
-  const burst = makeDust(70, { x: [DOOR_X - 0.8, DOOR_X + 0.8], y: [0.5, 1.6], z: [-0.9, 0.2] }, { size: 3, opacity: 0 });
+  const burst = makeDust(70, { x: [DOOR.x - 2, DOOR.x + 2], y: [2.4, 5.2], z: [-17, -13.4] }, { size: 3, opacity: 0 });
   burst.mat.opacity = 0;
   root.add(burst.points);
   const burstEmit = () => {
     const pos = burst.geo.attributes.position;
     for (let i = 0; i < burst.vel.length; i++) {
-      pos.setXYZ(i, DOOR_X - 0.8 + Math.random() * 1.6, 0.5 + Math.random() * 1.1, -0.9 + Math.random() * 1.1);
+      pos.setXYZ(i, DOOR.x - 1.6 + Math.random() * 3.2, 2.4 + Math.random() * 2.4, -16.6 + Math.random() * 3);
     }
     pos.needsUpdate = true;
     burst.mat.opacity = 0.85;
@@ -403,7 +388,7 @@ export async function buildPrologue1(scene) {
       for (let i = 0; i < cloud.vel.length; i++) {
         arr[i * 3] += cloud.vel[i] * dt;
         if (arr[i * 3] > cloud.bounds.x[1]) arr[i * 3] = cloud.bounds.x[0];
-        arr[i * 3 + 2] += Math.sin((arr[i * 3] + i) * 0.7) * dt * 0.25;
+        arr[i * 3 + 2] += Math.sin((arr[i * 3] + i) * 0.7) * dt * 0.4;
       }
       pos.needsUpdate = true;
     }
@@ -432,22 +417,34 @@ export async function buildPrologue1(scene) {
   return {
     scene,
     root,
-    station,
-    train: train.group,
-    shell: train.shell,
-    wheels: train.wheels,
-    doorPivot: train.doorPivot,
-    windowLocal: { ...WINDOW },
+    train,
+    shell,
+    door: rig.door,
+    wheels: rig.wheels,
+    steps: rig.steps,
+    formalModels: formal,
     huzi,
     burst: { ...burst, emit: burstEmit },
-    formalModels,
     dispose,
   };
 }
 
-/** 第一人称分镜：车内车窗 → 进站 → 开门 → 踏出车门 → 回头 → 虎子跳下 → 对镜头说话 */
+/** 第一人称分镜：车窗 → 进站 → 开门 → 踏出车门 → 回头 → 虎子下车 → 对镜头说话 */
 export function buildPrologue1Cues(tl, r, fx = {}) {
-  const { train, wheels, doorPivot, huzi, burst, scene } = r;
+  const { train, door, wheels, steps, huzi, burst, scene } = r;
+
+  // 车梯与车门同步动作：踏板外抽 0.30，门绕 Y 轴 95°
+  const stepSlide = tl.cue({
+    id: 'steps',
+    dur: 400,
+    onStart: () => {},
+    update: (t) => {
+      for (const s of steps) s.obj.position.z = s.z - 0.3 * t;
+    },
+    poster: () => {
+      for (const s of steps) s.obj.position.z = s.z - 0.3;
+    },
+  });
 
   const arrival = tl.cue({
     id: 'train-arrive',
@@ -457,18 +454,18 @@ export function buildPrologue1Cues(tl, r, fx = {}) {
       const e = EASINGS.outCubic(t); // 进站减速：先快后慢
       const x = -START_X * (1 - e);
       train.position.x = x;
-      const spin = -x / 0.45;
-      for (const w of wheels) w.rotation.z = spin;
-      const jolt = t > 0.93 ? Math.sin(((t - 0.93) / 0.07) * Math.PI) * 0.05 : 0;
-      train.position.y = jolt;
+      const jolt = t > 0.93 ? Math.sin(((t - 0.93) / 0.07) * Math.PI) * 0.1 : 0;
+      train.position.y = -jolt;
+      // 轮子按实际滚动距离转，任何帧率下都与位移一致
+      for (const w of wheels) w.obj.rotation.z = -(x + START_X) / w.r;
       // 相机在车内，随车窗一起平移；外面站台从窗中滑过
-      scene.camState.target.set(x + r.windowLocal.x, 2.45 - jolt, r.windowLocal.z);
+      scene.camState.target.set(x + WINDOW_LOOK[0], WINDOW_LOOK[1] - jolt, WINDOW_LOOK[2]);
       scene._updateCamera(true);
     },
     poster: () => {
-      train.position.set(0, 0, TRAIN_Z);
-      for (const w of wheels) w.rotation.z = 0;
-      scene.camState.target.set(r.windowLocal.x, 2.45, r.windowLocal.z);
+      train.position.set(0, 0, 0);
+      for (const w of wheels) w.obj.rotation.z = -START_X / w.r;
+      scene.camState.target.set(WINDOW_LOOK[0], WINDOW_LOOK[1], WINDOW_LOOK[2]);
       scene._updateCamera(true);
     },
   });
@@ -542,7 +539,7 @@ export function buildPrologue1Cues(tl, r, fx = {}) {
     },
     update: (t) => {
       const air = Math.sin(Math.PI * t);
-      huzi.setLift(air * 0.16);
+      huzi.setLift(air * 0.3);
       huzi.setSquash(1 - 0.03 * air, 1 + 0.04 * air);
     },
     poster: () => {
@@ -552,7 +549,7 @@ export function buildPrologue1Cues(tl, r, fx = {}) {
     },
   });
 
-  const doorOpen = tl.numTo(doorPivot.rotation, 'y', -1.35, 620, { ease: 'inOutQuad', id: 'door' });
+  const doorOpen = tl.numTo(door.rotation, 'y', -THREE.MathUtils.degToRad(95), 620, { ease: 'inOutQuad', id: 'door' });
   const doorDust = tl.cue({
     id: 'door-dust',
     dur: 760,
@@ -561,8 +558,11 @@ export function buildPrologue1Cues(tl, r, fx = {}) {
     poster: () => { burst.mat.opacity = 0; },
   });
 
-  // 相位标记：供调试与截图停在指定构图（?storyhold=door / off / notice）
+  // 相位标记：供调试与截图停在指定构图（?storyhold=door / off / notice / line）
   const mark = (name) => tl.call(() => fx.phase?.(name), `phase-${name}`);
+
+  // 回头看车门的转身角：从「沿站台看」回到 +z（面向列车）
+  const turnDelta = -Math.atan2(OFF_LOOK[0] - OFF_EYE[0], OFF_LOOK[2] - OFF_EYE[2]);
 
   return tl.seq([
     mark('closeup'),
@@ -572,59 +572,62 @@ export function buildPrologue1Cues(tl, r, fx = {}) {
     tl.wait(260),
 
     // 切到车门内视角：先广角，才能把整扇门收进画面
-    tl.fovTo(48, 0),
-    tl.camPose([DOOR_X, 2.2, -3.7], [DOOR_X, 2.05, 4.2], 0, { id: 'cut-door' }),
+    tl.fovTo(52, 0),
+    tl.camPose(DOOR_EYE, DOOR_LOOK, 0, { id: 'cut-door' }),
     mark('door-ready'),
     tl.wait(240),
-    tl.all([doorOpen, tl.call(() => burst.emit(), 'dust-emit'), doorDust]),
+    tl.all([doorOpen, stepSlide, tl.call(() => burst.emit(), 'dust-emit'), doorDust]),
     mark('door'),
     tl.wait(260),
 
-    // 第一人称踏出车门：连续前移 + 踏步下沉，落位后顺着站台看向站牌
+    // 第一人称踏出车门：连续前移 + 踏步下沉，落位后顺着站台看向站房
     tl.camPose(OFF_EYE, OFF_LOOK, 1200, { ease: 'inOutCubic', id: 'step-out' }),
-    tl.dip(0.06, 220),
+    tl.dip(0.14, 220),
     mark('off'),
     tl.wait(240),
 
     // 原地回头，面向车门
-    tl.turn(2.166, 900, {
+    tl.turn(turnDelta, 900, {
       from: { pos: OFF_EYE, target: OFF_LOOK },
     }),
     mark('turn'),
     tl.wait(160),
-    tl.camPose([DOOR_X, 2.2, 5.0], [DOOR_X, 2.05, -1.2], 900, { ease: 'inOutCubic', id: 'back-up' }),
+    tl.camPose(BACK_EYE, BACK_LOOK, 900, { ease: 'inOutCubic', id: 'back-up' }),
     tl.wait(160),
 
-    // 虎子从车门跳下，落在镜头前
+    // 虎子沿车梯下到站台，落在镜头前
     tl.call(() => {
-      huzi.place(HUZI_START[0], HUZI_START[1], -0.9);
+      huzi.place(DOOR.x, 4.4, -13.9);
       huzi.sprite.visible = true;
       huzi.setPose('stand');
     }, 'huzi-enter'),
     tl.wait(160),
-    hop([-1.05, 0.95, -0.1], 0.35, 380),
+    hop([DOOR.x, 3.8, -14.45], 0.5, 360),
+    land(1.1, 0.86),
+    tl.wait(80),
+    hop([DOOR.x, 3.2, -14.75], 0.45, 340),
+    land(1.1, 0.86),
+    tl.wait(80),
+    hop([DOOR.x, PLATFORM_Y, -15.05], 0.4, 320),
     land(1.12, 0.84),
-    tl.wait(90),
-    hop([-0.9, 0.78, 0.55], 0.3, 360),
-    land(1.12, 0.84),
-    tl.wait(90),
-    hop([-0.75, PLATFORM_Y, 1.2], 0.26, 340),
+    tl.wait(80),
+    hop([HUZI_LAND[0], HUZI_LAND[1], HUZI_LAND[2]], 0.3, 300),
     land(1.16, 0.8, 170),
     mark('huzi-down'),
     tl.wait(120),
     tl.call(() => huzi.setPose('stand'), 'huzi-stand'),
     tl.wait(120),
-    look('look_left', true, -0.16, 420),
+    look('look_left', true, -0.3, 420),
     tl.wait(100),
-    look('look_right', false, 0.16, 420),
+    look('look_right', false, 0.3, 420),
     tl.wait(100),
     look('stand', false, 0, 220),
     mark('look'),
 
     // 推近到虎子：他始终是面向相机的 billboard，视线对镜头
     tl.all([
-      tl.fovTo(40, 700),
-      tl.camPose([-0.8, 2.2, 5.35], [-0.75, 2.0, 1.2], 1000, { ease: 'inOutCubic', id: 'dialogue-push' }),
+      tl.fovTo(45, 700),
+      tl.camPose(TALK_EYE, TALK_LOOK, 1000, { ease: 'inOutCubic', id: 'dialogue-push' }),
       notice,
     ]),
     mark('notice'),

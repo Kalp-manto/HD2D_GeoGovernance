@@ -18,7 +18,7 @@ function createLayer(story) {
     <div class="story-view"></div>
     <div class="story-sub" aria-live="polite"><span class="who"></span><span class="what"></span></div>
     <div class="story-bang" aria-hidden="true">！</div>
-    <button class="story-skip" type="button" aria-label="跳过开场">⏩</button>
+    <button class="story-skip" type="button" aria-label="跳过开场" hidden>⏩</button>
     <div class="story-card" hidden>
       <div class="kicker">${fd.kicker ?? '第一天'}</div>
       <p class="line">${fd.line ?? ''}</p>

@@ -98,7 +98,10 @@ async function playPrologue({ level, layer, view }) {
     refs = await buildPrologue1(scene);
     const bangCtl = makeBang(layer, scene);
     tl = createTimeline(scene, { onSay: makeSay(layer) });
-    const hold = new URLSearchParams(location.search).get('storyhold');
+    const qs = new URLSearchParams(location.search);
+    // ?storyhold=<phase> 停在某个分镜；?cut=<phase> 等价（?cut=skip 是整段跳过）
+    const cut = qs.get('cut');
+    const hold = qs.get('storyhold') ?? (cut && cut !== 'skip' ? cut : null);
     const phase = (name) => {
       layer.dataset.phase = name;
       // ?storyhold=wide 等：停在指定构图，方便截图验收；默认不生效

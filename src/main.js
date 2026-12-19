@@ -82,10 +82,11 @@ async function startLevel(id, startStage = 0) {
 
 showTitle();
 
-// 调试入口：?lv=2&stage=1 可直接进入某关某阶段，便于逐段验收
+// 调试入口：?lv=2&stage=1 可直接进入某关某阶段，?prologue=1 直达第一关开场，便于逐段验收
 const q = new URLSearchParams(location.search);
-if (q.get('lv') && LEVELS[Number(q.get('lv'))]) {
-  startLevel(Number(q.get('lv')), Math.max(0, Number(q.get('stage') || 0)))
+const debugLv = q.get('prologue') ? 1 : Number(q.get('lv'));
+if ((q.get('lv') || q.get('prologue')) && LEVELS[debugLv]) {
+  startLevel(debugLv, Math.max(0, Number(q.get('stage') || 0)))
     .then(() => {
       const branch = q.get('branch');
       if (branch) setTimeout(() => app.runner.branchRunner?.openBranch(branch), 500);

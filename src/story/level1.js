@@ -117,8 +117,10 @@ function buildOutdoors() {
   for (const [dx, dz, r] of [[-60, -70, 26], [-10, -86, 34], [40, -74, 22], [-110, -60, 20], [90, -64, 24]]) {
     g.add(mesh(new THREE.ConeGeometry(r, r * 0.34, 9), lam(COLORS.sandDark), [dx, GROUND_Y, dz], { cast: false }));
   }
-  // 站台外的电线杆：车窗里唯一能读出「车在动」的中景
-  for (let x = -50; x <= 30; x += 10) {
+  // 站台外的电线杆：车窗里唯一能读出「车在动」的中景。
+  // 间距 20（不是 10）：间距 10 时总有一根落在车门视线上，从车内看像一根黑杆
+  // 插在门洞正中；按 20 排布后最近的杆相对门洞中线偏移 8 单位，投影到洞口外。
+  for (let x = -44; x <= 26; x += 20) {
     g.add(slab(lam(COLORS.steelDark), x, x + 0.3, GROUND_Y, GROUND_Y + 12, -38.2, -37.9));
     g.add(slab(lam(COLORS.steelDark), x - 0.9, x + 1.2, GROUND_Y + 11.2, GROUND_Y + 11.45, -38.1, -38));
   }
@@ -232,6 +234,12 @@ function buildCarShell() {
     light.position.set(x, CAR.y1 - 1.4, (CAR.z0 + CAR.z1) / 2);
     g.add(light);
   }
+  // 命名：门洞相交检查与调试隐藏都按名字定位
+  let i = 0;
+  g.traverse((o) => {
+    if (o.isMesh && !o.name) o.name = `car-shell-panel-${i++}`;
+  });
+  g.name = 'car-shell';
   return g;
 }
 
@@ -239,6 +247,66 @@ function buildCarShell() {
 function wheelRadius(obj) {
   const size = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3());
   return Math.max(0.2, size.y / 2);
+}
+
+/**
+ * 门洞净空盒（车厢局部坐标）：比真实洞口（x −13.2..−10.8、y 4.4..9.6）内缩，
+ * 避开「门框/门板贴着洞口边」的浮点贴合误报，只抓真正伸进洞里的模型。
+ */
+const DOOR_CLEAR = { x0: -13.15, x1: -10.85, y0: 4.55, y1: 9.5, z0: -14.35, z1: -13.99 };
+/** 门洞自身构件（门板、车梯、踏板立柱）：穿模检查与视线检查都排除 */
+const DOOR_SELF = /^(door_car_[lr]|step_car_r|car_step_post_r|car_doorway)/;
+
+/**
+ * 门洞视线净空（集成层修正，不改正式模型文件）。
+ *
+ * 现象：车内眼位 y 8.6、门洞上沿 y 9.6，视线穿出洞口后继续上扬 —— 到雨棚前沿
+ * （z −17.3）已升到 y≈10.1，到棚底远端（z −23.6）升到 y≈11.2；而雨棚最低处
+ * 只有 y 9.64，于是从车内看出去，门洞上方横着一条雨棚底面的暗带，像穿了模。
+ * 另：3 号雨棚立柱（x −14）与 2 号灯柱（x −12）正对门洞中线，投影正好落在
+ * 洞口里，看起来像柱子插在门洞上。
+ *
+ * 处理：雨棚整体抬高 CANOPY_LIFT，立柱与吊牌吊杆自底端向上拉伸保持连接；
+ * 立柱整体左移、2 号灯柱左移，让开门洞视线锥。建议美术在源模型同步这三处。
+ */
+const CANOPY_LIFT = 1.9;   // 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2
+const COLUMN_DX = -1.5;    // 3 号立柱 −14 → −15.5，投影移出洞口左边界 −13.2
+const LAMP_DX = -4.6;      // 2 号灯柱 −12 → −16.6，让开门洞中线
+
+/** 底端不动、向上拉伸 dy：立柱/吊杆抬棚后仍与棚底相接 */
+function stretchFromBottom(node, dy) {
+  const before = new THREE.Box3().setFromObject(node);
+  const h = before.max.y - before.min.y;
+  if (!(h > 0.01)) return;
+  node.scale.y *= (h + dy) / h;
+  node.updateMatrixWorld(true);
+  const after = new THREE.Box3().setFromObject(node);
+  node.position.y += before.min.y - after.min.y;
+}
+
+function openDoorSightline(station) {
+  station.updateMatrixWorld(true);
+  for (const name of ['canopy_roof', 'canopy_ribs']) {
+    const node = station.getObjectByName(name);
+    if (node) node.position.y += CANOPY_LIFT;
+  }
+  for (let i = 1; i <= 6; i++) {
+    for (const name of [`canopy_column_${i}`, `canopy_column_base_${i}`]) {
+      const node = station.getObjectByName(name);
+      if (!node) continue;
+      node.position.x += COLUMN_DX;
+      stretchFromBottom(node, CANOPY_LIFT);
+    }
+  }
+  for (const name of ['sign_hanger_1', 'sign_hanger_2']) {
+    const node = station.getObjectByName(name);
+    if (node) stretchFromBottom(node, CANOPY_LIFT);
+  }
+  for (const name of ['lamp_post_2', 'lamp_head_2', 'lamp_glass_2']) {
+    const node = station.getObjectByName(name);
+    if (node) node.position.x += LAMP_DX;
+  }
+  station.updateMatrixWorld(true);
 }
 
 async function loadFormalModels(train, greyStation, greyCar) {
@@ -280,6 +348,10 @@ async function loadFormalModels(train, greyStation, greyCar) {
       if (node) node.visible = false;
     }
 
+    loco.scene.name = 'train-loco';
+    car.scene.name = 'train-car';
+    pro.scene.name = 'station';
+    openDoorSightline(pro.scene);
     train.add(loco.scene, car.scene);
     greyStation.visible = false;
     greyCar.group.visible = false;
@@ -310,6 +382,118 @@ async function loadFormalModels(train, greyStation, greyCar) {
   }
 }
 
+/**
+ * 门洞穿模可重复检查（DEV）：两条判据，任一有输出即未通过。
+ *
+ * 一、净空：内缩门洞盒（DOOR_CLEAR，随列车位姿变换到世界）与场景全部可见网格
+ *    求 AABB 相交，门板/车梯自身除外 —— 抓「模型真的伸进洞口」。
+ * 二、视线：把相机摆到车门相位（默认车内眼位 DOOR_EYE、fov 52），从门洞开口
+ *    打 25×39 采样射线，首个命中只允许天空、室外地面/沙丘（outdoors）、站台
+ *    地面（platform_slab/joints）与门洞自身构件 —— 抓「模型没伸进洞口、但横在
+ *    门口把洞口挡掉一条」这类穿模（雨棚横条就属于这种，净空盒判不出来）。
+ *
+ * 返回 { pass, clipped, sightline, blockedBy, samples }；调用后相机会还原。
+ */
+export function doorClearance(refs, { eye = DOOR_EYE, look = DOOR_LOOK, fov = 52 } = {}) {
+  const { scene, train } = refs;
+  const root = scene.scene;
+  root.updateMatrixWorld(true);
+
+  const aperture = new THREE.Box3(
+    new THREE.Vector3(DOOR_CLEAR.x0, DOOR_CLEAR.y0, DOOR_CLEAR.z0),
+    new THREE.Vector3(DOOR_CLEAR.x1, DOOR_CLEAR.y1, DOOR_CLEAR.z1),
+  ).applyMatrix4(train.matrixWorld);
+
+  const shown = (o) => {
+    for (let q = o; q; q = q.parent) if (!q.visible) return false;
+    return true;
+  };
+  const label = (o) => o.name || `${o.type}@${o.parent?.name || '?'}`;
+  const fmt = (b) => `x ${b.min.x.toFixed(2)}..${b.max.x.toFixed(2)} `
+    + `y ${b.min.y.toFixed(2)}..${b.max.y.toFixed(2)} `
+    + `z ${b.min.z.toFixed(2)}..${b.max.z.toFixed(2)}`;
+
+  // 一、净空
+  const box = new THREE.Box3();
+  const clipped = [];
+  root.traverse((o) => {
+    if (!o.isMesh || !shown(o) || DOOR_SELF.test(o.name)) return;
+    box.setFromObject(o);
+    if (!box.isEmpty() && box.intersectsBox(aperture)) clipped.push(`${label(o)}  ${fmt(box)}`);
+  });
+
+  // 二、视线：临时把相机摆到车门相位
+  const cs = scene.camState;
+  const saved = {
+    radius: cs.radius, phi: cs.phi, theta: cs.theta, target: cs.target.clone(), fov: scene.camera.fov,
+  };
+  const eyeV = new THREE.Vector3(...eye);
+  const lookV = new THREE.Vector3(...look);
+  const radius = Math.max(0.01, eyeV.distanceTo(lookV));
+  cs.target.copy(lookV);
+  cs.radius = radius;
+  cs.phi = Math.asin(THREE.MathUtils.clamp((eyeV.y - lookV.y) / radius, -1, 1));
+  cs.theta = Math.atan2(eyeV.x - lookV.x, eyeV.z - lookV.z);
+  scene.camera.fov = fov;
+  scene.camera.updateProjectionMatrix();
+  scene._updateCamera(true);
+  scene.camera.updateMatrixWorld(true); // Sprite 射线要用相机世界矩阵
+  root.updateMatrixWorld(true);
+
+  const isOutdoor = (o) => {
+    for (let q = o; q; q = q.parent) if (q.name === 'outdoors') return true;
+    return false;
+  };
+  const allowed = (h) => isOutdoor(h.object) || DOOR_SELF.test(h.object.name)
+    || /^platform_(slab|joints)$/.test(h.object.name);
+
+  const rc = new THREE.Raycaster();
+  rc.camera = scene.camera; // 场景里有 Sprite，raycaster 必须带相机
+  const NX = 25;
+  const NY = 39;
+  const zPlane = (aperture.min.z + aperture.max.z) / 2;
+  const tally = new Map();
+  const blocked = [];
+  for (let iy = 0; iy < NY; iy++) {
+    const y = aperture.min.y + (aperture.max.y - aperture.min.y) * ((iy + 0.5) / NY);
+    for (let ix = 0; ix < NX; ix++) {
+      const x = aperture.min.x + (aperture.max.x - aperture.min.x) * ((ix + 0.5) / NX);
+      const p = new THREE.Vector3(x, y, zPlane);
+      rc.set(eyeV, p.sub(eyeV).normalize());
+      const hit = rc.intersectObject(root, true).find((h) => h.object.isMesh && shown(h.object));
+      const name = hit ? label(hit.object) : 'sky';
+      const rec = tally.get(name) || { name, hits: 0, nearest: Infinity };
+      rec.hits++;
+      if (hit) rec.nearest = Math.min(rec.nearest, hit.distance);
+      tally.set(name, rec);
+      if (hit && !allowed(hit)) blocked.push(`${name}@${hit.distance.toFixed(1)}`);
+    }
+  }
+
+  // 还原相机，避免调试检查打断正在播的演出
+  cs.radius = saved.radius;
+  cs.phi = saved.phi;
+  cs.theta = saved.theta;
+  cs.target.copy(saved.target);
+  scene.camera.fov = saved.fov;
+  scene.camera.updateProjectionMatrix();
+  scene._updateCamera(true);
+
+  const sightline = [...tally.values()]
+    .sort((a, b) => b.hits - a.hits)
+    .map((r) => `${r.name}  ${r.hits}  ray${r.nearest === Infinity ? ' ∞' : ` ${r.nearest.toFixed(1)}`}`);
+  const blockedBy = [...new Set(blocked.map((b) => b.split('@')[0]))];
+
+  return {
+    pass: clipped.length === 0 && blocked.length === 0,
+    aperture: fmt(aperture),
+    clipped,
+    sightline,
+    blockedBy,
+    samples: { rays: NX * NY, blocked: blocked.length },
+  };
+}
+
 export async function buildPrologue1(scene) {
   scene.scene.fog = new THREE.Fog(0xcdb98f, 150, 620);
   scene.renderer.setClearColor(0xcdb98f, 1);
@@ -336,12 +520,14 @@ export async function buildPrologue1(scene) {
   scene.scene.add(root);
 
   const outdoors = buildOutdoors();
+  outdoors.name = 'outdoors';
   root.add(outdoors);
   const greyStation = buildGreyStation();
   root.add(greyStation);
   const greyCar = buildGreyCar();
 
   const train = new THREE.Group();
+  train.name = 'train';
   train.position.set(-START_X, 0, 0);
   train.add(greyCar.group);
   root.add(train);
@@ -420,9 +606,10 @@ export async function buildPrologue1(scene) {
     burst.mat.dispose();
     windowDust.geo.dispose();
     windowDust.mat.dispose();
+    if (import.meta.env?.DEV) delete window.__l1DoorCheck;
   };
 
-  return {
+  const refs = {
     scene,
     root,
     train,
@@ -435,6 +622,16 @@ export async function buildPrologue1(scene) {
     burst: { ...burst, emit: burstEmit },
     dispose,
   };
+  // 验收用：控制台执行 __l1DoorCheck() 输出门洞净空/视线检查结果
+  if (import.meta.env?.DEV) {
+    window.__l1DoorCheck = (opts) => {
+      const res = doorClearance(refs, opts);
+      console.log(`[l1-door] ${res.pass ? 'PASS' : 'FAIL'}`, res);
+      return res;
+    };
+    refs.doorCheck = () => doorClearance(refs);
+  }
+  return refs;
 }
 
 /** 第一人称分镜：车窗 → 进站 → 开门 → 踏出车门 → 回头 → 虎子下车 → 对镜头说话 */

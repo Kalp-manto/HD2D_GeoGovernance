@@ -1,0 +1,226 @@
+[
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/level1.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/level1.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/house_desert.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/rock_small.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/rock_small.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/rock_small.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/tree_deadtree.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/rock_small.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/art/sprite/dune_tongue.png"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/station.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/house_desert.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/signpost.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/art/sprite/cloud.png"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/art/sprite/bird.png"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/animal_sheep.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/animal_sheep.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/animal_goat.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/animal_camel.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/shrub_dead.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_dead.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/shrub_dry.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_dry.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/tumbleweed.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/pipe_module.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/grass_dry.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/shrub_band.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_band.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_band.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_band.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/seedling.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/seedling.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/seedling.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/grass_recover.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/grass_recover.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/weather_station.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/fence_module.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/fence_module.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/fence_module.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/signpost.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/grass_recover.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/grass_recover.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/grass_recover.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/grass_recover.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_band.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_band.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/seedling.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/instrument_tripod.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/well_cluster.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/models/kit/shrub_deadband.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_deadband.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_deadband.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/shrub_deadband.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/animal_sheep.glb"
+  },
+  {
+    "type": "asset",
+    "text": "304 http://127.0.0.1:5199/models/kit/animal_goat.glb"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/art/sprite/crew_stand.png"
+  },
+  {
+    "type": "asset",
+    "text": "200 http://127.0.0.1:5199/art/sprite/shadow.png"
+  }
+]

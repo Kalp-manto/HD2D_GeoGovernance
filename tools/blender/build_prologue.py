@@ -294,30 +294,38 @@ def build_platform():
         f.append((b, b + 1, b + 2, b + 3))
     add_shell('platform_joints', v, f, p.joint, origin=(0, 0, 0), recalc=False)
 
-    # 雨棚柱：6 根，x=-30+8k，y=20.5，柱础 0.9 见方
-    for i, x in enumerate([-30 + 8 * k for k in range(6)]):
-        add_box('canopy_column_%d' % (i + 1), (x - .275, 20.225, 2.72), (x + .275, 20.775, 10.16), p.col_iron)
+    # 运行时修正（门洞横条）：雨棚前沿压到车门顶，整组随立柱抬升 1.9；
+    # 立柱 + 柱础左移 1.5 对齐站台，立柱自柱础顶向上拉 1.9，吊杆底端锚定随棚拉伸
+    LIFT = 1.9
+    COL_DX = -1.5
+
+    # 雨棚柱：6 根，x=-30+8k+COL_DX，y=20.5，柱础 0.9 见方
+    for i, x in enumerate([-30 + 8 * k + COL_DX for k in range(6)]):
+        add_box('canopy_column_%d' % (i + 1), (x - .275, 20.225, 2.72),
+                (x + .275, 20.775, 10.16 + LIFT), p.col_iron)
         base = add_box('_cb_a', (x - .45, 20.05, 2.72), (x + .45, 20.95, 3.17), p.col_base)
-        cap = add_box('_cb_b', (x - .36, 20.14, 10.00), (x + .36, 20.86, 10.16), p.col_base)
+        cap = add_box('_cb_b', (x - .36, 20.14, 10.00 + LIFT), (x + .36, 20.86, 10.16 + LIFT),
+                      p.col_base)
         join_into('canopy_column_base_%d' % (i + 1), [base, cap], origin=(x, 20.5, 2.72))
 
     # 雨棚：44 × 6.4 × 0.25，向轨道侧下倾 4°；檐板同节点
-    pivot = (-12.0, 20.4, 10.265)
+    pivot = (-12.0, 20.4, 10.265 + LIFT)
     tilt = (radians(4.0), 0, 0)
-    roof = add_box('_canopy_a', (-34, 17.2, 10.14), (10, 23.6, 10.39), p.canvas,
+    roof = add_box('_canopy_a', (-34, 17.2, 10.14 + LIFT), (10, 23.6, 10.39 + LIFT), p.canvas,
                    origin=pivot, rot=tilt)
-    fascia = add_box('_canopy_b', (-34, 17.2, 9.86), (10, 17.32, 10.14), p.rib,
+    fascia = add_box('_canopy_b', (-34, 17.2, 9.86 + LIFT), (10, 17.32, 10.14 + LIFT), p.rib,
                      origin=pivot, rot=tilt)
     join_into('canopy_roof', [roof, fascia], origin=pivot).rotation_euler = tilt
     ribs = []
     for x in (-34, -30, -22, -14, -6, 2, 10):
-        ribs.append(add_box('_rib', (x - .09, 17.2, 9.94), (x + .09, 23.6, 10.16), p.rib,
-                            origin=pivot, rot=tilt))
+        ribs.append(add_box('_rib', (x - .09, 17.2, 9.94 + LIFT), (x + .09, 23.6, 10.16 + LIFT),
+                            p.rib, origin=pivot, rot=tilt))
     join_into('canopy_ribs', ribs, origin=pivot).rotation_euler = tilt
 
-    # 站牌：挂于雨棚下，牌面朝轨道侧（-y）
+    # 站牌：牌面与吊杆底端位置不变，吊杆向上拉伸到新棚底
     for i, x in enumerate((-23.4, -21.4)):
-        add_cyl('sign_hanger_%d' % (i + 1), (x, 20.5, 9.0), .045, 2.2, p.rib, seg=6)
+        add_cyl('sign_hanger_%d' % (i + 1), (x, 20.5, (7.9 + 11.95) / 2), .045, 11.95 - 7.9,
+                p.rib, seg=6)
     add_box('sign_frame', (-24, 20.36, 6.5), (-20.8, 20.64, 7.9), p.sign_frame)
     add_box('sign_face', (-23.85, 20.30, 6.62), (-20.95, 20.36, 7.78), p.sign_face)
     for i, w in enumerate((.52, .40, .66, .34)):
@@ -332,8 +340,8 @@ def build_platform():
             add_box('bench_%s_leg_%d' % (tag, k), (bx + dx - .07, 21.10, 2.72),
                     (bx + dx + .07, 21.94, 3.10), p.bench_iron)
 
-    # 灯柱：3 根，柱高 5.2，灯头朝轨道侧探出
-    for i, x in enumerate((-32.0, -12.0, 8.0)):
+    # 灯柱：3 根，柱高 5.2，灯头朝轨道侧探出；2 号运行时左移 4.6（与站外杆位对齐）
+    for i, x in enumerate((-32.0, -16.6, 8.0)):
         base = add_cyl('_lp_a', (x, 23.2, 2.72), .26, .35, p.lamp_iron, seg=8,
                        origin=(x, 23.2, 2.72))
         post = add_cyl('_lp_b', (x, 23.2, 5.30), .13, 5.16, p.lamp_iron, seg=8,

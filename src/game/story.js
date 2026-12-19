@@ -142,6 +142,7 @@ async function playPrologue({ level, layer, view }) {
           phi: scene.camState.phi,
           theta: scene.camState.theta,
           target: scene.camState.target.toArray(),
+          fov: scene.camera.fov,
         },
         huzi: [p.x, p.y, p.z],
         scale: refs.huzi.sprite.scale.toArray(),

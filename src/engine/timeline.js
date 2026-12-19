@@ -129,9 +129,139 @@ export function createTimeline(scene, { onSay } = {}) {
     });
   };
 
-  /** 场景组件/精灵位移 */
-  const moveTo = (obj, to, dur = 600, { ease = 'inOutQuad', id = 'move' } = {}) => {
+  /** 从「眼位 + 注视点」直接设定相机；第一人称镜头用，不绕轨道球心 */
+  const setCameraPose = (pos, target) => {
+    const dx = pos.x - target.x;
+    const dy = pos.y - target.y;
+    const dz = pos.z - target.z;
+    const radius = Math.max(0.05, Math.hypot(dx, dy, dz));
+    scene.camState.target.copy(target);
+    scene.camState.radius = radius;
+    scene.camState.phi = Math.asin(Math.max(-1, Math.min(1, dy / radius)));
+    scene.camState.theta = Math.atan2(dx, dz);
+    scene._updateCamera(true);
+  };
+
+  const asVec = (v, fallback) => {
+    const p = rawVec(v ?? fallback);
+    return (fallback ?? scene.camState.target).clone().set(p.x, p.y, p.z);
+  };
+
+  /** 第一人称位姿插值：眼位与注视点同时移动，用于穿过车门的连续镜头 */
+  const camPose = (toPos, toTarget, dur = 900, { ease = 'inOutQuint', id = 'cam-pose' } = {}) => {
     const fn = easeOf(ease);
+    const toP = asVec(toPos);
+    const toT = asVec(toTarget);
+    const fromP = toP.clone();
+    const fromT = toT.clone();
+    const pos = toP.clone();
+    const tgt = toT.clone();
+    let built = false;
+    const build = () => {
+      fromP.copy(scene.camera.position);
+      fromT.copy(scene.camState.target);
+      built = true;
+    };
+    const apply = (e) => {
+      pos.lerpVectors(fromP, toP, e);
+      tgt.lerpVectors(fromT, toT, e);
+      setCameraPose(pos, tgt);
+    };
+    return cue({
+      id,
+      dur,
+      onStart: build,
+      update: (t) => { if (!built) build(); apply(fn(t)); },
+      poster: () => setCameraPose(toP, toT),
+    });
+  };
+
+  /**
+   * 原地转身：保持眼位，注视点绕眼位旋转。
+   * from 必传（起始眼位/注视点），保证跳过时 poster 不依赖当前状态、可重复执行。
+   */
+  const turn = (delta, dur = 800, { from, ease = 'inOutQuint', id = 'cam-turn' } = {}) => {
+    const fn = easeOf(ease);
+    const pos = scene.camera.position.clone();
+    let dist = 0.05;
+    let phi = 0;
+    let baseTheta = 0;
+    let dh = 0;
+    const measure = (p, t) => {
+      const dx = p.x - t.x;
+      const dy = p.y - t.y;
+      const dz = p.z - t.z;
+      dist = Math.max(0.05, Math.hypot(dx, dy, dz));
+      phi = Math.asin(Math.max(-1, Math.min(1, dy / dist)));
+      baseTheta = Math.atan2(dx, dz);
+      dh = dist * Math.cos(phi);
+      pos.copy(p);
+    };
+    const build = () => {
+      if (from?.pos && from?.target) measure(asVec(from.pos), asVec(from.target));
+      else measure(scene.camera.position.clone(), scene.camState.target.clone());
+    };
+    const apply = (e) => {
+      const th = baseTheta + delta * e;
+      const t = scene.camState.target.clone().set(
+        pos.x - Math.sin(th) * dh,
+        pos.y - Math.sin(phi) * dist,
+        pos.z - Math.cos(th) * dh,
+      );
+      scene.camState.target.copy(t);
+      scene.camState.radius = dist;
+      scene.camState.phi = phi;
+      scene.camState.theta = th;
+      scene._updateCamera(true);
+    };
+    return cue({
+      id,
+      dur,
+      onStart: build,
+      update: (t) => { apply(fn(t)); },
+      poster: () => { build(); apply(1); },
+    });
+  };
+
+  /** 落地踏步的下沉回弹（只改注视点高度，眼位随动） */
+  const dip = (amount = 0.07, dur = 220, { id = 'cam-dip' } = {}) => {
+    let baseY = null;
+    return cue({
+      id,
+      dur,
+      onStart: () => { baseY = scene.camState.target.y; },
+      update: (t) => {
+        if (baseY === null) baseY = scene.camState.target.y;
+        scene.camState.target.y = baseY - amount * Math.sin(Math.PI * t);
+        scene._updateCamera(true);
+      },
+      poster: () => {
+        if (baseY === null) baseY = scene.camState.target.y;
+        scene.camState.target.y = baseY;
+        scene._updateCamera(true);
+      },
+    });
+  };
+
+  /** 视场角过渡（第一人称广角 ↔ 对话中景） */
+  const fovTo = (to, dur = 0, { ease = 'inOutQuad', id = 'fov' } = {}) => {
+    const fn = easeOf(ease);
+    let from = null;
+    const apply = (v) => {
+      scene.camera.fov = v;
+      scene.camera.updateProjectionMatrix();
+    };
+    return cue({
+      id,
+      dur,
+      onStart: () => { from = scene.camera.fov; },
+      update: (t) => { if (from === null) from = scene.camera.fov; apply(from + (to - from) * fn(t)); },
+      poster: () => apply(to),
+    });
+  };
+
+  /** 场景组件/精灵位移 */
+  const moveTo = (obj, to, dur = 600, { ease = 'inOutQuad', id = 'move' } = {}) => {    const fn = easeOf(ease);
     let from = null;
     let dst = null;
     const build = () => {
@@ -291,7 +421,7 @@ export function createTimeline(scene, { onSay } = {}) {
 
   return {
     cue, seq, all, wait, call,
-    camTo, moveTo, numTo, say,
+    camTo, camPose, turn, dip, fovTo, moveTo, numTo, say,
     play, skip, abort, destroy, pause, resume,
     get playing() { return playing; },
     get paused() { return paused; },

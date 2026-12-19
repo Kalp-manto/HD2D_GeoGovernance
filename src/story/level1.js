@@ -218,6 +218,14 @@ function buildCarShell() {
     g.add(slab(frameMat, cx + DOOR.halfW, cx + hw, DOOR.y0, DOOR.y1, dz0, dz1));
   }
 
+  // 腰线：正式模型的 car_trim 是一整条（会横穿门洞），这里按门洞断开重建，两侧都补
+  const trimMat = lamD(0xe2be4a);
+  for (const [z0, z1] of [[-14.17, -14.12], [-5.88, -5.83]]) {
+    for (const [x0, x1] of [[CAR.x0, -45.2], [-42.8, -13.2], [-10.8, CAR.x1]]) {
+      g.add(slab(trimMat, x0, x1, 6.6, 7.16, z0, z1));
+    }
+  }
+
   // 车内补光：内壁是双面 Lambert，靠这儿把车厢提亮
   for (const x of [-40, -28, -16]) {
     const light = new THREE.PointLight(0xffd8a0, 130, 30, 1.6);
@@ -265,7 +273,7 @@ async function loadFormalModels(train, greyStation, greyCar) {
     // 实心车身隐藏，由带开口的内壳代替（外观同色，见 buildCarShell）；
     // 平台侧的车窗/门洞面板是整块平贴板，也一并交给内壳重建，才能真的看到窗外与站台
     for (const name of [
-      'car_body', 'car_window_a', 'car_window_frame_a',
+      'car_body', 'car_trim', 'car_window_a', 'car_window_frame_a',
       'car_doorway_l', 'car_doorway_r', 'car_doorway_inner_l', 'car_doorway_inner_r',
     ]) {
       const node = car.scene.getObjectByName(name);

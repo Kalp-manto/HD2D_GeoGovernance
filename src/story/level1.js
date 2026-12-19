@@ -258,57 +258,11 @@ const DOOR_CLEAR = { x0: -13.15, x1: -10.85, y0: 4.55, y1: 9.5, z0: -14.35, z1: 
 const DOOR_SELF = /^(door_car_[lr]|step_car_r|car_step_post_r|car_doorway)/;
 
 /**
- * 门洞视线净空（集成层修正，不改正式模型文件）。
- *
- * 现象：车内眼位 y 8.6、门洞上沿 y 9.6，视线穿出洞口后继续上扬 —— 到雨棚前沿
- * （z −17.3）已升到 y≈10.1，到棚底远端（z −23.6）升到 y≈11.2；而雨棚最低处
- * 只有 y 9.64，于是从车内看出去，门洞上方横着一条雨棚底面的暗带，像穿了模。
- * 另：3 号雨棚立柱（x −14）与 2 号灯柱（x −12）正对门洞中线，投影正好落在
- * 洞口里，看起来像柱子插在门洞上。
- *
- * 处理：雨棚整体抬高 CANOPY_LIFT，立柱与吊牌吊杆自底端向上拉伸保持连接；
- * 立柱整体左移、2 号灯柱左移，让开门洞视线锥。建议美术在源模型同步这三处。
+ * 门洞视线的雨棚高度、立柱/灯柱横向位置已由艺术总监写回源模型
+ * （build_prologue.py 的 LIFT=1.9 / COL_DX=−1.5 / 2 号灯柱 −16.6），
+ * 运行时不再做任何补偿变换，避免二次抬升。站外电线杆是本文件程序化生成的，
+ * 间距仍是 10→20（见 buildOutdoors）。
  */
-const CANOPY_LIFT = 1.9;   // 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2
-const COLUMN_DX = -1.5;    // 3 号立柱 −14 → −15.5，投影移出洞口左边界 −13.2
-const LAMP_DX = -4.6;      // 2 号灯柱 −12 → −16.6，让开门洞中线
-
-/** 底端不动、向上拉伸 dy：立柱/吊杆抬棚后仍与棚底相接 */
-function stretchFromBottom(node, dy) {
-  const before = new THREE.Box3().setFromObject(node);
-  const h = before.max.y - before.min.y;
-  if (!(h > 0.01)) return;
-  node.scale.y *= (h + dy) / h;
-  node.updateMatrixWorld(true);
-  const after = new THREE.Box3().setFromObject(node);
-  node.position.y += before.min.y - after.min.y;
-}
-
-function openDoorSightline(station) {
-  station.updateMatrixWorld(true);
-  for (const name of ['canopy_roof', 'canopy_ribs']) {
-    const node = station.getObjectByName(name);
-    if (node) node.position.y += CANOPY_LIFT;
-  }
-  for (let i = 1; i <= 6; i++) {
-    for (const name of [`canopy_column_${i}`, `canopy_column_base_${i}`]) {
-      const node = station.getObjectByName(name);
-      if (!node) continue;
-      node.position.x += COLUMN_DX;
-      stretchFromBottom(node, CANOPY_LIFT);
-    }
-  }
-  for (const name of ['sign_hanger_1', 'sign_hanger_2']) {
-    const node = station.getObjectByName(name);
-    if (node) stretchFromBottom(node, CANOPY_LIFT);
-  }
-  for (const name of ['lamp_post_2', 'lamp_head_2', 'lamp_glass_2']) {
-    const node = station.getObjectByName(name);
-    if (node) node.position.x += LAMP_DX;
-  }
-  station.updateMatrixWorld(true);
-}
-
 async function loadFormalModels(train, greyStation, greyCar) {
   const loader = new GLTFLoader();
   try {
@@ -351,7 +305,6 @@ async function loadFormalModels(train, greyStation, greyCar) {
     loco.scene.name = 'train-loco';
     car.scene.name = 'train-car';
     pro.scene.name = 'station';
-    openDoorSightline(pro.scene);
     train.add(loco.scene, car.scene);
     greyStation.visible = false;
     greyCar.group.visible = false;

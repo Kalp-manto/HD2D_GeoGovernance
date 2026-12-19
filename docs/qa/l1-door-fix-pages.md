@@ -46,20 +46,26 @@ y=4.55  car_step_post_r1|8.1  platform_slab|10.9  ...
 > 注意：AABB 净空盒判据在修复前后都是 0 —— 横条在洞口**外**的雨棚上（z −17.3），
 > 并不占门洞体积。所以单靠 AABB 抓不到这类「横在门口」的穿模，必须补视线判据。
 
-## 三、修复内容（运行时节点变换，不动 GLB 文件）
+## 三、修复内容
 
-`src/story/level1.js` → `openDoorSightline(station)`，模型载入后调用一次：
+**已写回源模型**（艺术总监 `l1-prologue-canopy-fix.patch`，SHA-256
+`8c11d37b7df824f31a55bcf51ef89c0de5f0fc3f69dada2ccf1487676bbd453b`）：
 
-- `canopy_roof`（含 `canopy_roof_1/2`）、`canopy_ribs`：`position.y += 1.9`
-  → 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2；
-- `canopy_column_1..6` / `canopy_column_base_1..6`：`position.x −= 1.5`
-  （3 号立柱 −14 → −15.5，投影移出洞口左边界），并从底端向上拉伸 1.9 与棚底保持相接；
-- `sign_hanger_1/2`：同样从底端向上拉伸 1.9，吊牌高度不变、吊杆仍接到棚底；
-- `lamp_post_2` / `lamp_head_2` / `lamp_glass_2`：`position.x −= 4.6`（−12 → −16.6）；
-- 站外电线杆（`buildOutdoors`）间距 10 → 20（x −44..26），最近一根相对门洞中线偏移 8 单位。
+| 改动 | 源模型 `tools/blender/build_prologue.py` | 结果 |
+| --- | --- | --- |
+| 雨棚抬升 | `LIFT = 1.9`，`canopy_roof` / `canopy_ribs`（棚板、檐板、肋条）整体 +1.9 | 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2 |
+| 立柱左移 | `COL_DX = -1.5`，6 根立柱与柱础 x −30+8k → −31.5+8k | 3 号立柱 −14 → −15.5，投影移出洞口左边界 −13.2 |
+| 立柱接棚 | 柱身 z 顶 10.16 → 10.16+LIFT，柱帽 +LIFT | 仍与棚底相接，等间距 8 不变 |
+| 吊牌吊杆 | 底端锚定 7.9，顶端拉到 11.95 | 牌面高度不变，吊杆接到新棚底 |
+| 2 号灯柱 | x −12 → −16.6 | 让开门洞中线 |
 
-立柱整体平移后仍保持 8 单位等间距（−31.5 / −23.5 / −15.5 / −7.5 / 0.5 / 8.5），
-门洞正好落在两根立柱之间。**建议美术在源模型同步这四处**，代码里的修正只保证现有 GLB 可用。
+新 `public/models/prologue/prologue1.glb`：206,220 B，SHA-256
+`ad08027b32fc5937ea877181882a22bf0912bea8c20c4c49378d9480d92e3383`。
+
+**运行时补偿已全部删除**（`openDoorSightline` / `stretchFromBottom` / `CANOPY_LIFT` /
+`COLUMN_DX` / `LAMP_DX` 均已移除），否则会在已修正的模型上二次抬升。
+站外电线杆仍是游戏侧程序化杆件，保留间距 10 → 20（x −44..26，最近一根相对门洞中线
+偏移 8 单位）。
 
 ## 四、验收检查（可重复，验收值 0）
 
@@ -160,10 +166,12 @@ npm run dev
 ## 七、改动文件
 
 ```
-src/story/level1.js                门洞视线净空修正 + doorClearance 检查 + 节点命名 + 电线杆间距
+src/story/level1.js                 doorClearance 检查 + 节点命名 + 电线杆间距（运行时补偿已删除）
 src/game/story.js                  ?cut=<phase> 作为 ?storyhold=<phase> 的别名
 src/main.js                        ?prologue=1 直达第一关开场
 vite.config.js                     新增：base + 构建期公共路径改写
 .github/workflows/deploy.yml       新增：GitHub Pages 构建与部署
+public/models/prologue/prologue1.glb   雨棚修复后的重新导出（206,220 B）
+tools/blender/build_prologue.py    源模型：雨棚 LIFT/COL_DX、吊杆拉伸、2 号灯柱 −16.6
 docs/qa/l1-first-person/           截图与 door-check.json
 ```

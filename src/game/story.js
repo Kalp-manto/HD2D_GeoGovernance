@@ -83,7 +83,7 @@ function makeBang(layer, scene) {
   };
 }
 
-async function playPrologue({ level, layer, view }) {
+async function playPrologue({ level, layer, view, onProgress, onReady }) {
   const story = level.story;
   let scene = null;
   let tl = null;
@@ -95,7 +95,9 @@ async function playPrologue({ level, layer, view }) {
   try {
     scene = new Hd2dScene(view, document.createElement('div'));
     scene.focusLock = true;
-    refs = await buildPrologue1(scene);
+    refs = await buildPrologue1(scene, { onProgress });
+    // 开场首帧就位：此时可以收起加载层，让画面交给演出
+    onReady?.();
     const bangCtl = makeBang(layer, scene);
     tl = createTimeline(scene, { onSay: makeSay(layer) });
     const qs = new URLSearchParams(location.search);
@@ -195,7 +197,7 @@ function showCard(layer, { replayable }) {
  * 进入第一关前调用；resolve 时主场景已经可以接管。
  * 返回 { played, skipped } 便于调试输出。
  */
-export async function playLevelStory({ level, mainScene, stageEl, hudEl }) {
+export async function playLevelStory({ level, mainScene, stageEl, hudEl, onProgress, onReady }) {
   const story = level.story;
   if (!story?.enabled) return { played: false, skipped: true };
 
@@ -214,7 +216,14 @@ export async function playLevelStory({ level, mainScene, stageEl, hudEl }) {
   try {
     for (;;) {
       if (needPlay) {
-        await playPrologue({ level, layer, view: layer.querySelector('.story-view') });
+        const firstPlay = !played;
+        await playPrologue({
+          level,
+          layer,
+          view: layer.querySelector('.story-view'),
+          onProgress: firstPlay ? onProgress : null,
+          onReady: firstPlay ? onReady : null,
+        });
         played = true;
         seen = true;
         needPlay = false;

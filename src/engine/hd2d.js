@@ -290,7 +290,17 @@ export class Hd2dScene {
     this.camera.updateProjectionMatrix();
   }
 
-  async load(level) {
+  async load(level, opts = {}) {
+    const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : null;
+    const props = level.props || [];
+    const villagers = level.villagersVillageOnly ? [] : (level.villagers || []);
+    // 进度粒度：地形模型 1 + 摆件 + 虎子 + 村民
+    const total = 1 + props.length + (level.npc ? 1 : 0) + villagers.length;
+    let done = 0;
+    const tick = () => {
+      done += 1;
+      onProgress?.(total ? Math.min(1, done / total) : 1);
+    };
     this.level = level;
     this.clearAll();
     this.variant = 'A';
@@ -354,6 +364,7 @@ export class Hd2dScene {
       }
     });
     this.root.add(this.model);
+    tick();
 
     // 室内“娃娃屋”剖面：按配置隐藏屋顶/近侧墙，避免斜俯视时外壳挡住家具。
     if (level.hideMeshes?.length) this.hideModelMeshes(level.hideMeshes);
@@ -364,7 +375,7 @@ export class Hd2dScene {
     for (const rule of level.replaceModelPrefixes || []) {
       this.hideModelMeshes(rule.prefixes);
     }
-    for (const raw of level.props || []) {
+    for (const raw of props) {
       const p = withModelKit(raw, level);
       if (p.model) {
         try {
@@ -376,10 +387,17 @@ export class Hd2dScene {
           }
         }
       } else await this.addSprite(p);
+      tick();
     }
-    if (level.npc) await this.setNpc(level.npc);
+    if (level.npc) {
+      await this.setNpc(level.npc);
+      tick();
+    }
     if (!level.villagersVillageOnly) {
-      for (const v of level.villagers || []) await this.addVillager(v);
+      for (const v of villagers) {
+        await this.addVillager(v);
+        tick();
+      }
     }
     for (const h of level.hotspots || []) this.addHotspot(h);
     this._updateCamera(true);

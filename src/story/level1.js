@@ -263,13 +263,14 @@ const DOOR_SELF = /^(door_car_[lr]|step_car_r|car_step_post_r|car_doorway)/;
  * 运行时不再做任何补偿变换，避免二次抬升。站外电线杆是本文件程序化生成的，
  * 间距仍是 10→20（见 buildOutdoors）。
  */
-async function loadFormalModels(train, greyStation, greyCar) {
+async function loadFormalModels(train, greyStation, greyCar, onAsset) {
   const loader = new GLTFLoader();
+  const track = (p) => p.then((r) => { onAsset?.(); return r; });
   try {
     const [pro, loco, car] = await Promise.all([
-      loader.loadAsync(PROLOGUE_MODEL_URLS.prologue),
-      loader.loadAsync(PROLOGUE_MODEL_URLS.trainLoco),
-      loader.loadAsync(PROLOGUE_MODEL_URLS.trainCar),
+      track(loader.loadAsync(PROLOGUE_MODEL_URLS.prologue)),
+      track(loader.loadAsync(PROLOGUE_MODEL_URLS.trainLoco)),
+      track(loader.loadAsync(PROLOGUE_MODEL_URLS.trainCar)),
     ]);
     for (const root of [pro.scene, loco.scene, car.scene]) {
       root.traverse((o) => {
@@ -447,7 +448,14 @@ export function doorClearance(refs, { eye = DOOR_EYE, look = DOOR_LOOK, fov = 52
   };
 }
 
-export async function buildPrologue1(scene) {
+export async function buildPrologue1(scene, opts = {}) {
+  // 开场自有资源：正式模型三件套 + 虎子精灵，共 4 步进度
+  const totalAssets = 4;
+  let loadedAssets = 0;
+  const tick = () => {
+    loadedAssets += 1;
+    opts.onProgress?.(Math.min(1, loadedAssets / totalAssets));
+  };
   scene.scene.fog = new THREE.Fog(0xcdb98f, 150, 620);
   scene.renderer.setClearColor(0xcdb98f, 1);
   scene.camera.fov = 30;
@@ -488,7 +496,7 @@ export async function buildPrologue1(scene) {
   const shell = buildCarShell();
   train.add(shell);
 
-  const formal = await loadFormalModels(train, greyStation, greyCar);
+  const formal = await loadFormalModels(train, greyStation, greyCar, tick);
   const rig = formal ?? greyCar;
   if (formal?.prologue) root.add(formal.prologue);
 
@@ -510,6 +518,7 @@ export async function buildPrologue1(scene) {
   });
   await huzi.setPose('stand');
   huzi.sprite.visible = false;
+  tick();
 
   // 风沙：站台与车窗之间的空气层
   const dust = makeDust(360, { x: [-34, -4], y: [2.2, 12], z: [-24, -8] }, { size: 2, opacity: 0.5 });

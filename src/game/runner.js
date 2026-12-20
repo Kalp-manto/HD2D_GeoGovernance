@@ -12,6 +12,7 @@ import { createBookcase } from '../ui/bookcase.js';
 import { createAnchors } from './anchors.js';
 import { nextHuziLine, resolveNpcState } from './npcState.js';
 import { playLevelStory } from './story.js';
+import { showLoading, setLoading, hideLoading } from '../ui/loading.js';
 
 export class Runner {
   constructor() {
@@ -45,7 +46,44 @@ export class Runner {
     this.buildHud();
     if (!this.scene) this.scene = new Hd2dScene(this.elStage, this.elMarkers);
     this.elStage.style.display = 'block';
-    await this.scene.load(level.scene);
+    // 开场只依赖自己的三个 GLB 与虎子精灵，所以把关卡场景丢到后台并行加载：
+    // 慢链路上原来要等地形（1.4 MB）+ kit 摆件全部就绪才开始放开场。
+    // 第 2–6 关没有 story，仍按原顺序 await，行为不变。
+    const hasStory = level.story?.enabled && startStage === 0;
+    let sceneLoaded = false;
+    let loadingFor = null; // 'story' | 'scene' | null：当前加载层归谁用
+    const sceneReady = this.scene.load(level.scene, {
+      onProgress: (p) => {
+        if (loadingFor === 'scene') setLoading('正在加载场景', p);
+      },
+    }).finally(() => { sceneLoaded = true; });
+
+    if (hasStory) {
+      loadingFor = 'story';
+      showLoading('正在加载开场', 0);
+      await playLevelStory({
+        level,
+        mainScene: this.scene,
+        stageEl: this.elStage,
+        hudEl: this.elHud,
+        onProgress: (p) => {
+          if (loadingFor === 'story') setLoading('正在加载开场', p);
+        },
+        onReady: () => {
+          if (loadingFor === 'story') hideLoading();
+        },
+      });
+      // 开场看完场景还没好：留在加载层，别让玩家对着空场景
+      if (!sceneLoaded) {
+        loadingFor = 'scene';
+        showLoading('正在加载场景', 0);
+      }
+      await sceneReady;
+      loadingFor = null;
+      hideLoading();
+    } else {
+      await sceneReady;
+    }
     // 虎子：随行调查员，只给现场判断；同一句一次调查里只说一次
     const npc = level.scene?.npc;
     if (npc) {

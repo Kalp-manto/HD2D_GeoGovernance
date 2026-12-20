@@ -361,7 +361,7 @@ const stages = [
             s.classList.add('ok');
             s.onclick = () => { placed[i] = null; paint(); };
           } else {
-            s.innerHTML = `<span style="opacity:.45;font-size:11px">第 ${i + 1} 层（${i === 0 ? '地表' : i === 5 ? '深部' : '…'}）</span>`;
+            s.innerHTML = `<span style="opacity:.45">第 ${i + 1} 层（${i === 0 ? '地表' : i === 5 ? '深部' : '…'}）</span>`;
             s.onclick = () => {
               if (!selected) return;
               placed[i] = selected;
@@ -521,9 +521,9 @@ const stages = [
           c.querySelector('.wv').textContent = `${depth.toFixed(2)} m`;
           c.querySelector('.sv').textContent = `${s.toFixed(0)}%`;
           c.querySelector('.wbar').style.width = `${clamp((depth - 0.6) / 2.6 * 100, 0, 100)}%`;
-          c.querySelector('.wbar').style.background = depth < 1.1 ? '#c45e48' : depth < 1.6 ? '#d8a844' : '#8cc47f';
+          c.querySelector('.wbar').style.background = depth < 1.1 ? 'var(--c-bad)' : depth < 1.6 ? 'var(--c-warn)' : 'var(--c-good)';
           c.querySelector('.sbar').style.width = `${clamp(s, 0, 100)}%`;
-          c.querySelector('.sbar').style.background = s >= 45 ? '#c45e48' : s >= 38 ? '#d8a844' : '#8cc47f';
+          c.querySelector('.sbar').style.background = s >= 45 ? 'var(--c-bad)' : s >= 38 ? 'var(--c-warn)' : 'var(--c-good)';
           c.querySelector('.sf-state').textContent = s >= 45 ? '盐斑压不住' : s >= 38 ? '还在返盐' : '稳住了';
           c.querySelector('.sf-state').className = 'sf-state ' + (s >= 45 ? 'bad' : s >= 38 ? 'warn' : 'good');
         }
@@ -606,7 +606,7 @@ export default {
     fog: 0xdcdcc4,
     fogNear: 70,
     fogFar: 230,
-    camera: { radius: 132, phi: 0.62, theta: 0.06, target: [2, 0, -10] },
+    camera: { radius: 132, phi: 0.62, theta: 0.24, target: [34, 0, 16] },
     tiltShift: 0.62,
     light: {
       sun: 0xfff4dc, sunIntensity: 2.9, dir: [-80, 100, 60],
@@ -625,6 +625,8 @@ export default {
       { npcId: 'sunflower', sprite: 'npc_l2_sunflower', at: at(64, 6), size: 3.0 },
     ],
     props: [
+      // 入口锚点依附的村舍：主地图原无村庄建筑，补一栋现有 kit 房屋
+      { model: '/models/kit/house_desert.glb', fallbackSprite: 'house', at: at(44, 30, 0), scale: 0.9 },
       { sprite: 'pump', at: at(-30, 20), size: 3.0 },
       { sprite: 'reed', at: at(-30, -41), size: 2.6, sway: 0.04 },
       { sprite: 'reed', at: at(22, -41), size: 2.5, sway: 0.04 },
@@ -638,10 +640,19 @@ export default {
     ],
   },
 
+  entries: [
+    {
+      id: 'village-entry', level: 2, at: [44, 30], lift: 5.2,
+      label: '进村', sub: '灌区村庄', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village2', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
+
   // 村里的事：不占作业时段、不改变本关环境判定，只留下记忆与徽章
   branches: [
     {
       id: 'clay',
+      npcId: 'dough',
       name: '捏面塑',
       giver: '面塑婆婆',
       desc: '面塑不照着样子捏，手怎么走，面就怎么长。捏一件寄回胡奶奶家。',
@@ -653,6 +664,7 @@ export default {
     },
     {
       id: 'sunflower',
+      npcId: 'sunflower',
       name: '收葵花',
       giver: '葵花种植户',
       desc: '跟虎子比一场。拢盘、贴地、斜割，手稳的人先到田头。',

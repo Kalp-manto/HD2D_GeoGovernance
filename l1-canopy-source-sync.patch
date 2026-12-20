@@ -1,0 +1,301 @@
+diff --git a/docs/qa/l1-door-fix-pages.md b/docs/qa/l1-door-fix-pages.md
+index 9a586f6..59caeb9 100644
+--- a/docs/qa/l1-door-fix-pages.md
++++ b/docs/qa/l1-door-fix-pages.md
+@@ -46,20 +46,26 @@ y=4.55  car_step_post_r1|8.1  platform_slab|10.9  ...
+ > 注意：AABB 净空盒判据在修复前后都是 0 —— 横条在洞口**外**的雨棚上（z −17.3），
+ > 并不占门洞体积。所以单靠 AABB 抓不到这类「横在门口」的穿模，必须补视线判据。
+ 
+-## 三、修复内容（运行时节点变换，不动 GLB 文件）
++## 三、修复内容
+ 
+-`src/story/level1.js` → `openDoorSightline(station)`，模型载入后调用一次：
++**已写回源模型**（艺术总监 `l1-prologue-canopy-fix.patch`，SHA-256
++`8c11d37b7df824f31a55bcf51ef89c0de5f0fc3f69dada2ccf1487676bbd453b`）：
+ 
+-- `canopy_roof`（含 `canopy_roof_1/2`）、`canopy_ribs`：`position.y += 1.9`
+-  → 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2；
+-- `canopy_column_1..6` / `canopy_column_base_1..6`：`position.x −= 1.5`
+-  （3 号立柱 −14 → −15.5，投影移出洞口左边界），并从底端向上拉伸 1.9 与棚底保持相接；
+-- `sign_hanger_1/2`：同样从底端向上拉伸 1.9，吊牌高度不变、吊杆仍接到棚底；
+-- `lamp_post_2` / `lamp_head_2` / `lamp_glass_2`：`position.x −= 4.6`（−12 → −16.6）；
+-- 站外电线杆（`buildOutdoors`）间距 10 → 20（x −44..26），最近一根相对门洞中线偏移 8 单位。
++| 改动 | 源模型 `tools/blender/build_prologue.py` | 结果 |
++| --- | --- | --- |
++| 雨棚抬升 | `LIFT = 1.9`，`canopy_roof` / `canopy_ribs`（棚板、檐板、肋条）整体 +1.9 | 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2 |
++| 立柱左移 | `COL_DX = -1.5`，6 根立柱与柱础 x −30+8k → −31.5+8k | 3 号立柱 −14 → −15.5，投影移出洞口左边界 −13.2 |
++| 立柱接棚 | 柱身 z 顶 10.16 → 10.16+LIFT，柱帽 +LIFT | 仍与棚底相接，等间距 8 不变 |
++| 吊牌吊杆 | 底端锚定 7.9，顶端拉到 11.95 | 牌面高度不变，吊杆接到新棚底 |
++| 2 号灯柱 | x −12 → −16.6 | 让开门洞中线 |
+ 
+-立柱整体平移后仍保持 8 单位等间距（−31.5 / −23.5 / −15.5 / −7.5 / 0.5 / 8.5），
+-门洞正好落在两根立柱之间。**建议美术在源模型同步这四处**，代码里的修正只保证现有 GLB 可用。
++新 `public/models/prologue/prologue1.glb`：206,220 B，SHA-256
++`ad08027b32fc5937ea877181882a22bf0912bea8c20c4c49378d9480d92e3383`。
++
++**运行时补偿已全部删除**（`openDoorSightline` / `stretchFromBottom` / `CANOPY_LIFT` /
++`COLUMN_DX` / `LAMP_DX` 均已移除），否则会在已修正的模型上二次抬升。
++站外电线杆仍是游戏侧程序化杆件，保留间距 10 → 20（x −44..26，最近一根相对门洞中线
++偏移 8 单位）。
+ 
+ ## 四、验收检查（可重复，验收值 0）
+ 
+@@ -160,10 +166,12 @@ npm run dev
+ ## 七、改动文件
+ 
+ ```
+-src/story/level1.js                门洞视线净空修正 + doorClearance 检查 + 节点命名 + 电线杆间距
++src/story/level1.js                 doorClearance 检查 + 节点命名 + 电线杆间距（运行时补偿已删除）
+ src/game/story.js                  ?cut=<phase> 作为 ?storyhold=<phase> 的别名
+ src/main.js                        ?prologue=1 直达第一关开场
+ vite.config.js                     新增：base + 构建期公共路径改写
+ .github/workflows/deploy.yml       新增：GitHub Pages 构建与部署
++public/models/prologue/prologue1.glb   雨棚修复后的重新导出（206,220 B）
++tools/blender/build_prologue.py    源模型：雨棚 LIFT/COL_DX、吊杆拉伸、2 号灯柱 −16.6
+ docs/qa/l1-first-person/           截图与 door-check.json
+ ```
+diff --git a/public/models/prologue/prologue1.glb b/public/models/prologue/prologue1.glb
+index 5cdac4b0e7d1e5d8c019ccc0ec8489f0a0058d40..25f1ae3bc50a3c8495d5309190adc5bb6bb4d646 100644
+GIT binary patch
+delta 11882
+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
+PKWd+MD(&;F$%p<2hHUl-
+
+delta 11691
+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
+HYsY^9>DUV~
+
+diff --git a/src/story/level1.js b/src/story/level1.js
+index e9df3c5..5c4fa69 100644
+--- a/src/story/level1.js
++++ b/src/story/level1.js
+@@ -258,57 +258,11 @@ const DOOR_CLEAR = { x0: -13.15, x1: -10.85, y0: 4.55, y1: 9.5, z0: -14.35, z1:
+ const DOOR_SELF = /^(door_car_[lr]|step_car_r|car_step_post_r|car_doorway)/;
+ 
+ /**
+- * 门洞视线净空（集成层修正，不改正式模型文件）。
+- *
+- * 现象：车内眼位 y 8.6、门洞上沿 y 9.6，视线穿出洞口后继续上扬 —— 到雨棚前沿
+- * （z −17.3）已升到 y≈10.1，到棚底远端（z −23.6）升到 y≈11.2；而雨棚最低处
+- * 只有 y 9.64，于是从车内看出去，门洞上方横着一条雨棚底面的暗带，像穿了模。
+- * 另：3 号雨棚立柱（x −14）与 2 号灯柱（x −12）正对门洞中线，投影正好落在
+- * 洞口里，看起来像柱子插在门洞上。
+- *
+- * 处理：雨棚整体抬高 CANOPY_LIFT，立柱与吊牌吊杆自底端向上拉伸保持连接；
+- * 立柱整体左移、2 号灯柱左移，让开门洞视线锥。建议美术在源模型同步这三处。
++ * 门洞视线的雨棚高度、立柱/灯柱横向位置已由艺术总监写回源模型
++ * （build_prologue.py 的 LIFT=1.9 / COL_DX=−1.5 / 2 号灯柱 −16.6），
++ * 运行时不再做任何补偿变换，避免二次抬升。站外电线杆是本文件程序化生成的，
++ * 间距仍是 10→20（见 buildOutdoors）。
+  */
+-const CANOPY_LIFT = 1.9;   // 棚底 9.64 → 11.54，高过视线在棚底远端的高度 11.2
+-const COLUMN_DX = -1.5;    // 3 号立柱 −14 → −15.5，投影移出洞口左边界 −13.2
+-const LAMP_DX = -4.6;      // 2 号灯柱 −12 → −16.6，让开门洞中线
+-
+-/** 底端不动、向上拉伸 dy：立柱/吊杆抬棚后仍与棚底相接 */
+-function stretchFromBottom(node, dy) {
+-  const before = new THREE.Box3().setFromObject(node);
+-  const h = before.max.y - before.min.y;
+-  if (!(h > 0.01)) return;
+-  node.scale.y *= (h + dy) / h;
+-  node.updateMatrixWorld(true);
+-  const after = new THREE.Box3().setFromObject(node);
+-  node.position.y += before.min.y - after.min.y;
+-}
+-
+-function openDoorSightline(station) {
+-  station.updateMatrixWorld(true);
+-  for (const name of ['canopy_roof', 'canopy_ribs']) {
+-    const node = station.getObjectByName(name);
+-    if (node) node.position.y += CANOPY_LIFT;
+-  }
+-  for (let i = 1; i <= 6; i++) {
+-    for (const name of [`canopy_column_${i}`, `canopy_column_base_${i}`]) {
+-      const node = station.getObjectByName(name);
+-      if (!node) continue;
+-      node.position.x += COLUMN_DX;
+-      stretchFromBottom(node, CANOPY_LIFT);
+-    }
+-  }
+-  for (const name of ['sign_hanger_1', 'sign_hanger_2']) {
+-    const node = station.getObjectByName(name);
+-    if (node) stretchFromBottom(node, CANOPY_LIFT);
+-  }
+-  for (const name of ['lamp_post_2', 'lamp_head_2', 'lamp_glass_2']) {
+-    const node = station.getObjectByName(name);
+-    if (node) node.position.x += LAMP_DX;
+-  }
+-  station.updateMatrixWorld(true);
+-}
+-
+ async function loadFormalModels(train, greyStation, greyCar) {
+   const loader = new GLTFLoader();
+   try {
+@@ -351,7 +305,6 @@ async function loadFormalModels(train, greyStation, greyCar) {
+     loco.scene.name = 'train-loco';
+     car.scene.name = 'train-car';
+     pro.scene.name = 'station';
+-    openDoorSightline(pro.scene);
+     train.add(loco.scene, car.scene);
+     greyStation.visible = false;
+     greyCar.group.visible = false;
+diff --git a/tools/blender/build_prologue.py b/tools/blender/build_prologue.py
+index 613e06e..15e44cc 100644
+--- a/tools/blender/build_prologue.py
++++ b/tools/blender/build_prologue.py
+@@ -294,30 +294,38 @@ def build_platform():
+         f.append((b, b + 1, b + 2, b + 3))
+     add_shell('platform_joints', v, f, p.joint, origin=(0, 0, 0), recalc=False)
+ 
+-    # 雨棚柱：6 根，x=-30+8k，y=20.5，柱础 0.9 见方
+-    for i, x in enumerate([-30 + 8 * k for k in range(6)]):
+-        add_box('canopy_column_%d' % (i + 1), (x - .275, 20.225, 2.72), (x + .275, 20.775, 10.16), p.col_iron)
++    # 运行时修正（门洞横条）：雨棚前沿压到车门顶，整组随立柱抬升 1.9；
++    # 立柱 + 柱础左移 1.5 对齐站台，立柱自柱础顶向上拉 1.9，吊杆底端锚定随棚拉伸
++    LIFT = 1.9
++    COL_DX = -1.5
++
++    # 雨棚柱：6 根，x=-30+8k+COL_DX，y=20.5，柱础 0.9 见方
++    for i, x in enumerate([-30 + 8 * k + COL_DX for k in range(6)]):
++        add_box('canopy_column_%d' % (i + 1), (x - .275, 20.225, 2.72),
++                (x + .275, 20.775, 10.16 + LIFT), p.col_iron)
+         base = add_box('_cb_a', (x - .45, 20.05, 2.72), (x + .45, 20.95, 3.17), p.col_base)
+-        cap = add_box('_cb_b', (x - .36, 20.14, 10.00), (x + .36, 20.86, 10.16), p.col_base)
++        cap = add_box('_cb_b', (x - .36, 20.14, 10.00 + LIFT), (x + .36, 20.86, 10.16 + LIFT),
++                      p.col_base)
+         join_into('canopy_column_base_%d' % (i + 1), [base, cap], origin=(x, 20.5, 2.72))
+ 
+     # 雨棚：44 × 6.4 × 0.25，向轨道侧下倾 4°；檐板同节点
+-    pivot = (-12.0, 20.4, 10.265)
++    pivot = (-12.0, 20.4, 10.265 + LIFT)
+     tilt = (radians(4.0), 0, 0)
+-    roof = add_box('_canopy_a', (-34, 17.2, 10.14), (10, 23.6, 10.39), p.canvas,
++    roof = add_box('_canopy_a', (-34, 17.2, 10.14 + LIFT), (10, 23.6, 10.39 + LIFT), p.canvas,
+                    origin=pivot, rot=tilt)
+-    fascia = add_box('_canopy_b', (-34, 17.2, 9.86), (10, 17.32, 10.14), p.rib,
++    fascia = add_box('_canopy_b', (-34, 17.2, 9.86 + LIFT), (10, 17.32, 10.14 + LIFT), p.rib,
+                      origin=pivot, rot=tilt)
+     join_into('canopy_roof', [roof, fascia], origin=pivot).rotation_euler = tilt
+     ribs = []
+     for x in (-34, -30, -22, -14, -6, 2, 10):
+-        ribs.append(add_box('_rib', (x - .09, 17.2, 9.94), (x + .09, 23.6, 10.16), p.rib,
+-                            origin=pivot, rot=tilt))
++        ribs.append(add_box('_rib', (x - .09, 17.2, 9.94 + LIFT), (x + .09, 23.6, 10.16 + LIFT),
++                            p.rib, origin=pivot, rot=tilt))
+     join_into('canopy_ribs', ribs, origin=pivot).rotation_euler = tilt
+ 
+-    # 站牌：挂于雨棚下，牌面朝轨道侧（-y）
++    # 站牌：牌面与吊杆底端位置不变，吊杆向上拉伸到新棚底
+     for i, x in enumerate((-23.4, -21.4)):
+-        add_cyl('sign_hanger_%d' % (i + 1), (x, 20.5, 9.0), .045, 2.2, p.rib, seg=6)
++        add_cyl('sign_hanger_%d' % (i + 1), (x, 20.5, (7.9 + 11.95) / 2), .045, 11.95 - 7.9,
++                p.rib, seg=6)
+     add_box('sign_frame', (-24, 20.36, 6.5), (-20.8, 20.64, 7.9), p.sign_frame)
+     add_box('sign_face', (-23.85, 20.30, 6.62), (-20.95, 20.36, 7.78), p.sign_face)
+     for i, w in enumerate((.52, .40, .66, .34)):
+@@ -332,8 +340,8 @@ def build_platform():
+             add_box('bench_%s_leg_%d' % (tag, k), (bx + dx - .07, 21.10, 2.72),
+                     (bx + dx + .07, 21.94, 3.10), p.bench_iron)
+ 
+-    # 灯柱：3 根，柱高 5.2，灯头朝轨道侧探出
+-    for i, x in enumerate((-32.0, -12.0, 8.0)):
++    # 灯柱：3 根，柱高 5.2，灯头朝轨道侧探出；2 号运行时左移 4.6（与站外杆位对齐）
++    for i, x in enumerate((-32.0, -16.6, 8.0)):
+         base = add_cyl('_lp_a', (x, 23.2, 2.72), .26, .35, p.lamp_iron, seg=8,
+                        origin=(x, 23.2, 2.72))
+         post = add_cyl('_lp_b', (x, 23.2, 5.30), .13, 5.16, p.lamp_iron, seg=8,

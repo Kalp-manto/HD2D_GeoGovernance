@@ -1,0 +1,64 @@
+/* UI 统一 · 表面：村庄与室内（同构，共用一套标题与标签） */
+
+.village-stage,
+.interior-stage {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: var(--c-void);
+}
+.village-stage { z-index: var(--z-village); }
+.interior-stage { z-index: var(--z-interior); background: var(--c-ink); }
+
+#village-markers,
+#interior-markers { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+.village-top,
+.interior-top {
+  position: absolute;
+  left: var(--sp-7);
+  top: var(--sp-6);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  pointer-events: none;
+  text-shadow: 0 2px 0 var(--c-shadow);
+}
+.village-top b,
+.interior-top b {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-4);
+  color: var(--c-gold);
+}
+.village-top span,
+.interior-top span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-dim);
+  letter-spacing: var(--ls-1);
+}
+
+.village-person-marker .tag { border-color: var(--c-brass); }
+.village-gate-marker { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+.village-gate-marker .tag {
+  color: var(--c-brown);
+  background: var(--c-gold);
+  border-color: var(--c-gold-hi);
+}
+.village-door-marker .tag {
+  color: var(--c-text);
+  background: var(--c-ink-3);
+  border-color: var(--c-good);
+}
+.interior-gate-marker .tag {
+  color: var(--c-brown);
+  background: var(--c-gold);
+  border-color: var(--c-gold-hi);
+}
+
+@media (max-width: 900px) {
+  .village-top span,
+  .interior-top span { display: none; }
+}

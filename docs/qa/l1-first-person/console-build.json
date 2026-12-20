@@ -1,0 +1,8 @@
+{
+  "logs": [],
+  "net": [
+    "200 http://127.0.0.1:5199/models/prologue/prologue1.glb",
+    "200 http://127.0.0.1:5199/models/prologue/train_loco.glb",
+    "200 http://127.0.0.1:5199/models/prologue/train_car.glb"
+  ]
+}

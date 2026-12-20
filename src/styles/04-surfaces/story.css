@@ -1,0 +1,120 @@
+/* 第一关开场：全屏演出层（过场 + 第一天交接）
+   像素字幕沿用 HUD 的字号与色板，不再另造一套字体。 */
+
+.story-layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vn);
+  background: var(--c-void);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.story-view,
+.story-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.story-sub {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%);
+  max-width: min(760px, 78vw);
+  padding: var(--sp-5) var(--sp-6);
+  background: var(--c-ink-92);
+  border: 2px solid var(--c-line);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  opacity: 0;
+  transition: opacity var(--t-panel) linear;
+}
+.story-sub.show { opacity: 1; }
+.story-sub .who {
+  margin-right: var(--sp-5);
+  color: var(--c-gold);
+  letter-spacing: var(--ls-2);
+}
+.story-sub .what {
+  color: var(--c-text);
+  line-height: 24px;
+}
+
+.story-bang {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -100%);
+  width: 40px;
+  height: 40px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  line-height: 36px;
+  color: var(--c-gold);
+  background: var(--c-ink-92);
+  border: 2px solid var(--c-gold);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  opacity: 0;
+  transition: opacity var(--t-press) linear;
+}
+.story-bang.show { opacity: 1; }
+
+.story-skip {
+  position: absolute;
+  right: var(--sp-7);
+  bottom: var(--sp-7);
+  width: 56px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-body);
+  color: var(--c-dim);
+  background: var(--c-ink-92);
+  border: 2px solid var(--c-line-2);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: color var(--t-hover), border-color var(--t-hover);
+}
+.story-skip:hover { color: var(--c-gold); border-color: var(--c-gold); }
+.story-skip[hidden] { display: none; }
+
+.story-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-7);
+  background: var(--c-void);
+  pointer-events: auto;
+}
+.story-card[hidden] { display: none; }
+.story-card .kicker {
+  color: var(--c-gold);
+  letter-spacing: var(--ls-4);
+}
+.story-card .line {
+  max-width: 640px;
+  margin: var(--sp-7) 0;
+  text-align: center;
+  line-height: 26px;
+  color: var(--c-text);
+}
+.story-card .acts {
+  display: flex;
+  gap: var(--sp-5);
+}
+
+@media (max-width: 767px) {
+  .story-sub { bottom: 12%; max-width: 88vw; padding: var(--sp-4) var(--sp-5); }
+  .story-skip { right: var(--sp-5); bottom: var(--sp-5); }
+}

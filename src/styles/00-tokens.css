@@ -1,0 +1,139 @@
+/* UI 统一 · 第 1 层：设计令牌（唯一真源）
+   色 28 / 字号 3 档 / 字距 5 档 / 9-slice 切片 / 层级 11 层 / 动效 5 档。
+   规范：docs 中的《UI风格统一_视觉规范与诊断》§5.1–§5.11。
+   十六进制只允许出现在本文件。 */
+
+:root {
+  /* ---- 色：深色域（场景浮层、HUD、弹出层） ---- */
+  --c-shadow: #07090a;
+  --c-void: #0b0e0f;
+  --c-ink: #12181a;
+  --c-ink-2: #1b2325;
+  --c-ink-3: #27312f;
+  --c-line: #3e4f4a;
+  --c-line-2: #5c726c;
+  --c-text: #e6eade;
+  --c-dim: #9fb0a8;
+  --c-mute: #6e827b;
+
+  /* ---- 色：纸面域（书页） ---- */
+  --c-paper: #f6eed8;
+  --c-paper-hi: #fbf6e4;
+  --c-paper-lo: #e6d9be;
+  --c-paper-edge: #cbba98;
+  --c-brown: #33240f;
+  --c-brown-2: #5b452c;
+  --c-brown-3: #8a6a44;
+  --c-brown-line: #b08a5c;
+
+  /* ---- 色：金属与语义 ---- */
+  --c-brass: #b08442;
+  --c-brass-hi: #c49646;
+  --c-gold: #e8be68;
+  --c-gold-hi: #f4d494;
+  --c-good: #8cc47f;
+  --c-warn: #e0b45c;
+  --c-bad: #d4695a;
+  --c-info: #7096a6;
+  --c-human: #c48a58;
+
+  /* ---- 色：关卡强调（仅色条 + 当前阶段 chip） ---- */
+  --c-accent: var(--c-gold);
+
+  /* ---- 唯一允许的 rgba（不超过 30 处） ---- */
+  --c-scrim: rgba(4, 7, 8, .72);
+  --c-panel-bg: rgba(10, 14, 15, .35);
+  --c-ink-92: rgba(18, 24, 26, .92);
+  --c-ink-96: rgba(18, 24, 26, .96);
+  --c-void-86: rgba(11, 14, 15, .86);
+  --c-paper-card: rgba(251, 246, 228, .85);
+  --c-paper-quote: rgba(251, 246, 228, .5);
+  --c-line-soft: rgba(92, 114, 108, .35);
+  --c-line-faint: rgba(92, 114, 108, .2);
+  --c-paper-line: rgba(90, 66, 40, .45);
+  --c-gold-soft: rgba(232, 190, 104, .28);
+
+  /* ---- 字体：全站唯一字族 ---- */
+  --font-ui: 'Fusion Pixel 12px Mono latin', 'Fusion Pixel 12px Mono', monospace;
+  --font-pixel: var(--font-ui);
+  --pixel: var(--font-ui);
+
+  /* ---- 字号：只保留三档 ---- */
+  --fs-body: 12px;
+  --fs-title: 24px;
+  --fs-display: 36px;
+  --lh-body: 20px;
+  --lh-title: 34px;
+  --lh-display: 44px;
+
+  /* ---- 字距：只保留五档 ---- */
+  --ls-0: 0;
+  --ls-1: 1px;
+  --ls-2: 2px;
+  --ls-4: 4px;
+  --ls-8: 8px;
+
+  /* ---- 间距：2 的整数倍 ---- */
+  --sp-1: 2px;
+  --sp-2: 4px;
+  --sp-3: 6px;
+  --sp-4: 8px;
+  --sp-5: 12px;
+  --sp-6: 16px;
+  --sp-7: 24px;
+  --sp-8: 32px;
+  --sp-9: 48px;
+
+  /* ---- 9-slice：border-width == slice ---- */
+  --bd-panel: 12px;
+  --bd-frame: 24px;
+
+  /* ---- 层级：唯一真源 ---- */
+  --z-scene: 0;
+  --z-marker: 10;
+  --z-hud: 20;
+  --z-toast: 30;
+  --z-book: 40;
+  --z-village: 50;
+  --z-interior: 52;
+  --z-vn: 60;
+  --z-modal: 70;
+  --z-game: 80;
+  --z-boot: 90;
+
+  /* ---- 动效：五档 ---- */
+  --t-press: 80ms;
+  --t-hover: 140ms;
+  --t-panel: 180ms;
+  --t-flip: 280ms;
+  --t-scene: 420ms;
+  --e-panel: cubic-bezier(.2, .8, .2, 1);
+  --e-step: steps(2, end);
+  --e-flip: steps(4);
+
+  /* ---- 书名册运行时变量（JS 写入，CSS 提供默认值） ---- */
+  --book-frame: none;
+  --book-paper: none;
+  --flip-url: none;
+
+  /* ---- 兼容别名：保留旧变量名，值全部指向 token ---- */
+  --ink: var(--c-ink);
+  --panel: var(--c-ink);
+  --line: var(--c-line-2);
+  --gold: var(--c-gold);
+  --gold-dim: var(--c-brass);
+  --text: var(--c-text);
+  --dim: var(--c-dim);
+  --good: var(--c-good);
+  --bad: var(--c-bad);
+  --warn: var(--c-warn);
+  --accent: var(--c-accent);
+}
+
+/* 关卡气质只改强调色：不再替换面板图与纸纹 */
+body[data-theme="desert"] { --c-accent: #d9b26a; }
+body[data-theme="saline"] { --c-accent: #cfe0d6; }
+body[data-theme="karst"] { --c-accent: #a8c0a0; }
+body[data-theme="river"] { --c-accent: #9fc2cf; }
+body[data-theme="lake"] { --c-accent: #96d2b2; }
+body[data-theme="sea"] { --c-accent: #84c2e0; }

@@ -1,0 +1,103 @@
+/* UI 统一 · 表面：作业台纸面内容
+   原 .stage-panel 内的关卡小部件统一到纸面色域；不改玩法判定与交互。 */
+
+.scene-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--c-paper-quote);
+  border: 2px solid var(--c-brown-line);
+}
+.scene-note b { color: var(--c-brown); font-size: var(--fs-body); letter-spacing: var(--ls-1); }
+.scene-note span { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-brown-2); }
+
+.aftermath { display: flex; flex-direction: column; gap: var(--sp-3); }
+.event-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+.event {
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--c-paper-card);
+  border-left: 4px solid var(--c-brown-line);
+  animation: evin var(--t-panel) var(--e-panel);
+}
+.event.bad { border-left-color: var(--c-bad); }
+.event.warn { border-left-color: var(--c-warn); }
+.event.good { border-left-color: var(--c-good); }
+.event .eh { font-size: var(--fs-body); color: var(--c-brown); letter-spacing: var(--ls-1); }
+.event .et { margin-top: var(--sp-1); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--c-brown-2); }
+@keyframes evin {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 草方格（第一关主线）：纸面棋盘 */
+.checker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-5);
+  align-items: center;
+  margin: var(--sp-3) 0;
+  font-size: var(--fs-body);
+  color: var(--c-brown-2);
+}
+.checker-bar b { color: var(--c-brown); font-size: var(--fs-title); line-height: var(--lh-title); }
+.checker-bar .wind { margin-left: auto; color: var(--c-brown-3); letter-spacing: var(--ls-2); }
+.checker-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  max-width: 560px;
+  padding: var(--sp-3);
+  background: var(--c-paper-lo);
+  border: 2px solid var(--c-paper-line);
+}
+.checker-cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: inherit;
+  font-size: var(--fs-body);
+  color: var(--c-brown);
+  background: var(--c-paper);
+  border: 2px solid var(--c-paper-edge);
+  cursor: pointer;
+}
+.checker-cell.hot { background: var(--c-paper-lo); border-color: var(--c-bad); }
+.checker-cell:hover { border-color: var(--c-brass); }
+.checker-cell.on { background: var(--c-brass-hi); border-color: var(--c-brown-2); color: var(--c-brown); font-weight: 700; }
+
+/* 渠系配水（第二关主线） */
+.salina-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-4) 0; }
+.salina-card { padding: var(--sp-4); background: var(--c-paper-card); border: 2px solid var(--c-paper-edge); }
+.salina-card > b { font-size: var(--fs-body); color: var(--c-brown); letter-spacing: var(--ls-1); }
+.sf-row { display: flex; justify-content: space-between; margin-top: var(--sp-3); font-size: var(--fs-body); color: var(--c-brown-3); }
+.sf-row em { font-style: normal; color: var(--c-brown); }
+.sf-state { margin-top: var(--sp-3); font-size: var(--fs-body); color: var(--c-brown-3); }
+.sf-state.good { color: var(--c-good); }
+.sf-state.warn { color: var(--c-warn); }
+.sf-state.bad { color: var(--c-bad); }
+
+/* 影像判读（第三关主线）：内联样式已回收为类 */
+.pic-label {
+  position: absolute;
+  left: var(--sp-2);
+  top: var(--sp-2);
+  padding: 0 var(--sp-3);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-brown);
+  background: var(--c-paper-card);
+  border: 2px solid var(--c-paper-line);
+}
+.pic-box { position: relative; border: 2px solid var(--c-paper-line); }
+.pic-mark { position: absolute; border: 2px solid var(--c-paper-line); pointer-events: none; }
+.pic-mark.ok { border-color: var(--c-good); }
+.pic-mark.no { border-color: var(--c-bad); }
+
+@media (max-width: 900px) {
+  .salina-fields { grid-template-columns: 1fr; }
+  .checker-board { max-width: 100%; }
+}

@@ -1,15 +1,23 @@
 /** NPC 走访：不占作业时段的口述线索系统。
  *
- *  呈现层为「立绘 + 半透明文本框」：像素字体、逐字弹出、NPC 与虎子双立绘。
- *  采集逻辑（clues / ledger / hints / geo-clue 事件）与旧版完全一致。
+ *  对话按状态机推进（首次 / 已聊 / 已说透 / 可帮忙 / 已完成）：
+ *  - 首次见面只播一次 introFirst；
+ *  - 已记话题再点只给一句 repeat，不复述数字；
+ *  - 有小游戏的 NPC 问完关键话题后，再次点击直接进入“搭把手”入口。
+ *  采集逻辑（clues / ledger / hints / geo-clue 事件）沿用旧版。
  */
 import { h, clear } from '../ui/dom.js';
 import { createLedger } from './ops.js';
+import {
+  NPC_STATE, resolveNpcState, markNpcSeen, topicsDone, repeatLineOf,
+} from './npcState.js';
 
 const TIER_CONF = { best: '高', ok: '中', bad: '低' };
 const TYPE_MS = 26;
 
-export function createInterviewHub({ level, data, state, toast }) {
+export function createInterviewHub({
+  level, data, state, toast, getHelp,
+}) {
   const npcs = data?.npcs || [];
   if (!npcs.length) return null;
 
@@ -22,7 +30,7 @@ export function createInterviewHub({ level, data, state, toast }) {
   let currentNpc = npcs[0];
   let mode = 'topics'; // topics | dialogue | clue
   let busy = false;
-  let bookOpen = false;
+  let fixedActions = false;
   let destroyed = false;
 
   let lines = [];
@@ -32,13 +40,10 @@ export function createInterviewHub({ level, data, state, toast }) {
   let fullText = '';
   let onDialogueEnd = null;
 
-  const btn = h('button', 'iv-btn');
   const layer = h('div', 'iv-layer vn-layer');
   layer.style.display = 'none';
   layer.innerHTML = `
     <div class="vn-shade"></div>
-    <div class="vn-rail"></div>
-    <button class="vn-book-toggle">线索簿<i class="iv-count"></i></button>
     <button class="vn-close" aria-label="关闭">×</button>
     <div class="vn-portraits" aria-hidden="true">
       <div class="vn-npcs"></div>
@@ -52,13 +57,8 @@ export function createInterviewHub({ level, data, state, toast }) {
       <div class="vn-extra"></div>
       <div class="vn-actions"></div>
       <div class="vn-key">空格</div>
-    </div>
-    <aside class="vn-book"></aside>`;
+    </div>`;
 
-  const rail = layer.querySelector('.vn-rail');
-  const bookToggle = layer.querySelector('.vn-book-toggle');
-  const bookEl = layer.querySelector('.vn-book');
-  const countEl = layer.querySelector('.iv-count');
   const npcStage = layer.querySelector('.vn-npcs');
   const huziImg = layer.querySelector('.vn-pt.huzi img');
   const nameEl = layer.querySelector('.vn-name');
@@ -89,8 +89,7 @@ export function createInterviewHub({ level, data, state, toast }) {
   }
 
   function fullBodyCandidates(npc) {
-    const list = portraitCandidates(npc);
-    return list.map((url) => url.replace('/art/portrait/', '/art/portrait_full/'));
+    return portraitCandidates(npc).map((url) => url.replace('/art/portrait/', '/art/portrait_full/'));
   }
 
   function setPortrait(img, npc, fullBody = false) {
@@ -115,11 +114,6 @@ export function createInterviewHub({ level, data, state, toast }) {
     if (i >= 0) recentNpcs.splice(i, 1);
     recentNpcs.unshift(npc);
     while (recentNpcs.length > MAX_STAGE_NPCS) recentNpcs.pop();
-  }
-
-  function refreshCount() {
-    btn.innerHTML = `<b>走访</b><span>村民 · ${clues.notes.length} 条线索</span>`;
-    countEl.textContent = clues.notes.length ? ` ${clues.notes.length}` : '';
   }
 
   function resolveClue(npc, topic) {
@@ -188,17 +182,15 @@ export function createInterviewHub({ level, data, state, toast }) {
       if (!dup) clues.hints.push({ ...clue.hint, from: npc.name });
     }
     if (clue.key) {
-      const rec = {
+      ledger.records.push({
         id: `iv:${key}`, pointId: clue.pointId ?? 'iv', pointName: clue.pointName ?? npc.name,
         methodId: 'interview', methodName: '走访',
         key: clue.key, label: clue.label, value: clue.value ?? null, unit: clue.unit ?? '',
         text: clue.text, why: clue.why ?? '', tier: clue.tier ?? 'ok',
         precision: clue.precision ?? 12, conf: TIER_CONF[clue.tier ?? 'ok'],
         cost: 0, source: 'interview',
-      };
-      ledger.records.push(rec);
+      });
     }
-    refreshCount();
     window.dispatchEvent(new CustomEvent('geo-clue', { detail: clue }));
     return clue;
   }
@@ -231,7 +223,6 @@ export function createInterviewHub({ level, data, state, toast }) {
     }
     if (npcs.includes(primary)) rememberNpc(primary);
 
-    // 第一位在最右侧（最靠近画面中央），其余按先后次序向左排。
     const ordered = recentNpcs.slice(0, MAX_STAGE_NPCS);
     const secondary = ordered.slice(1).reverse();
     const layout = [...secondary, ordered[0]];
@@ -260,7 +251,6 @@ export function createInterviewHub({ level, data, state, toast }) {
         }
       }
     }
-    // 移除超出三位的旧立绘
     for (const el of [...npcStage.children]) {
       if (!ordered.some((n) => n.id === el.dataset.npcId)) el.remove();
     }
@@ -314,17 +304,17 @@ export function createInterviewHub({ level, data, state, toast }) {
   }
 
   function updateDialogueAction() {
+    if (fixedActions) return;
     if (mode !== 'dialogue' && mode !== 'talk') return;
     if (typing) {
       setActions([button('显示全部', showAll)]);
       return;
     }
-    const last = lineIndex >= lines.length - 1;
-    if (last && mode === 'talk') {
-      setActions([button('知道了 ▸', advance, 'primary')]);
+    if (lineIndex < lines.length - 1) {
+      setActions([button('继续 ▸', advance)]);
       return;
     }
-    setActions([button(last ? '记下来 ▸' : '继续 ▸', advance, last ? 'primary' : '')]);
+    setActions([button(mode === 'talk' ? '知道了 ▸' : '记下来 ▸', advance, 'primary')]);
   }
 
   function sayLine() {
@@ -335,8 +325,7 @@ export function createInterviewHub({ level, data, state, toast }) {
     boxEl.classList.toggle('you', !!line.me);
     syncPortraits();
     extraEl.innerHTML = '';
-    const next = () => updateDialogueAction();
-    type(line.text, next);
+    type(line.text, () => updateDialogueAction());
     updateDialogueAction();
   }
 
@@ -348,24 +337,36 @@ export function createInterviewHub({ level, data, state, toast }) {
       sayLine();
       return;
     }
-    if (mode === 'talk') {
-      mode = 'topics';
-      close();
-      return;
-    }
     const cb = onDialogueEnd;
     onDialogueEnd = null;
+    if (mode === 'talk') { close(); return; }
     mode = 'topics';
     busy = false;
     cb?.();
   }
 
-  /* ------------------------------------------------------------ 话题与对话 */
-  function showTopics() {
+  /** 播放一段台词，结束后执行回调。 */
+  function play(npc, texts, done, { withQuestion, actions: fixed } = {}) {
+    if (!texts?.length) { done?.(); return; }
+    mode = 'dialogue';
+    busy = true;
+    fixedActions = !!fixed;
+    lines = texts.map((text) => ({ speaker: npc.name, text }));
+    if (withQuestion) lines.unshift({ speaker: '你', text: withQuestion, me: true });
+    lineIndex = 0;
+    keyEl.style.display = '';
+    syncPortraits();
+    sayLine();
+    if (fixed) setActions(fixed);
+    onDialogueEnd = () => { fixedActions = false; busy = false; done?.(); };
+  }
+
+  /* ------------------------------------------------------------ 话题 */
+  function showTopics({ repeatMode = false, first = false } = {}) {
     mode = 'topics';
     busy = false;
+    fixedActions = false;
     stopTyping();
-    layer.classList.remove('huzi-talk');
     lines = [];
     lineIndex = 0;
     onDialogueEnd = null;
@@ -374,41 +375,46 @@ export function createInterviewHub({ level, data, state, toast }) {
     nameEl.classList.remove('you');
     boxEl.classList.remove('you');
     extraEl.innerHTML = '';
-    typedEl.textContent = (currentNpc.intro || [])[0] ?? '……';
+    const intro = first
+      ? '想问什么，你挑一个。'
+      : currentNpc.introRepeat?.length
+        ? currentNpc.introRepeat.join(' ')
+        : (currentNpc.intro?.[0] ?? '……');
+    typedEl.textContent = intro;
     caretEl.style.display = 'none';
-    renderRail();
 
     const list = h('div', 'vn-topics');
     for (const topic of currentNpc.topics) {
       const got = collected(currentNpc, topic);
+      if (got && topic.flavorOnly) continue;
       const b = h('button', 'vn-topic' + (got ? ' got' : ''));
       b.innerHTML = `<i>${got ? '✓' : '?'}</i><span>${topic.q}</span><em>${got ? '已记下' : '问一句'}</em>`;
-      b.onclick = () => playTopic(currentNpc, topic);
+      b.onclick = () => (got ? playRepeat(currentNpc, topic) : playTopic(currentNpc, topic));
       list.appendChild(b);
+    }
+    if (currentNpc.closing && topicsDone(currentNpc, state) && !currentNpc.help) {
+      extraEl.appendChild(h('div', 'vn-note', currentNpc.closing));
+    }
+    if (!list.children.length) {
+      list.appendChild(h('div', 'vn-empty', currentNpc.smallTalk ?? '该问的都问过了。'));
     }
     setActions([list]);
     keyEl.style.display = 'none';
+    void repeatMode;
   }
 
   function playTopic(npc, topic) {
     if (busy) return;
-    busy = true;
-    mode = 'dialogue';
-    bookOpen = false;
-    bookEl.classList.remove('open');
-    bookToggle.classList.remove('on');
-    currentNpc = npc;
-    const npcLines = (topic.lines || []).map((text) => ({ speaker: npc.name, text }));
-    lines = [{ speaker: '你', text: topic.q, me: true }, ...npcLines];
-    lineIndex = 0;
-    keyEl.style.display = '';
-    syncPortraits();
-    sayLine();
-    onDialogueEnd = () => {
+    play(npc, topic.lines || [], () => {
       const clue = collect(npc, topic);
       if (clue) renderClueResult(npc, clue, topic);
       else showTopics();
-    };
+    }, { withQuestion: topic.q });
+  }
+
+  function playRepeat(npc, topic) {
+    if (busy) return;
+    play(npc, [repeatLineOf(npc, topic)], () => showTopics());
   }
 
   function renderClueResult(npc, clue, topic) {
@@ -430,105 +436,86 @@ export function createInterviewHub({ level, data, state, toast }) {
       ${clue.why ? `<div class="vn-clue-why">判读：${clue.why}</div>` : ''}
       ${clue.hint ? `<div class="vn-clue-hint">取证提示：${clue.hint.text}</div>` : ''}`;
     extraEl.appendChild(card);
-    const back = button('继续问他别的', () => showTopics(), 'primary');
-    setActions([back]);
     toast?.(`记下线索：${clue.title}`, 'good');
+
+    const acts = [button('继续问他别的', () => showTopics(), 'primary')];
+    if (npc.help && topicsDone(npc, state)) {
+      acts.unshift(button('搭把手', () => startHelp(npc), 'primary'));
+    }
+    setActions(acts);
     void topic;
   }
 
-  /* ------------------------------------------------------------ NPC 列表与线索簿 */
-  function renderRail() {
-    clear(rail);
-    for (const npc of npcs) {
-      const done = npc.topics.filter((t) => collected(npc, t)).length;
-      const b = h('button', 'vn-chip' + (npc === currentNpc ? ' on' : ''));
-      const im = document.createElement('img');
-      im.alt = '';
-      setPortrait(im, npc);
-      b.appendChild(im);
-      const tx = h('div', 'vn-chip-tx');
-      tx.innerHTML = `<b>${npc.name}</b><span>${done}/${npc.topics.length}</span>`;
-      b.appendChild(tx);
-      b.onclick = () => {
-        if (busy) return;
-        currentNpc = npc;
-        showTopics();
-      };
-      rail.appendChild(b);
-    }
-  }
-
-  function renderBook() {
-    clear(bookEl);
-    const head = h('div', 'vn-book-head');
-    head.innerHTML = `<b>线索簿</b><span>口述 ${clues.notes.length} 条 · 提示 ${clues.hints.length} 条</span>`;
-    bookEl.appendChild(head);
-    if (!clues.notes.length) {
-      bookEl.appendChild(h('div', 'vn-empty', '线索簿还是空的。去和村里人聊聊，他们知道的往往比仪器更早。'));
+  function startHelp(npc) {
+    if (!npc.help) return;
+    const info = helpInfo(npc);
+    if (!info.unlocked) {
+      play(npc, [npc.help.prompt], () => showTopics());
       return;
     }
-    for (const kind of ['natural', 'human']) {
-      const list = clues.notes.filter((n) => n.kind === kind);
-      if (!list.length) continue;
-      bookEl.appendChild(h('div', 'vn-book-sec', kind === 'natural' ? '自然变化' : '人的旧账'));
-      for (const n of list) {
-        const row = h('div', 'vn-book-row ' + kind);
-        row.innerHTML = `<div class="vn-book-tt"><b>${n.title}</b><em>${n.npc} · ${n.role}</em></div>
-          <p>${n.text}</p>`;
-        bookEl.appendChild(row);
-      }
-    }
-    if (clues.hints.length) {
-      bookEl.appendChild(h('div', 'vn-book-sec', '取证提示'));
-      for (const hint of clues.hints) {
-        const row = h('div', 'vn-book-row hint');
-        row.innerHTML = `<div class="vn-book-tt"><b>${hint.from} 说的</b><em>去实地核一核</em></div>
-          <p>${hint.text}</p>`;
-        bookEl.appendChild(row);
-      }
-    }
+    close();
+    onHelp?.(npc);
   }
 
-  function toggleBook(force) {
-    bookOpen = force ?? !bookOpen;
-    if (bookOpen) renderBook();
-    bookEl.classList.toggle('open', bookOpen);
-    bookToggle.classList.toggle('on', bookOpen);
+  function helpInfo(npc) {
+    return getHelp?.(npc) ?? { unlocked: false, done: false };
   }
+
+  let onHelp = null;
 
   /* ------------------------------------------------------------ 开关 */
-  function render() {
-    refreshCount();
-    renderRail();
-    if (mode === 'topics') showTopics();
-  }
-
-  function open() {
-    mode = 'topics';
-    if (currentNpc?._talk) currentNpc = npcs[0];
-    bookOpen = false;
-    bookEl.classList.remove('open');
-    bookToggle.classList.remove('on');
+  function openNpc(id) {
+    const npc = npcs.find((n) => n.id === id);
+    if (!npc) return;
+    currentNpc = npc;
+    const info = helpInfo(npc);
+    const st = resolveNpcState(npc, { state, helpUnlocked: info.unlocked, helpDone: info.done });
     layer.style.display = 'block';
     document.body.classList.add('vn-open');
     requestAnimationFrame(() => layer.classList.add('on'));
+
+    if (st === NPC_STATE.UNMET) {
+      markNpcSeen(state, npc.id);
+      play(npc, npc.introFirst ?? npc.intro ?? [], () => {
+        if (npc.closing && topicsDone(npc, state)) play(npc, [npc.closing], () => showTopics());
+        else showTopics({ first: true });
+      });
+      return;
+    }
+    if (st === NPC_STATE.HELP_READY && npc.help) {
+      play(npc, [npc.help.prompt], null, {
+        actions: [
+          button('搭把手', () => startHelp(npc), 'primary'),
+          button('先说说话', () => showTopics()),
+        ],
+      });
+      return;
+    }
+    if (st === NPC_STATE.HELP_DONE && npc.help) {
+      play(npc, [npc.help.done], null, {
+        actions: [
+          button('再帮一次', () => startHelp(npc), 'primary'),
+          button('说说话', () => showTopics()),
+        ],
+      });
+      return;
+    }
+    if (st === NPC_STATE.REPEAT) {
+      play(npc, [npc.smallTalk ?? npc.closing ?? '……'], () => showTopics({ repeatMode: true }));
+      return;
+    }
+    // met：不再自我介绍，直接进话题列表
     showTopics();
-    refreshCount();
   }
 
   function close() {
     stopTyping();
     layer.classList.remove('on');
+    window.dispatchEvent(new CustomEvent('geo-npc'));
     document.body.classList.remove('vn-open');
     setTimeout(() => {
       if (!layer.classList.contains('on')) layer.style.display = 'none';
     }, 180);
-  }
-
-  function openNpc(id) {
-    const npc = npcs.find((n) => n.id === id);
-    if (npc) currentNpc = npc;
-    open();
   }
 
   /** 虎子随行搭话：只播立绘对白，不产出线索 */
@@ -536,9 +523,6 @@ export function createInterviewHub({ level, data, state, toast }) {
     if (!texts?.length) return;
     mode = 'talk';
     busy = false;
-    bookOpen = false;
-    bookEl.classList.remove('open');
-    bookToggle.classList.remove('on');
     layer.classList.add('huzi-talk');
     layer.style.display = 'block';
     document.body.classList.add('vn-open');
@@ -547,19 +531,13 @@ export function createInterviewHub({ level, data, state, toast }) {
     lines = texts.map((text) => ({ speaker: name, text }));
     lineIndex = 0;
     keyEl.style.display = '';
-    renderRail();
     syncPortraits();
     sayLine();
   }
 
   function onKey(e) {
     if (layer.style.display === 'none') return;
-    if (e.key === 'Escape') {
-      if (bookOpen) toggleBook(false);
-      else close();
-      return;
-    }
-    if (bookOpen) return;
+    if (e.key === 'Escape') { close(); return; }
     if (e.code === 'Space' || e.key === 'Enter') {
       if (mode === 'dialogue' || mode === 'talk') {
         e.preventDefault();
@@ -568,9 +546,7 @@ export function createInterviewHub({ level, data, state, toast }) {
     }
   }
 
-  btn.onclick = open;
   layer.querySelector('.vn-close').onclick = close;
-  bookToggle.onclick = () => toggleBook();
   layer.addEventListener('click', (e) => {
     if ((mode === 'dialogue' || mode === 'talk') && e.target === layer) advance();
   });
@@ -579,24 +555,21 @@ export function createInterviewHub({ level, data, state, toast }) {
   });
   window.addEventListener('keydown', onKey);
 
-  document.getElementById('hud').appendChild(btn);
   document.body.appendChild(layer);
-  refreshCount();
 
   return {
     el: layer,
-    button: btn,
-    open,
+    open: () => openNpc(currentNpc?.id ?? npcs[0].id),
     openNpc,
     openHuziTalk,
     close,
-    refresh: render,
+    refresh() { if (mode === 'topics') showTopics(); },
+    setHelpHandler(fn) { onHelp = fn; },
     destroy() {
       destroyed = true;
       stopTyping();
       document.body.classList.remove('vn-open');
       window.removeEventListener('keydown', onKey);
-      btn.remove();
       layer.remove();
     },
     get destroyed() { return destroyed; },

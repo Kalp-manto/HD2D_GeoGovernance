@@ -1,0 +1,40 @@
+/* UI 统一 · 第 3 层：文字与基础排版
+   只放与结构无关的文字原语；组件与表面不在这里。 */
+
+.title-sm {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-2);
+  color: var(--c-gold);
+  border-bottom: 2px solid var(--c-gold-soft);
+  padding-bottom: var(--sp-1);
+  margin-bottom: var(--sp-4);
+}
+
+.hint {
+  color: var(--c-dim);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  border-left: 2px solid var(--c-line-2);
+  padding-left: var(--sp-3);
+}
+
+.sub-label {
+  font-size: var(--fs-body);
+  color: var(--c-dim);
+  letter-spacing: var(--ls-1);
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+
+.quote-sm {
+  font-size: var(--fs-body);
+  color: var(--c-dim);
+  border-left: 2px solid var(--c-brass);
+  padding-left: var(--sp-3);
+  margin: var(--sp-2) 0 var(--sp-4);
+}
+
+.gold { color: var(--c-gold); }
+.good { color: var(--c-good); }
+.bad { color: var(--c-bad); }
+.mono { font-variant-numeric: tabular-nums; }

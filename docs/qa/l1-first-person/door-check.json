@@ -1,0 +1,18 @@
+{
+  "pass": true,
+  "aperture": "x -13.15..-10.85 y 4.55..9.50 z -14.35..-13.99",
+  "clipped": [],
+  "sightline": [
+    "Mesh@outdoors  374  ray 28.6",
+    "platform_slab  274  ray 11.1",
+    "sky  177  ray ∞",
+    "door_car_r_1  111  ray 6.3",
+    "platform_joints  35  ray 11.0",
+    "car_step_post_r1  4  ray 8.0"
+  ],
+  "blockedBy": [],
+  "samples": {
+    "rays": 975,
+    "blocked": 0
+  }
+}

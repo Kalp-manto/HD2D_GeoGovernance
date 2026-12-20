@@ -1,0 +1,114 @@
+/* UI 统一 · 组件：按钮与关闭键
+   十个旧类合并为一套外观：.btn / .mini / .gnext / .orbit-exit / .vn-btn /
+   .book-arrow / .clay-mode。按钮不使用 9-slice 图片，避免 btn.png 中心 4px
+   被纵向拉伸变形；改为 2px 边 + 硬投影（规范 §5.5）。 */
+
+.btn,
+.mini,
+.gnext,
+.orbit-exit,
+.vn-btn,
+.book-arrow,
+.clay-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--sp-8);
+  padding: 0 var(--sp-5);
+  font-family: inherit;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-1);
+  color: var(--c-text);
+  background: var(--c-ink-2);
+  border: 2px solid var(--c-line-2);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform var(--t-press) linear,
+    background-color var(--t-hover),
+    border-color var(--t-hover),
+    color var(--t-hover);
+}
+
+.btn:hover,
+.mini:hover,
+.gnext:hover,
+.orbit-exit:hover,
+.vn-btn:hover,
+.book-arrow:hover:not(:disabled),
+.clay-mode:hover { border-color: var(--c-gold); color: var(--c-gold-hi); }
+
+.btn:active,
+.mini:active,
+.gnext:active,
+.orbit-exit:active,
+.vn-btn:active,
+.book-arrow:active:not(:disabled),
+.clay-mode:active { transform: translateY(2px); box-shadow: none; }
+
+.btn.primary,
+.vn-btn.primary,
+.mini.primary {
+  background: var(--c-gold);
+  border-color: var(--c-brass);
+  color: var(--c-brown);
+  font-weight: 700;
+}
+.btn.primary:hover,
+.vn-btn.primary:hover,
+.mini.primary:hover { background: var(--c-gold-hi); color: var(--c-brown); }
+
+.mini.ghost,
+.btn.ghost {
+  background: transparent;
+  border-color: var(--c-line);
+  color: var(--c-dim);
+}
+.mini.ghost:hover,
+.btn.ghost:hover { border-color: var(--c-gold); color: var(--c-gold); }
+
+.btn[disabled],
+.mini[disabled],
+.vn-btn[disabled],
+.book-arrow:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+.book-arrow:disabled { opacity: .35; }
+
+.vn-btn { height: var(--sp-8); padding: 0 var(--sp-5); }
+
+.clay-mode { height: var(--sp-7); padding: 0 var(--sp-4); }
+.clay-mode.on {
+  background: var(--c-gold);
+  border-color: var(--c-brass);
+  color: var(--c-brown);
+  font-weight: 700;
+}
+
+/* 关闭键：统一 32×32，图形改用 icon_cross.png，不再用「×」字符 */
+.bookcase-close,
+.vn-close,
+.game-close {
+  width: var(--sp-8);
+  height: var(--sp-8);
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  background-color: var(--c-ink-2);
+  background-image: url("/art/ui/icon_cross.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 24px 24px;
+  border: 2px solid var(--c-line-2);
+  box-shadow: 0 2px 0 var(--c-shadow);
+  cursor: pointer;
+  image-rendering: pixelated;
+  transition: border-color var(--t-hover), background-color var(--t-hover);
+}
+.bookcase-close:hover,
+.vn-close:hover,
+.game-close:hover { border-color: var(--c-gold); background-color: var(--c-ink-3); }
+
+:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 2px; }

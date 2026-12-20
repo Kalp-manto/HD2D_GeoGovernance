@@ -1,0 +1,164 @@
+/* UI 统一 · 表面：关卡 HUD
+   顶栏 56 / 关卡名 24 / 阶段 chip 96×24 / 数据质量 96×32（数值 24）。 */
+
+#hud .topbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 0 var(--sp-7);
+  background: linear-gradient(180deg, var(--c-ink-92), transparent);
+  pointer-events: none;
+}
+#hud .topbar > div:first-child {
+  flex: 0 1 260px;
+  min-width: 0;
+  overflow: hidden;
+}
+#hud .topbar .lv {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-2);
+  color: var(--c-gold);
+  white-space: nowrap;
+}
+#hud .topbar .lv::before {
+  content: "";
+  flex: 0 0 4px;
+  width: 4px;
+  height: 24px;
+  background: var(--c-accent);
+}
+#hud .topbar .region {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-dim);
+  letter-spacing: var(--ls-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#hud .topbar .spacer { flex: 1 1 auto; min-width: var(--sp-2); }
+
+#hud .steps {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  align-items: center;
+  pointer-events: none;
+}
+#hud .step {
+  display: flex;
+  flex: 0 0 96px;
+  align-items: center;
+  gap: var(--sp-1);
+  width: 96px;
+  height: 24px;
+  padding: 0 var(--sp-1);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-1);
+  color: var(--c-mute);
+  border: 2px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#hud .step span { overflow: hidden; text-overflow: ellipsis; }
+#hud .step i {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  display: block;
+  background: var(--c-line-2);
+}
+#hud .step.on {
+  color: var(--c-gold);
+  border-color: var(--c-accent);
+  background: var(--c-ink-2);
+}
+#hud .step.on i { background: var(--c-gold); }
+#hud .step.done { color: var(--c-good); }
+#hud .step.done i { background: var(--c-good); }
+
+#hud .cred {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 96px;
+  height: 32px;
+  padding: 0 var(--sp-4);
+  background: var(--c-ink-92);
+  border: 2px solid var(--c-line-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--c-dim);
+  white-space: nowrap;
+}
+#hud .cred b {
+  margin-left: auto;
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  color: var(--c-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 阶段面板：内容已被搬进书页，这里只保留块级排版 */
+.stage-panel { position: relative; }
+.panel-head { display: flex; align-items: center; gap: var(--sp-4); margin: 0 0 var(--sp-4); }
+.panel-head .pt {
+  flex: 1;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-2);
+  color: var(--c-gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stage-panel .row { display: flex; align-items: center; gap: var(--sp-4); margin: var(--sp-3) 0; }
+.stage-panel .row .k { flex: 0 0 96px; color: var(--c-dim); font-size: var(--fs-body); }
+.stage-panel .row .v { flex: 1; min-width: 0; }
+
+/* 滑块：像素轨道 + 方块滑块，取消发光 */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--sp-5);
+  background: var(--c-ink-2);
+  border: 2px solid var(--c-line);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--sp-5);
+  height: 18px;
+  background: var(--c-gold);
+  border: 2px solid var(--c-shadow);
+  cursor: grab;
+}
+input[type="range"]:disabled::-webkit-slider-thumb { background: var(--c-mute); }
+input[type="range"]::-moz-range-thumb {
+  width: var(--sp-5);
+  height: 18px;
+  background: var(--c-gold);
+  border: 2px solid var(--c-shadow);
+}
+.slider-wrap { margin: var(--sp-2) 0 var(--sp-3); }
+
+@media (max-width: 1279px) {
+  #hud .steps { gap: var(--sp-2); }
+  #hud .topbar { gap: var(--sp-2); }
+  #hud .topbar > div:first-child { flex: 0 1 260px; }
+}

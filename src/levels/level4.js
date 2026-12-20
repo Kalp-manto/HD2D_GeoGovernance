@@ -36,8 +36,8 @@ const POINTS = [
     yields: {
       sample: {
         key: 'point', label: '排口水质', value: 68, unit: 'mg/L COD', tier: 'best',
-        text: '采样：COD 68 mg/L、氨氮 6.4 mg/L，均超《污水综合排放标准》一级标准 2–3 倍。',
-        why: '排口浓度是点源最直接的证据。',
+        text: '采样：COD 68 mg/L、氨氮 6.4 mg/L，分别为河段Ⅲ类水质限值（20、1.0 mg/L）的 3.4 倍和 6.4 倍。排口执行的是排放标准，这里用水质限值对比，是为了判断它对下游水体的影响。',
+        why: '排口浓度是点源最直接的证据；浓度乘以流量才是负荷。',
       },
       instrument: {
         key: 'flow', label: '排口流量', value: 0.32, unit: 'm³/s', tier: 'ok',
@@ -62,8 +62,8 @@ const POINTS = [
         why: '枯水期流量小，同样的排污量会让浓度更高。',
       },
       sample: {
-        key: 'flow', label: '上游本底水质', value: 16, unit: 'mg/L COD', tier: 'ok',
-        text: '本底 COD 16 mg/L、总磷 0.06 mg/L，达到Ⅱ类水标准。',
+        key: 'flow', label: '上游本底水质', value: 14, unit: 'mg/L COD', tier: 'ok',
+        text: '本底 COD 14 mg/L、总磷 0.06 mg/L，达到Ⅱ类水标准。',
         why: '本底干净，下游超标就不是"天然背景"造成的。',
       },
       quadrat: {
@@ -357,7 +357,7 @@ const stages = [
       const note = h('div', 'hint', '');
       ui.appendChild(note);
       const submit = button('提交推演结论', () => {
-        const cod = 16 + P0 * 0.6 * (1 - redI / 100);
+        const cod = 14 + P0 * 0.6 * (1 - redI / 100);
         const tp = 0.08 + N0 * 0.8 * (1 - redN / 100);
         if (cod > 40) return ctx.toast('取水口 COD 还没压到 40 以下', 'bad');
         state.stageData = state.stageData || {};
@@ -378,7 +378,7 @@ const stages = [
       ui.appendChild(submit);
 
       function calc() {
-        const cod = 16 + P0 * 0.6 * (1 - redI / 100);
+        const cod = 14 + P0 * 0.6 * (1 - redI / 100);
         const tp = 0.08 + N0 * 0.8 * (1 - redN / 100);
         cRow.set(cod.toFixed(0) + ' mg/L', cod <= 40 ? 'good' : 'bad');
         nRow.set(tp.toFixed(2) + ' mg/L', tp <= 0.2 ? 'good' : 'bad');
@@ -452,7 +452,7 @@ export default {
     fog: 0xd9e2cf,
     fogNear: 110,
     fogFar: 380,
-    camera: { radius: 126, phi: 0.52, theta: 0.14, target: [-4, 0, 0] },
+    camera: { radius: 140, phi: 0.52, theta: -0.20, target: [20, 0, 12] },
     tiltShift: 0.6,
     light: {
       sun: 0xfff2d8, sunIntensity: 3.1, dir: [-70, 95, 55],
@@ -497,6 +497,14 @@ export default {
       { sprite: 'reed', at: at(52, riverY(52) - 8.5), size: 2.6, sway: 0.04 },
     ],
   },
+
+  entries: [
+    {
+      id: 'village-entry', level: 4, at: [46, 24], lift: 6.6,
+      label: '进村', sub: '湘江边的村子', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village4', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
 
   stages,
 

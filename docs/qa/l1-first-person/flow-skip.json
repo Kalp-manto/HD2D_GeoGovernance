@@ -1,0 +1,165 @@
+{
+  "mode": "skip",
+  "steps": [
+    {
+      "step": "first-skip",
+      "final": {
+        "cam": {
+          "radius": 6.34606177089382,
+          "phi": 0.2793819096648276,
+          "theta": 3.141592653589793,
+          "target": [
+            -12,
+            5.05,
+            -15.9
+          ],
+          "fov": 45
+        },
+        "huzi": [
+          -12.2,
+          4.947058823529412,
+          -15.9
+        ],
+        "scale": [
+          3.8,
+          4.694117647058824,
+          1
+        ]
+      },
+      "storage": {
+        "geo4.story.v1": "{\"v\":1,\"levels\":{\"1\":{\"seen\":[\"n01\"],\"node\":\"n02\",\"at\":1797657111944}}}"
+      },
+      "layer": true,
+      "card": true,
+      "stage": "none",
+      "hud": "hidden"
+    },
+    {
+      "step": "first-continue",
+      "final": {
+        "cam": {
+          "radius": 6.34606177089382,
+          "phi": 0.2793819096648276,
+          "theta": 3.141592653589793,
+          "target": [
+            -12,
+            5.05,
+            -15.9
+          ],
+          "fov": 45
+        },
+        "huzi": [
+          -12.2,
+          4.947058823529412,
+          -15.9
+        ],
+        "scale": [
+          3.8,
+          4.694117647058824,
+          1
+        ]
+      },
+      "storage": {
+        "geo4.story.v1": "{\"v\":1,\"levels\":{\"1\":{\"seen\":[\"n01\"],\"node\":\"n02\",\"at\":1797657111944}}}"
+      },
+      "layer": false,
+      "card": true,
+      "stage": "block",
+      "hud": "visible"
+    },
+    {
+      "step": "reload",
+      "final": null,
+      "storage": {
+        "geo4.story.v1": "{\"v\":1,\"levels\":{\"1\":{\"seen\":[\"n01\"],\"node\":\"n02\",\"at\":1797657111944}}}"
+      },
+      "layer": true,
+      "card": true,
+      "stage": "none",
+      "hud": "hidden"
+    },
+    {
+      "step": "reload-replay-button",
+      "hasReplay": true
+    },
+    {
+      "step": "replay-skip",
+      "final": {
+        "cam": {
+          "radius": 6.34606177089382,
+          "phi": 0.2793819096648276,
+          "theta": 3.141592653589793,
+          "target": [
+            -12,
+            5.05,
+            -15.9
+          ],
+          "fov": 45
+        },
+        "huzi": [
+          -12.2,
+          4.947058823529412,
+          -15.9
+        ],
+        "scale": [
+          3.8,
+          4.694117647058824,
+          1
+        ]
+      },
+      "storage": {
+        "geo4.story.v1": "{\"v\":1,\"levels\":{\"1\":{\"seen\":[\"n01\"],\"node\":\"n02\",\"at\":1797657116775}}}"
+      },
+      "layer": true,
+      "card": true,
+      "stage": "none",
+      "hud": "hidden"
+    },
+    {
+      "step": "replay-continue",
+      "final": {
+        "cam": {
+          "radius": 6.34606177089382,
+          "phi": 0.2793819096648276,
+          "theta": 3.141592653589793,
+          "target": [
+            -12,
+            5.05,
+            -15.9
+          ],
+          "fov": 45
+        },
+        "huzi": [
+          -12.2,
+          4.947058823529412,
+          -15.9
+        ],
+        "scale": [
+          3.8,
+          4.694117647058824,
+          1
+        ]
+      },
+      "storage": {
+        "geo4.story.v1": "{\"v\":1,\"levels\":{\"1\":{\"seen\":[\"n01\"],\"node\":\"n02\",\"at\":1797657116775}}}"
+      },
+      "layer": false,
+      "card": true,
+      "stage": "block",
+      "hud": "visible"
+    },
+    {
+      "step": "reload-again",
+      "final": null,
+      "storage": {
+        "geo4.story.v1": "{\"v\":1,\"levels\":{\"1\":{\"seen\":[\"n01\"],\"node\":\"n02\",\"at\":1797657116775}}}"
+      },
+      "layer": true,
+      "card": true,
+      "stage": "none",
+      "hud": "hidden"
+    }
+  ],
+  "errors": [],
+  "consoleCount": 8
+}

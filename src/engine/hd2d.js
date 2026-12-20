@@ -196,6 +196,7 @@ export class Hd2dScene {
     this.npc = null;
     this.frameCbs = [];
     this.focusLock = false;
+    this.idleDrift = true;
     this.clock = new THREE.Clock();
     this.time = 0;
     this._boundLoop = this._loop.bind(this);
@@ -271,17 +272,19 @@ export class Hd2dScene {
     }, { passive: false });
   }
 
+  /** 场景像素 SP 固定为 2 逻辑 px：渲染缓冲与 RT 都是视口的 1/2，canvas 以整数 2× 铺满。
+      这样 UI 的 1px 颗粒与场景的 2px 颗粒倍数关系恒定，移动时不会闪烁。 */
   resize() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    this.renderer.setSize(w, h, false);
+    const rtW = Math.max(1, Math.floor(w / 2));
+    const rtH = Math.max(1, Math.floor(h / 2));
+    this.renderer.setSize(rtW, rtH, false);
     this.canvas.style.width = w + 'px';
     this.canvas.style.height = h + 'px';
     this.camera.aspect = w / h;
-    // 以 270 行像素为基准，保持像素为正方形
-    const pxDivider = this.level?.pixelScale ?? 3;
-    this.rtH = Math.round(270 * 3 / pxDivider);
-    this.rtW = Math.round(this.rtH * (w / h));
+    this.rtW = rtW;
+    this.rtH = rtH;
     this.rt.setSize(this.rtW, this.rtH);
     this.postMat.uniforms.uTexel.value.set(1 / this.rtW, 1 / this.rtH);
     this.camera.updateProjectionMatrix();
@@ -418,6 +421,9 @@ export class Hd2dScene {
   /** 让虎子走到目标点旁边（带一个小跳步），返回镜头应对准的位置 */
   async moveNpcNear(target, dur = 820) {
     if (!this.npc) return target.clone();
+    // 新位移覆盖旧位移前必须先 resolve：否则上一段 await 会永久悬挂（连续走位/跳过时卡流程）
+    this._npcTween?.resolve?.();
+    this._npcTween = null;
     const hh = this.npc.scale.y;
     const to = new THREE.Vector3(target.x + 3.0, target.y + hh / 2 + 0.02, target.z + 2.5);
     const from = this.npc.position.clone();
@@ -619,9 +625,13 @@ export class Hd2dScene {
   }
 
   addHotspot(h) {
-    const el = document.createElement('div');
-    el.className = 'marker';
-    el.innerHTML = `<span class="tag">${h.tag ?? '线索'}</span>`;
+    const isEntry = h.kind === 'entry';
+    const el = document.createElement(isEntry ? 'button' : 'div');
+    el.className = isEntry ? 'entry-anchor' : 'marker';
+    el.innerHTML = isEntry
+      ? `<img class="anchor-icon" src="${h.icon ?? '/art/book/nature/hb_nat_tab_field.png'}" alt="">
+         <span class="anchor-label">${h.tag ?? '进入'}${h.sub ? `<em>${h.sub}</em>` : ''}</span>`
+      : `<span class="tag">${h.tag ?? '线索'}</span>`;
     const item = { ...h, el, pos: b2t(h.at) };
     el.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -640,6 +650,11 @@ export class Hd2dScene {
   }
 
   clearAll() {
+    // 清场前把所有未完成的运镜/位移 resolve 掉：切场景时等待它们的过场协程不能悬挂
+    this._camTween?.resolve?.();
+    this._camTween = null;
+    this._npcTween?.resolve?.();
+    this._npcTween = null;
     this.clearMarkers();
     this.dynamic.clear();
     this.tappables = [];
@@ -718,6 +733,9 @@ export class Hd2dScene {
 
   /** 平滑运镜：缓入缓出，俯冲/回位共用 */
   _tweenCam(to, dur = 900) {
+    // 覆盖旧运镜前先 resolve：旧 Promise 若不结算，await 它的过场协程会永久挂起
+    this._camTween?.resolve?.();
+    this._camTween = null;
     const tw = {
       t: 0,
       dur,
@@ -820,7 +838,7 @@ export class Hd2dScene {
         this._camTween = null;
         tw.resolve?.();
       }
-    } else {
+    } else if (this.idleDrift) {
       this.camState.theta += Math.sin(this.time * 0.11) * 0.00012;
     }
     this._updateCamera();

@@ -99,8 +99,8 @@ const POINTS = [
     yields: {
       interview: {
         key: 'stocking', label: '实际载畜量', value: 12, unit: '只/hm²', tier: 'best',
-        text: '牧户台账：全村 6400 只羊，草场 5.3 万亩，折合 12 只/hm²；当地合理载畜量 5 只/hm²。',
-        why: '超载 1.4 倍，这是本区最硬的人为证据。',
+        text: '牧户台账：全村 4.24 万只羊，草场 5.3 万亩（3533 hm²），折合 12 只/hm²；当地核定合理载畜量 5 只/hm²。',
+        why: '为核定值的 2.4 倍（超载 1.4 倍），这是本区最硬的人为证据。',
       },
       quadrat: {
         key: 'coverage', label: '样方植被盖度', value: 11, unit: '%', tier: 'ok',
@@ -425,6 +425,34 @@ export default {
   thumb: '/art/scene/thumb_desert.png',
   brief: '包兰铁路沙坡头段，中国最早开展治沙的地方。调查队只批到六个作业时段，风不等报告。',
 
+  // 第一关线性化（原型）：只接入开场过场与「第一天」交接，stages 与旧路径一律不动。
+  // 用 story.enabled 做特性开关，第 2–6 关没有该字段即保持原行为。
+  story: {
+    version: 1,
+    enabled: true,
+    start: 'n01',
+    prologue: {
+      id: 'n01',
+      kind: 'cutscene',
+      title: '进站',
+      scene: 'prologue1',
+      skippable: true,
+      poster: 'prologue.arrive.end',
+      next: 'n02',
+    },
+    firstDay: {
+      id: 'n02',
+      kind: 'cutscene',
+      kicker: '第一天 · 上午',
+      place: '中卫站 → 村口',
+      line: '风从铁路那边来。你拎着仪器箱走下站台，鞋底碾过一层细沙；铁路和沙丘离得很近。',
+    },
+    nodes: [
+      { id: 'n01', kind: 'cutscene', title: '进站', next: 'n02' },
+      { id: 'n02', kind: 'cutscene', title: '第一天', next: null },
+    ],
+  },
+
   slots: 6,
   fieldwork: { points: POINTS, keys: KEYS },
 
@@ -436,7 +464,7 @@ export default {
     fog: 0xe4dcc0,
     fogNear: 62,
     fogFar: 190,
-    camera: { radius: 92, phi: 0.50, theta: 0.10, target: [-4, 0, -4] },
+    camera: { radius: 92, phi: 0.50, theta: 0.75, target: [10, 0, -4] },
     tiltShift: 0.7,
     light: {
       sun: 0xfff0cf, sunIntensity: 2.9, dir: [-90, 100, 70],
@@ -516,10 +544,25 @@ export default {
     ],
   },
 
+  // 场景入口锚点：村庄与治沙站各一个，点模型本体不再切换场景
+  entries: [
+    {
+      id: 'village-entry', level: 1, at: [26, -18], lift: 5.2,
+      label: '进村', sub: '沙漠村庄', icon: '/art/book/nature/hb_nat_tab_field.png',
+      hub: 'village', target: 'village1', visibleWhen: { stages: '*' }, bob: 3,
+    },
+    {
+      id: 'station-entry', level: 1, at: [9, -27], lift: 6.0,
+      label: '进治沙站', sub: '室内', icon: '/art/book/nature/hb_nat_tab_read.png',
+      hub: 'interior', target: 'station1', visibleWhen: { stages: '*' }, bob: 3,
+    },
+  ],
+
   // 村里的事：不占作业时段、不改变本关环境判定，只留下记忆与徽章
   branches: [
     {
       id: 'kouxian',
+      npcId: 'elder',
       name: '修口弦',
       giver: '老村长',
       desc: '老村长的口弦缺了簧片。修好后，他起调，你和虎子跟着合一段。',
@@ -531,6 +574,7 @@ export default {
     },
     {
       id: 'noodle',
+      npcId: 'noodle',
       name: '学做蒿子面',
       giver: '面食手艺人',
       desc: '从认料、和面到擀面、切面、下锅，做一碗给胡奶奶的蒿子面。',

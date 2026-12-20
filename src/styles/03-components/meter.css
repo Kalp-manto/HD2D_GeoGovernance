@@ -1,0 +1,53 @@
+/* UI 统一 · 组件：计量条
+   五套进度条收敛为一套：12 高、2px 边、黄铜/好绿填充，尺寸用 data 修饰。 */
+
+.meter,
+.book-progress,
+.sf-meter,
+.race-side .bar,
+.radar-row .bar {
+  position: relative;
+  height: var(--sp-5);
+  background: var(--c-ink-2);
+  border: 2px solid var(--c-line);
+  overflow: hidden;
+}
+
+.meter > i,
+.book-progress > i,
+.sf-meter > i,
+.race-side .bar > i,
+.radar-row .bar > i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--c-good);
+  transition: width var(--t-panel);
+}
+
+.meter.warn > i { background: var(--c-warn); }
+.meter.bad > i { background: var(--c-bad); }
+.meter .target {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--c-gold);
+}
+
+.sf-meter.salt > i { background: var(--c-bad); }
+.race-side.tiger .bar > i { background: var(--c-human); }
+.radar-row .bar > i { background: linear-gradient(90deg, var(--c-good), var(--c-gold)); }
+
+/* 纸面计量条：米色底 + 黄铜填充 */
+.book-workbench .meter,
+.book-workbench .sf-meter {
+  background: var(--c-paper-quote);
+  border-color: var(--c-paper-line);
+}
+.book-workbench .meter > i { background: var(--c-brass-hi); }
+.book-progress {
+  background: var(--c-paper-quote);
+  border-color: var(--c-paper-line);
+}
+.book-progress > i { background: var(--c-brass); }
